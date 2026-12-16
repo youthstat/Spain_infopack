@@ -254,17 +254,17 @@ export function GoodToKnowSection() {
               </p>
             </div>
 
-            {/* High-Contrast Weather Card: Non-Clickable Date Line Above + Interactive Single-Day Slider */}
-            <div className="bg-charcoal text-paper border border-charcoal p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-2.5 sm:gap-3 shadow-[0_14px_28px_rgba(34,33,31,0.16)]">
-              <div className="flex items-start justify-between gap-1.5 sm:gap-2 border-b border-paper/20 pb-2">
+            {/* Beige Weather Card (No Dark Outer Border): Date Strip Above + Interactive Single-Day Slider */}
+            <div className="bg-paper-bright text-charcoal p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-2.5 sm:gap-3 shadow-[0_6px_16px_rgba(34,33,31,0.06)]">
+              <div className="flex items-start justify-between gap-1.5 sm:gap-2 border-b border-charcoal/15 pb-2">
                 <div className="min-w-0">
-                  <span className="font-mono text-[0.45rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.05em] sm:tracking-[0.14em] text-signal-bright block">
+                  <span className="font-mono text-[0.45rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.05em] sm:tracking-[0.14em] text-signal block">
                     LIVE WEATHER · 6-DAY OUTLOOK
                   </span>
-                  <h3 className="font-body text-[0.6875rem] sm:text-sm font-bold text-paper leading-tight mt-0.5 truncate">
+                  <h3 className="font-body text-[0.6875rem] sm:text-sm font-bold text-charcoal leading-tight mt-0.5 truncate">
                     Villanueva del Trabuco, Malaga
                   </h3>
-                  <p className="font-mono text-[0.5rem] sm:text-[0.6875rem] text-paper/65 mt-0.5 tabular-nums">
+                  <p className="font-mono text-[0.5rem] sm:text-[0.6875rem] text-charcoal/65 mt-0.5 tabular-nums">
                     Local time: {localClock} CET
                   </p>
                 </div>
@@ -274,7 +274,7 @@ export function GoodToKnowSection() {
                   onClick={() => void fetchWeather()}
                   disabled={weatherLoading}
                   aria-label="Refresh weather forecast for Villanueva del Trabuco"
-                  className="inline-flex items-center gap-1 border border-paper/35 bg-charcoal-soft px-1.5 sm:px-2.5 py-1 font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-paper hover:bg-signal hover:border-signal transition-colors cursor-pointer disabled:opacity-60 shrink-0"
+                  className="inline-flex items-center gap-1 border border-charcoal/20 bg-paper px-1.5 sm:px-2.5 py-1 font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-charcoal hover:bg-signal hover:border-signal hover:text-paper transition-colors cursor-pointer disabled:opacity-60 shrink-0"
                 >
                   <RefreshCw
                     className={`h-2.5 w-2.5 sm:h-3 sm:w-3 ${weatherLoading ? 'animate-spin' : ''}`}
@@ -289,7 +289,7 @@ export function GoodToKnowSection() {
                   {/* Non-Clickable Date Strip Across Top (Highlights Current Slider Day Only) */}
                   <div
                     aria-hidden="true"
-                    className="grid grid-cols-6 divide-x divide-paper/15 border border-paper/25 bg-charcoal-soft pointer-events-none select-none"
+                    className="grid grid-cols-6 divide-x divide-charcoal/15 border border-charcoal/15 bg-paper pointer-events-none select-none"
                   >
                     {weather.forecast.map((day, idx) => {
                       const isCurrent = idx === activeDayIndex;
@@ -299,7 +299,7 @@ export function GoodToKnowSection() {
                           className={`px-0.5 py-1 sm:py-1.5 text-center font-mono text-[0.42rem] sm:text-[0.625rem] font-bold uppercase tracking-tight leading-tight transition-colors ${
                             isCurrent
                               ? 'bg-signal text-paper'
-                              : 'text-paper/65 bg-charcoal'
+                              : 'text-charcoal/70 bg-paper'
                           }`}
                         >
                           {day.label}
@@ -315,13 +315,13 @@ export function GoodToKnowSection() {
                     aria-label="Daily weather forecast slider"
                     onPointerDown={handleWeatherPointerDown}
                     onPointerUp={handleWeatherPointerUp}
-                    className="relative flex-1 min-h-[7rem] sm:min-h-[8.5rem] border border-paper/25 bg-charcoal-soft px-2 sm:px-3 py-2.5 sm:py-3.5 flex items-center justify-between gap-1.5 sm:gap-2 overflow-hidden select-none touch-pan-y"
+                    className="relative flex-1 min-h-[7rem] sm:min-h-[8.5rem] border border-charcoal/15 bg-paper px-2 sm:px-3 py-2.5 sm:py-3.5 flex items-center justify-between gap-1.5 sm:gap-2 overflow-hidden select-none touch-pan-y"
                   >
                     <button
                       type="button"
                       onClick={() => slideDay(activeDayIndex - 1, -1)}
                       aria-label="Previous day forecast"
-                      className="z-10 inline-flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center border border-paper/30 bg-charcoal text-paper hover:bg-signal hover:border-signal transition-colors cursor-pointer"
+                      className="z-10 inline-flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center border border-charcoal/20 bg-paper-bright text-charcoal hover:bg-signal hover:border-signal hover:text-paper transition-colors cursor-pointer"
                     >
                       <ChevronLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                     </button>
@@ -337,25 +337,25 @@ export function GoodToKnowSection() {
                           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                           className="w-full flex flex-col items-center text-center gap-1 sm:gap-1.5 px-1"
                         >
-                          <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.08em] text-signal-bright">
+                          <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.08em] text-signal">
                             {activeDay.fullLabel}
                           </span>
 
                           <div className="flex items-center justify-center gap-2 sm:gap-3">
                             <WeatherConditionIcon
                               code={displayedCode}
-                              className="h-6 w-6 sm:h-8 sm:w-8 text-signal-bright shrink-0"
+                              className="h-6 w-6 sm:h-8 sm:w-8 text-signal shrink-0"
                             />
-                            <p className="font-display text-3xl sm:text-5xl text-paper leading-none tabular-nums">
+                            <p className="font-display text-3xl sm:text-5xl text-charcoal leading-none tabular-nums">
                               {displayedTemp}°C
                             </p>
                           </div>
 
-                          <p className="font-body text-[0.6875rem] sm:text-sm font-semibold text-paper/90 leading-tight">
+                          <p className="font-body text-[0.6875rem] sm:text-sm font-semibold text-charcoal/90 leading-tight">
                             {describeWeather(displayedCode)}
                           </p>
 
-                          <p className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-paper/70 tabular-nums">
+                          <p className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-charcoal/70 tabular-nums">
                             HIGH {activeDay.maxTemp}° · LOW {activeDay.minTemp}°
                           </p>
                         </motion.div>
@@ -366,19 +366,19 @@ export function GoodToKnowSection() {
                       type="button"
                       onClick={() => slideDay(activeDayIndex + 1, 1)}
                       aria-label="Next day forecast"
-                      className="z-10 inline-flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center border border-paper/30 bg-charcoal text-paper hover:bg-signal hover:border-signal transition-colors cursor-pointer"
+                      className="z-10 inline-flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center border border-charcoal/20 bg-paper-bright text-charcoal hover:bg-signal hover:border-signal hover:text-paper transition-colors cursor-pointer"
                     >
                       <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                     </button>
                   </div>
                 </div>
               ) : weatherError ? (
-                <p className="font-body text-[0.625rem] sm:text-xs text-paper/85 leading-snug">
+                <p className="font-body text-[0.625rem] sm:text-xs text-charcoal/85 leading-snug">
                   Current forecast is temporarily unavailable. Typical April weather in Villanueva del
                   Trabuco is 17-22°C by day and 9-12°C in the evening hills.
                 </p>
               ) : (
-                <p className="font-body text-[0.625rem] sm:text-xs text-paper/80">
+                <p className="font-body text-[0.625rem] sm:text-xs text-charcoal/75">
                   Loading live weather forecast for Villanueva del Trabuco...
                 </p>
               )}
@@ -455,27 +455,15 @@ export function GoodToKnowSection() {
               </div>
             </div>
 
-            {/* Text First + Crisp Editorial Pointer Arrow Pointing Directly at Ready for Departure */}
-            <div className="flex flex-row items-center justify-start gap-2 sm:gap-3 pt-1 px-1 sm:px-2">
-              <div className="flex flex-col gap-0.5 sm:gap-1 min-w-0">
-                <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-signal">
-                  READY FOR DEPARTURE
-                </span>
-                <p className="font-display text-sm sm:text-xl md:text-2xl tracking-wide text-charcoal uppercase leading-tight">
-                  {VENUE_NAME} · {VENUE_TOWN}
-                </p>
-                <p className="editorial-slogan text-xs sm:text-xl text-charcoal/80">
-                  pack for hillside mornings &amp; creative evenings
-                </p>
-              </div>
-
+            {/* Editorial Pointer Next to the Weather Window Pointing Directly Left at It + Explanation Beside */}
+            <div className="flex flex-row items-center justify-start gap-2.5 sm:gap-3.5 pt-1 px-1 sm:px-2">
               <div
                 aria-hidden="true"
                 className="shrink-0 select-none flex items-center justify-center"
               >
                 <svg
                   viewBox="0 0 28 28"
-                  className="w-7 h-7 sm:w-9 sm:h-9 drop-shadow-[0_3px_6px_rgba(34,33,31,0.22)]"
+                  className="w-7 h-7 sm:w-10 sm:h-10 -rotate-[28deg] drop-shadow-[0_3px_6px_rgba(34,33,31,0.22)]"
                 >
                   <path
                     d="M4 3 L11 23 L14.5 16.5 L22 14 L4 3 Z"
@@ -491,6 +479,18 @@ export function GoodToKnowSection() {
                     strokeLinecap="square"
                   />
                 </svg>
+              </div>
+
+              <div className="flex flex-col gap-0.5 sm:gap-1 min-w-0">
+                <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-signal">
+                  LIVE WEATHER WINDOW · {VENUE_TOWN}
+                </span>
+                <p className="font-display text-sm sm:text-xl md:text-2xl tracking-wide text-charcoal uppercase leading-tight">
+                  CHECK THE 6-DAY FORECAST BEFORE PACKING
+                </p>
+                <p className="font-body text-[0.625rem] sm:text-xs text-charcoal/80 leading-snug">
+                  Swipe or tap the arrows in the weather box on the left to preview daily temperatures at {VENUE_NAME}.
+                </p>
               </div>
             </div>
           </div>

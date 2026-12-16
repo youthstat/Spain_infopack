@@ -1,4 +1,5 @@
-import { ExternalLink, Home, Plane } from 'lucide-react';
+import { ChevronDown, ChevronUp, ExternalLink, Home, Plane } from 'lucide-react';
+import { useState } from 'react';
 import {
   MALAGA_AIRPORT_MAPS_URL,
   MALAGA_AIRPORT_ROUTE,
@@ -11,6 +12,8 @@ import {
 import { AndalusiaMapFrame } from '../common/AndalusiaMapFrame';
 
 export function TravelMapSection() {
+  const [isRouteExpanded, setIsRouteExpanded] = useState(false);
+
   return (
     <section
       id="travel"
@@ -40,11 +43,11 @@ export function TravelMapSection() {
             </div>
 
             {/* Required Arrival Gateway Box */}
-            <div className="border border-paper/25 bg-charcoal-soft p-2 sm:p-3.5 flex flex-col gap-1 sm:gap-1.5">
-              <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.05em] sm:tracking-[0.14em] text-signal-bright block">
+            <div className="border-2 border-signal-bright bg-charcoal-soft p-2.5 sm:p-4 flex flex-col gap-1 sm:gap-1.5">
+              <span className="font-mono text-[0.625rem] sm:text-xs font-bold uppercase tracking-[0.05em] sm:tracking-[0.14em] text-signal-bright block">
                 ARRIVAL GATEWAY · MALAGA (AGP)
               </span>
-              <p className="font-body text-[0.5625rem] sm:text-[0.8125rem] text-paper/90 leading-snug">
+              <p className="font-body text-[0.75rem] sm:text-[0.9375rem] text-paper/90 leading-snug sm:leading-relaxed">
                 Fly into Malaga Airport (AGP) by <strong className="text-paper">18:00 on 5 April</strong>{' '}
                 and book return departures from <strong className="text-paper">11:00 on 12 April</strong>.
                 Up to 2 extra self-funded days are allowed.
@@ -52,62 +55,108 @@ export function TravelMapSection() {
             </div>
 
             {/* Step-by-Step Guide to Albergue Cien Canos */}
-            <div className="border border-paper/25 bg-charcoal-soft p-2 sm:p-3.5 flex flex-col gap-1.5 sm:gap-2.5">
-              <div className="border-b border-paper/15 pb-1.5 sm:pb-2">
-                <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.05em] sm:tracking-[0.14em] text-signal-bright block truncate">
-                  ONWARD TRANSFER · {VENUE_TOWN}
-                </span>
-                <h3 className="font-body text-[0.6875rem] sm:text-sm font-bold text-paper mt-0.5 leading-tight">
-                  How to Reach {VENUE_NAME}
-                </h3>
+            <div
+              className={`relative border border-paper/25 bg-charcoal-soft p-2.5 sm:p-4 flex flex-col gap-2 sm:gap-3 sm:flex-1 sm:justify-between ${
+                isRouteExpanded
+                  ? ''
+                  : 'flex-1 min-h-[16rem] overflow-hidden sm:min-h-0 sm:overflow-visible'
+              }`}
+            >
+              <div
+                className={`flex flex-col gap-2 sm:gap-3 ${
+                  isRouteExpanded ? '' : 'max-sm:absolute max-sm:inset-x-2.5 max-sm:top-2.5'
+                }`}
+              >
+                <div className="border-b border-paper/15 pb-1.5 sm:pb-2">
+                  <span className="font-mono text-[0.5625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.05em] sm:tracking-[0.14em] text-signal-bright block truncate">
+                    ONWARD TRANSFER · {VENUE_TOWN}
+                  </span>
+                  <h3 className="font-body text-[0.875rem] sm:text-base font-bold text-paper mt-0.5 leading-tight">
+                    How to Reach {VENUE_NAME}
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-0.5 sm:gap-2 font-mono text-[0.625rem] sm:text-xs uppercase tracking-wider text-paper/90 border-b border-paper/15 pb-1.5 sm:pb-2">
+                  <span className="truncate">{MALAGA_AIRPORT_ROUTE.transitLine}</span>
+                  <span className="truncate sm:text-right">{MALAGA_AIRPORT_ROUTE.duration}</span>
+                </div>
+
+                <p className="font-body text-[0.75rem] sm:text-[0.875rem] text-paper/85 leading-snug sm:leading-relaxed">
+                  {MALAGA_AIRPORT_ROUTE.summary}
+                </p>
+
+                <ol className="flex flex-col gap-1.5 sm:gap-2 pt-0.5 list-decimal pl-3.5 sm:pl-4">
+                  {MALAGA_AIRPORT_ROUTE.steps.map((step) => (
+                    <li
+                      key={step}
+                      className="text-[0.75rem] sm:text-[0.875rem] text-paper/90 leading-snug sm:leading-relaxed pl-0.5 sm:pl-1"
+                    >
+                      {step}
+                    </li>
+                  ))}
+                </ol>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-0.5 sm:gap-2 font-mono text-[0.5rem] sm:text-[0.6875rem] uppercase tracking-wider text-paper/90 border-b border-paper/15 pb-1.5 sm:pb-2">
-                <span className="truncate">{MALAGA_AIRPORT_ROUTE.transitLine}</span>
-                <span className="truncate sm:text-right">{MALAGA_AIRPORT_ROUTE.duration}</span>
+              <div
+                className={`${
+                  isRouteExpanded ? 'flex' : 'hidden sm:flex'
+                } flex-wrap items-center justify-between gap-1.5 sm:gap-2 pt-1.5 sm:pt-2 border-t border-paper/15`}
+              >
+                <div className="flex flex-wrap items-center gap-1 sm:gap-2">
+                  <a
+                    href={MALAGA_AIRPORT_ROUTE.timetableUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 border border-paper/35 bg-charcoal px-1.5 sm:px-2.5 py-1 sm:py-1.5 font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-paper hover:bg-signal hover:border-signal transition-colors"
+                  >
+                    <span>ALSA Bus</span>
+                    <ExternalLink className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={MALAGA_AIRPORT_MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 border border-paper/25 bg-charcoal px-1.5 sm:px-2.5 py-1 sm:py-1.5 font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-paper hover:bg-marine transition-colors"
+                  >
+                    <span>AGP Map</span>
+                    <ExternalLink className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={VENUE_MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 border border-paper/25 bg-charcoal px-1.5 sm:px-2.5 py-1 sm:py-1.5 font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-paper hover:bg-marine transition-colors"
+                  >
+                    <span>Venue Map</span>
+                    <ExternalLink className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
+                  </a>
+                </div>
+
+                {isRouteExpanded && (
+                  <button
+                    type="button"
+                    onClick={() => setIsRouteExpanded(false)}
+                    aria-label="Collapse transfer instructions"
+                    className="sm:hidden inline-flex items-center justify-center h-6 w-6 border border-paper/30 bg-charcoal text-paper hover:bg-signal transition-colors cursor-pointer"
+                  >
+                    <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                )}
               </div>
 
-              <p className="font-body text-[0.5625rem] sm:text-xs text-paper/80 leading-snug">
-                {MALAGA_AIRPORT_ROUTE.summary}
-              </p>
-
-              <ol className="flex flex-col gap-1 sm:gap-1.5 pt-0.5 list-decimal pl-3 sm:pl-4">
-                {MALAGA_AIRPORT_ROUTE.steps.map((step) => (
-                  <li key={step} className="text-[0.5625rem] sm:text-[0.75rem] text-paper/90 leading-snug pl-0.5 sm:pl-1">
-                    {step}
-                  </li>
-                ))}
-              </ol>
-
-              <div className="flex flex-wrap items-center gap-1 sm:gap-2 pt-1">
-                <a
-                  href={MALAGA_AIRPORT_ROUTE.timetableUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 border border-paper/35 bg-charcoal px-1.5 sm:px-2.5 py-1 sm:py-1.5 font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-paper hover:bg-signal hover:border-signal transition-colors"
-                >
-                  <span>ALSA Bus</span>
-                  <ExternalLink className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
-                </a>
-                <a
-                  href={MALAGA_AIRPORT_MAPS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 border border-paper/25 bg-charcoal px-1.5 sm:px-2.5 py-1 sm:py-1.5 font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-paper hover:bg-marine transition-colors"
-                >
-                  <span>AGP Map</span>
-                  <ExternalLink className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
-                </a>
-                <a
-                  href={VENUE_MAPS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 border border-paper/25 bg-charcoal px-1.5 sm:px-2.5 py-1 sm:py-1.5 font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-paper hover:bg-marine transition-colors"
-                >
-                  <span>Venue Map</span>
-                  <ExternalLink className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
-                </a>
-              </div>
+              {/* Mobile Fade + Down-Arrow Expand Button */}
+              {!isRouteExpanded && (
+                <div className="sm:hidden absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-charcoal-soft via-charcoal-soft/90 to-transparent flex items-end justify-center pb-1.5 pointer-events-none">
+                  <button
+                    type="button"
+                    onClick={() => setIsRouteExpanded(true)}
+                    aria-label="Expand transfer instructions"
+                    className="pointer-events-auto inline-flex items-center justify-center h-7 w-10 border border-paper/35 bg-charcoal/95 text-paper shadow-md hover:bg-signal hover:border-signal transition-colors cursor-pointer"
+                  >
+                    <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 
@@ -213,34 +262,36 @@ export function TravelMapSection() {
             </div>
 
             {/* Official Country Travel Reimbursement Limits Underneath Map (Full Right-Column Width) */}
-            <div className="border-t border-paper/20 pt-2.5 sm:pt-4 flex flex-col gap-2 sm:gap-3 w-full">
-              <div className="flex flex-col gap-0.5">
-                <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-signal-bright">
-                  ROUND TRIP · OFFICIAL ERASMUS+ BUDGETS
-                </span>
-                <h3 className="font-display text-base sm:text-xl tracking-wide text-paper uppercase leading-tight">
-                  Travel Reimbursement Limits
-                </h3>
+            <div className="border-t border-paper/20 pt-2.5 sm:pt-4 flex flex-col gap-2 sm:gap-3 w-full sm:flex-1 sm:justify-between">
+              <div className="flex flex-col gap-2 sm:gap-3">
+                <div className="flex flex-col gap-0.5">
+                  <span className="font-mono text-[0.625rem] sm:text-xs font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-signal-bright">
+                    ROUND TRIP · OFFICIAL ERASMUS+ BUDGETS
+                  </span>
+                  <h3 className="font-display text-xl sm:text-2xl tracking-wide text-paper uppercase leading-tight">
+                    Travel Reimbursement Limits
+                  </h3>
+                </div>
+                <p className="font-body text-[0.75rem] sm:text-[0.9375rem] text-paper/85 leading-snug sm:leading-relaxed">
+                  Limits cover round-trip travel plus local transit (train/bus) from your city to
+                  the airport and onward in Spain. Keep all{' '}
+                  <strong className="text-paper">
+                    e-tickets, invoices, boarding passes, and bus or train receipts
+                  </strong>
+                  .
+                </p>
               </div>
-              <p className="font-body text-[0.5625rem] sm:text-[0.8125rem] text-paper/80 leading-snug">
-                Limits cover round-trip travel plus local transit (train/bus) from your city to
-                the airport and onward in Spain. Keep all{' '}
-                <strong className="text-paper">
-                  e-tickets, invoices, boarding passes, and bus or train receipts
-                </strong>
-                .
-              </p>
 
               <div className="grid grid-cols-3 gap-1.5 sm:gap-2 w-full">
                 {PARTICIPANT_COUNTRIES.map((country) => (
                   <div
                     key={country.code}
-                    className="border border-paper/20 bg-charcoal-soft p-1.5 sm:p-2 min-w-0"
+                    className="border border-paper/20 bg-charcoal-soft p-1.5 sm:p-2.5 min-w-0"
                   >
-                    <span className="font-mono text-[0.45rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-paper/70 block truncate">
+                    <span className="font-body text-[0.75rem] sm:text-[0.9375rem] font-bold uppercase tracking-wide text-paper/80 block truncate">
                       {country.isHost ? 'SPAIN (HOST)' : country.name}
                     </span>
-                    <p className="font-display text-sm sm:text-lg text-white mt-0.5 tabular-nums">
+                    <p className="font-display text-xl sm:text-[2rem] leading-none tracking-wide text-paper mt-1 sm:mt-1.5 tabular-nums">
                       {country.reimbursementLimit}
                     </p>
                   </div>
