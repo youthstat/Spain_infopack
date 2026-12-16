@@ -78,7 +78,7 @@ export function CulturalSection() {
                 stories, flavours and traditions shared
               </p>
             </div>
-            <p className="font-body text-[0.9375rem] leading-snug text-paper/90 text-pretty">
+            <p className="font-body text-[1.1875rem] sm:text-[0.9375rem] leading-snug text-paper/90 text-pretty">
               Evenings are for sharing who we are beyond sessions: stories, music, traditions, and a
               warm souvenir exchange between all six countries.
             </p>
@@ -173,10 +173,10 @@ export function CulturalSection() {
               <Info className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
-          <h3 className="font-body text-base font-bold text-paper">
+          <h3 className="font-body text-[1.25rem] sm:text-base font-bold text-paper">
             Share Your Heritage
           </h3>
-          <p className="font-body text-[0.9375rem] sm:text-[0.875rem] leading-snug text-paper/85">
+          <p className="font-body text-[1.1875rem] sm:text-[0.875rem] leading-snug text-paper/85">
             Present your country interactively through traditional songs, dances, customs,
             national attire, and local food tastings. Bring your national flag and let others
             truly feel your culture&apos;s atmosphere.
@@ -190,11 +190,11 @@ export function CulturalSection() {
               <span className="font-mono text-[0.5625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-paper/80">
                 SOUVENIR EXCHANGE
               </span>
-              <h3 className="font-display text-xl sm:text-2xl tracking-wide text-paper uppercase leading-none">
+              <h3 className="font-display text-2xl tracking-wide text-paper uppercase leading-none">
                 Bring Something to Swap
               </h3>
             </div>
-            <p className="font-body text-[0.9375rem] sm:text-[0.8125rem] leading-snug text-paper/85 md:max-w-xl md:text-right">
+            <p className="font-body text-[1.1875rem] sm:text-[0.8125rem] leading-snug text-paper/85 md:max-w-xl md:text-right">
               We will host a friendly souvenir exchange during the week. Pack small, meaningful
               keepsakes from your home country to trade with fellow participants.
             </p>

@@ -12,11 +12,11 @@ export function HeroSection() {
 
   return (
     <header id="top" className="bg-paper text-charcoal border-b border-charcoal/20">
-      <div className="max-w-6xl mx-auto px-8 sm:px-8 lg:px-10 pt-6 pb-5 flex flex-col gap-3.5">
+      <div className="max-w-6xl mx-auto px-8 sm:px-8 lg:px-10 pt-7 pb-6 md:pt-6 md:pb-5 flex flex-col gap-5 md:gap-3.5">
         {/* Header Block: Centered Stacked Flow on Mobile | Overlapping Stamp Split on Desktop */}
-        <div className="relative flex flex-col gap-2 sm:gap-1.5">
+        <div className="relative flex flex-col gap-3 md:gap-1.5">
           <div className="flex items-center md:items-start justify-center md:justify-between gap-2 sm:gap-3">
-            <span className="mono-kicker text-charcoal/75 whitespace-nowrap pt-0.5">
+            <span className="font-mono text-[1.0625rem] md:text-[0.6875rem] font-bold tracking-[0.14em] uppercase text-charcoal/75 whitespace-nowrap pt-0.5">
               YOUTH EXCHANGE · ERASMUS+
             </span>
 
@@ -39,7 +39,7 @@ export function HeroSection() {
           </div>
 
           {/* Split Masthead Headline (Centered on Mobile, Split on Desktop) */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-end text-center md:text-left">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end text-center md:text-left">
             <div className="md:col-span-7 min-w-0">
               <h1 className="font-display uppercase text-[clamp(4.6rem,11.2vw,5.4rem)] md:text-[clamp(3.15rem,6.8vw,5.4rem)] leading-[0.87] tracking-[-0.01em] text-signal">
                 VOICES IN ACTION
@@ -49,9 +49,9 @@ export function HeroSection() {
               </p>
 
               {/* Mobile: Enlarged Bold Framed Single-Line Date */}
-              <div className="md:hidden mt-2.5 flex justify-center">
-                <div className="inline-flex items-center border border-charcoal bg-paper-bright px-3.5 py-1.5">
-                  <span className="font-mono text-lg sm:text-xl font-bold uppercase tracking-[0.12em] text-charcoal whitespace-nowrap leading-none">
+              <div className="md:hidden mt-4 flex justify-center">
+                <div className="inline-flex items-center border border-charcoal bg-paper-bright px-4 py-1.5">
+                  <span className="font-mono text-[1.375rem] sm:text-2xl font-bold uppercase tracking-[0.12em] text-charcoal whitespace-nowrap leading-none">
                     5-12 APRIL 2027
                   </span>
                 </div>
@@ -59,7 +59,7 @@ export function HeroSection() {
             </div>
 
             <div className="md:col-span-5 md:pt-10 md:-ml-3">
-              <p className="font-mono text-[0.6875rem] uppercase tracking-[0.07em] leading-[1.45] text-charcoal/85 text-pretty">
+              <p className="font-mono text-[0.9375rem] md:text-[0.6875rem] uppercase tracking-[0.06em] leading-[1.4] text-charcoal/85 text-pretty">
                 FOSTERING YOUTH PARTICIPATION, WELL-BEING, AND SOCIAL COHESION IN RURAL AND URBAN
                 EUROPE. 36 PARTICIPANTS FROM SIX COUNTRIES AT ALBERGUE CIEN CANOS.
               </p>

@@ -66,7 +66,7 @@ export function ExploreTenerifeSection() {
             </p>
           </div>
           <div className="col-span-7 min-w-0">
-            <p className="font-body text-[0.875rem] leading-snug text-charcoal/85 text-pretty">
+            <p className="font-body text-[1.1875rem] sm:text-[0.875rem] leading-snug text-charcoal/85 text-pretty">
               Here are a few places near our exchange location that{' '}
               <strong className="font-bold text-charcoal">we recommend</strong> visiting during free
               time or optional extra days.
@@ -395,7 +395,7 @@ export function ExploreTenerifeSection() {
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-3 border border-charcoal/20 bg-paper px-2.5 sm:px-3 py-1.5 sm:py-2 font-mono text-[0.6875rem] sm:text-xs text-charcoal">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-3 border border-charcoal/20 bg-paper px-2.5 sm:px-3 py-1.5 sm:py-2 font-mono text-[0.9375rem] sm:text-xs text-charcoal">
               <span className="font-bold text-signal uppercase">From Our Hostel:</span>
               <span className="inline-flex items-center gap-1">
                 <Bus className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
@@ -408,7 +408,7 @@ export function ExploreTenerifeSection() {
               </span>
             </div>
 
-            <p className="font-body text-[0.9375rem] leading-snug sm:leading-relaxed text-charcoal/90 text-pretty">
+            <p className="font-body text-[1.1875rem] sm:text-[0.9375rem] leading-snug sm:leading-relaxed text-charcoal/90 text-pretty">
               {activeSpot.description}
             </p>
             <p className="font-mono text-[0.5625rem] sm:text-[0.6875rem] uppercase tracking-wider text-charcoal/70 pt-0.5 sm:pt-1">

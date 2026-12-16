@@ -301,7 +301,7 @@ export function AboutSection() {
 
           {/* About Copy */}
           <div className="col-span-7 flex flex-col justify-center gap-2 sm:gap-3.5 min-w-0">
-            <p className="font-body text-[0.875rem] sm:text-[0.9375rem] leading-snug sm:leading-relaxed text-paper/95 text-pretty">
+            <p className="font-body text-[1.1875rem] sm:text-[0.9375rem] leading-snug sm:leading-relaxed text-paper/95 text-pretty">
               Many young people feel unheard in their communities.{' '}
               <strong className="font-bold text-signal-bright">Voices in Action</strong> brings them
               together from different countries to explore why, and to find ways to change it.
@@ -312,11 +312,11 @@ export function AboutSection() {
               , they build confidence, skills and friendships, then take ideas back home.
             </p>
 
-            <div className="border border-paper/25 bg-charcoal-soft p-2 sm:p-3">
-              <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-signal-bright block mb-0.5 sm:mb-1">
+            <div className="hidden sm:block border border-paper/25 bg-charcoal-soft p-2 sm:p-3">
+              <span className="font-mono text-[0.625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-signal-bright block mb-0.5 sm:mb-1">
                 NON-FORMAL EDUCATION · ERASMUS+
               </span>
-              <p className="font-body text-[0.6875rem] sm:text-xs leading-snug text-paper/85 text-pretty">
+              <p className="font-body text-[0.9375rem] sm:text-xs leading-snug text-paper/85 text-pretty">
                 Every session runs through active participation, peer dialogue, and collaborative
                 creation, resulting in open resources that local youth communities can freely reuse.
               </p>

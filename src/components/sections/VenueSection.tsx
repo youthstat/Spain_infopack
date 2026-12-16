@@ -66,11 +66,11 @@ export function VenueSection() {
                 </p>
               </div>
 
-              <span className="font-mono text-[0.75rem] sm:text-[0.8125rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-charcoal/75 leading-tight">
+              <span className="font-mono text-[0.9375rem] sm:text-[0.8125rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-charcoal/75 leading-tight">
                 {VENUE_ADDRESS}
               </span>
 
-              <p className="font-body text-[1.125rem] leading-snug text-charcoal/85 text-pretty">
+              <p className="font-body text-[1.1875rem] sm:text-[1.125rem] leading-snug text-charcoal/85 text-pretty">
                 We stay at <strong className="font-bold text-signal">{VENUE_NAME}</strong> in
                 Villanueva del Trabuco. Shared rooms and full-board meals are covered 100% by the
                 Erasmus+ grant during 5-12 April 2027.
@@ -81,7 +81,7 @@ export function VenueSection() {
                 {VENUE_FACILITIES.map((facility) => (
                   <div
                     key={facility}
-                    className="border border-charcoal/20 bg-paper px-2.5 py-2 sm:py-1.5 font-body text-[0.9375rem] sm:text-[0.8125rem] font-semibold text-charcoal/90 leading-tight"
+                    className="border border-charcoal/20 bg-paper px-2.5 py-2 sm:py-1.5 font-body text-[1.125rem] sm:text-[0.8125rem] font-semibold text-charcoal/90 leading-tight"
                   >
                     {facility}
                   </div>
@@ -90,7 +90,7 @@ export function VenueSection() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 pt-2.5 border-t border-charcoal/20">
-              <span className="font-mono text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-charcoal/65">
+              <span className="font-mono text-[0.8125rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-charcoal/65">
                 100% COVERED BY ERASMUS+
               </span>
               <div className="flex flex-wrap items-center gap-2">
@@ -98,7 +98,7 @@ export function VenueSection() {
                   href={VENUE_MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1 border border-charcoal bg-paper px-3 py-1.5 text-charcoal font-mono text-[0.6875rem] font-bold uppercase tracking-[0.08em] sm:tracking-[0.12em] hover:bg-charcoal hover:text-paper transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1 border border-charcoal bg-paper px-3 py-1.5 text-charcoal font-mono text-[0.8125rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.08em] sm:tracking-[0.12em] hover:bg-charcoal hover:text-paper transition-colors whitespace-nowrap"
                 >
                   <span>Google Maps</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -107,7 +107,7 @@ export function VenueSection() {
                   href={VENUE_WEBSITE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1 border border-signal bg-signal px-3 py-1.5 text-paper font-mono text-[0.6875rem] font-bold uppercase tracking-[0.08em] sm:tracking-[0.12em] hover:bg-charcoal hover:border-charcoal transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1 border border-signal bg-signal px-3 py-1.5 text-paper font-mono text-[0.8125rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.08em] sm:tracking-[0.12em] hover:bg-charcoal hover:border-charcoal transition-colors whitespace-nowrap"
                 >
                   <span>Website</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

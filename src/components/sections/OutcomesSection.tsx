@@ -130,10 +130,10 @@ export function OutcomesSection() {
                       className="w-full text-left flex items-start justify-between gap-2 sm:gap-3 cursor-pointer group"
                     >
                       <div className="min-w-0">
-                        <h3 className="font-display text-sm sm:text-xl tracking-wide text-paper uppercase leading-tight group-hover:underline">
+                        <h3 className="font-display text-lg sm:text-xl tracking-wide text-paper uppercase leading-tight group-hover:underline">
                           {item.title}
                         </h3>
-                        <p className="font-body text-[0.8125rem] font-semibold text-paper/95 mt-0.5 leading-snug">
+                        <p className="font-body text-[1.125rem] sm:text-[0.8125rem] font-semibold text-paper/95 mt-0.5 leading-snug">
                           {item.subtitle}
                         </p>
                       </div>
@@ -147,14 +147,14 @@ export function OutcomesSection() {
 
                     {isExpanded && (
                       <div className="mt-1.5 sm:mt-2 bg-paper text-charcoal border border-charcoal/25 p-2 sm:p-3 flex flex-col gap-1 sm:gap-1.5">
-                        <p className="font-body text-[0.8125rem] sm:text-xs font-medium text-charcoal/90 leading-snug">
+                        <p className="font-body text-[1.125rem] sm:text-xs font-medium text-charcoal/90 leading-snug">
                           {item.description}
                         </p>
                         <ul className="flex flex-col gap-1 sm:gap-1.5 pt-1 sm:pt-1.5 border-t border-charcoal/15 list-disc pl-3.5 sm:pl-4">
                           {item.takeawayPoints.map((point) => (
                             <li
                               key={point}
-                              className="font-body text-[0.8125rem] sm:text-xs text-charcoal/80 leading-snug"
+                              className="font-body text-[1.125rem] sm:text-xs text-charcoal/80 leading-snug"
                             >
                               {point}
                             </li>

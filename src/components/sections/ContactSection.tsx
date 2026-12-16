@@ -35,24 +35,24 @@ export function ContactSection() {
               <p className="editorial-slogan text-lg sm:text-2xl text-paper mt-0.5 sm:mt-1">
                 reach out anytime before departure
               </p>
-              <p className="font-body text-[0.9375rem] sm:text-[0.875rem] leading-snug text-paper/90 mt-1.5 sm:mt-2">
+              <p className="font-body text-[1.1875rem] sm:text-[0.875rem] leading-snug text-paper/90 mt-1.5 sm:mt-2">
                 Reach out to our coordination team anytime via email.
               </p>
             </div>
 
             <div className="flex flex-col gap-1 sm:gap-1.5">
-              <span className="font-mono text-[0.625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-paper/85">
+              <span className="font-mono text-[0.75rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-paper/85">
                 STAY CONNECTED
               </span>
               <div className="divide-y divide-paper/30 border-y border-paper/30">
                 {TEAM_CONTACTS.map((contact) => (
                   <div key={contact.name} className="py-2.5 sm:py-3 flex flex-col gap-1">
-                    <p className="font-display text-lg sm:text-xl tracking-wide text-paper uppercase leading-tight">
+                    <p className="font-display text-xl tracking-wide text-paper uppercase leading-tight">
                       {contact.name}
                     </p>
                     <a
                       href={`mailto:${contact.email}`}
-                      className="font-mono text-[0.9375rem] sm:text-base font-bold text-paper underline underline-offset-4 hover:text-paper/75 self-start break-all"
+                      className="font-mono text-[1.1875rem] sm:text-base font-bold text-paper underline underline-offset-4 hover:text-paper/75 self-start break-all"
                     >
                       {contact.email}
                     </a>
@@ -86,7 +86,7 @@ export function ContactSection() {
                       aria-expanded={isOpen}
                       className="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-left flex items-center justify-between gap-2.5 sm:gap-3 hover:bg-paper-dim transition-colors cursor-pointer"
                     >
-                      <span className="font-body text-[0.9375rem] sm:text-sm font-bold text-charcoal leading-tight">
+                      <span className="font-body text-[1.1875rem] sm:text-sm font-bold text-charcoal leading-tight">
                         {faq.question}
                       </span>
                       <ChevronDown
@@ -97,7 +97,7 @@ export function ContactSection() {
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-3 sm:px-4 pb-3 sm:pb-3.5 pt-0.5 font-body text-[0.875rem] sm:text-xs leading-snug sm:leading-relaxed text-charcoal/85">
+                      <div className="px-3 sm:px-4 pb-3 sm:pb-3.5 pt-0.5 font-body text-[1.1875rem] sm:text-xs leading-snug sm:leading-relaxed text-charcoal/85">
                         {faq.answer}
                       </div>
                     )}

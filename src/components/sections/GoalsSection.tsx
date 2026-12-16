@@ -35,19 +35,19 @@ export function GoalsSection() {
           </div>
         </div>
 
-        {/* 5 Core Goal Columns in One Horizontal Row (Desktop Layout Preserved on Mobile) */}
+        {/* 5 Core Goal Cards: Single-Row 5-Col Grid Across All Viewports */}
         <div className="relative z-10 grid grid-cols-5 divide-x divide-paper/25 border border-paper/25">
           {PROJECT_GOALS.map((goal, idx) => (
             <article
               key={goal.id}
               className={`p-1.5 sm:p-3.5 bg-marine flex flex-col gap-1 sm:gap-2 min-w-0 ${
-                idx === PROJECT_GOALS.length - 1 ? 'pr-3 sm:pr-8 md:pr-10' : ''
+                idx === PROJECT_GOALS.length - 1 ? 'sm:pr-8 md:pr-10' : ''
               }`}
             >
-              <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.04em] sm:tracking-[0.14em] text-paper/75 truncate">
+              <span className="font-mono text-[0.6875rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.02em] sm:tracking-[0.14em] text-paper/75 leading-tight">
                 {goal.tag}
               </span>
-              <p className="font-body text-[0.6875rem] sm:text-[0.8125rem] leading-tight sm:leading-snug font-semibold text-paper">
+              <p className="font-body text-[0.75rem] sm:text-[0.875rem] leading-[1.3] sm:leading-snug font-semibold text-paper">
                 {goal.title}
               </p>
             </article>
