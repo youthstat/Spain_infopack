@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@theme {
+  /* Softened 4-Color Editorial Brutalism Palette */
+  --color-paper: #ECE7DC;
+  --color-paper-dim: #DFD9CC;
+  --color-paper-bright: #F5F1E8;
+
+  --color-charcoal: #22211F;
+  --color-charcoal-soft: #2D2C29;
+
+  --color-marine: #113C56;
+  --color-marine-deep: #0B2B3F;
+
+  --color-signal: #B82419;
+  --color-signal-bright: #D63B2C;
+  --color-signal-dark: #941A11;
+
+  /* 4-Font Typographic System */
+  --font-display: "Anton", sans-serif;
+  --font-editorial: "Instrument Serif", serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html,
+  body {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background-color: #ECE7DC;
+    color: #22211F;
+  }
+
+  @media (max-width: 1152px) {
+    html {
+      font-size: clamp(9px, 1.5vw, 16px);
+    }
+  }
+}
+
+@layer utilities {
+  .hero-masthead-title {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(3.3rem, 9.6vw, 7.25rem);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .poster-section-title {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(2.35rem, 4.1vw, 3.5rem);
+    line-height: 0.94;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .editorial-slogan {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    text-transform: lowercase;
+    line-height: 1.08;
+  }
+
+  .mono-kicker {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  @keyframes souvenir-marquee {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes sea-swell {
+    0% {
+      transform: translate3d(-3%, 0, 0);
+    }
+    50% {
+      transform: translate3d(3%, 1.2%, 0);
+    }
+    100% {
+      transform: translate3d(-3%, 0, 0);
+    }
+  }
+
+  @keyframes sea-shimmer {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 200% 50%;
+    }
+  }
+
+  .animate-souvenir-marquee {
+    display: flex;
+    width: max-content;
+    animation: souvenir-marquee 26s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-souvenir-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  .animate-sea-swell {
+    animation: sea-swell 8s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-sea-shimmer {
+    background-size: 200% 100%;
+    animation: sea-shimmer 12s linear infinite;
+  }
+
+  @keyframes sound-wave-expand {
+    0% {
+      transform: translate3d(0, 0, 0) scale(0.55);
+      opacity: 0.9;
+    }
+    70% {
+      opacity: 0.45;
+    }
+    100% {
+      transform: translate3d(26px, -6px, 0) scale(1.45);
+      opacity: 0;
+    }
+  }
+
+  .animate-sound-wave-1 {
+    animation: sound-wave-expand 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    will-change: transform, opacity;
+  }
+
+  .animate-sound-wave-2 {
+    animation: sound-wave-expand 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.63s infinite;
+    will-change: transform, opacity;
+  }
+
+  .animate-sound-wave-3 {
+    animation: sound-wave-expand 1.9s cubic-bezier(0.22, 1, 0.36, 1) 1.26s infinite;
+    will-change: transform, opacity;
+  }
+
+  @keyframes diagonal-wave-expand {
+    0% {
+      transform: translate3d(-6px, 6px, 0) scale(0.45);
+      opacity: 0.95;
+    }
+    65% {
+      opacity: 0.65;
+    }
+    100% {
+      transform: translate3d(38px, -18px, 0) scale(1.38);
+      opacity: 0;
+    }
+  }
+
+  @keyframes tap-hand-nudge {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    45% {
+      transform: translate3d(-4px, -5px, 0) scale(0.92);
+    }
+    70% {
+      transform: translate3d(2px, 2px, 0) scale(1.03);
+    }
+  }
+
+  .animate-diag-wave-1 {
+    animation: diagonal-wave-expand 1.65s cubic-bezier(0.2, 0.9, 0.35, 1) infinite;
+    will-change: transform, opacity;
+  }
+
+  .animate-diag-wave-2 {
+    animation: diagonal-wave-expand 1.65s cubic-bezier(0.2, 0.9, 0.35, 1) 0.55s infinite;
+    will-change: transform, opacity;
+  }
+
+  .animate-diag-wave-3 {
+    animation: diagonal-wave-expand 1.65s cubic-bezier(0.2, 0.9, 0.35, 1) 1.1s infinite;
+    will-change: transform, opacity;
+  }
+
+  .animate-tap-hand {
+    animation: tap-hand-nudge 1.45s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  @keyframes page-wave-sweep {
+    0% {
+      transform: translate3d(0, 0, 0) scale(0.28);
+      opacity: 0;
+    }
+    15% {
+      opacity: 0.42;
+    }
+    75% {
+      opacity: 0.18;
+    }
+    100% {
+      transform: translate3d(42vw, -16vh, 0) scale(2.8);
+      opacity: 0;
+    }
+  }
+
+  .animate-page-wave-1 {
+    animation: page-wave-sweep 5.4s cubic-bezier(0.16, 0.84, 0.44, 1) infinite;
+    will-change: transform, opacity;
+  }
+
+  .animate-page-wave-2 {
+    animation: page-wave-sweep 5.4s cubic-bezier(0.16, 0.84, 0.44, 1) 1.8s infinite;
+    will-change: transform, opacity;
+  }
+
+  .animate-page-wave-3 {
+    animation: page-wave-sweep 5.4s cubic-bezier(0.16, 0.84, 0.44, 1) 3.6s infinite;
+    will-change: transform, opacity;
+  }
+}
