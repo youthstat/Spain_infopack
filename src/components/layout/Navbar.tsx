@@ -1,9 +1,29 @@
+import {
+  Compass,
+  Home,
+  Mail,
+  Megaphone,
+  Plane,
+  Puzzle,
+  Users,
+} from 'lucide-react';
+import type { ComponentType } from 'react';
 import { NAV_ITEMS } from '../../data/infopackData';
 import { BrandLogo, EuCoFundedBadge } from '../common/BrandLogo';
 
 interface NavbarProps {
   activeSectionId: string;
 }
+
+const MOBILE_NAV_ICONS: Record<string, ComponentType<{ className?: string }>> = {
+  why: Megaphone,
+  participants: Users,
+  outcomes: Puzzle,
+  venue: Home,
+  travel: Plane,
+  explore: Compass,
+  contact: Mail,
+};
 
 export function Navbar({ activeSectionId }: NavbarProps) {
   const handleLinkClick = (href: string) => {
@@ -61,27 +81,47 @@ export function Navbar({ activeSectionId }: NavbarProps) {
         </nav>
       </div>
 
-      {/* Mobile-only Brutalist Bottom Rail */}
+      {/* Mobile-only Bottom Sticker Navigation Bar */}
       <nav
         aria-label="Mobile section switcher"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-paper border-t border-charcoal/25 pb-[env(safe-area-inset-bottom)]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-charcoal text-paper border-t-2 border-paper/25 shadow-[0_-8px_22px_rgba(0,0,0,0.38)] pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="grid grid-cols-7 divide-x divide-charcoal/15 w-full">
-          {NAV_ITEMS.map((item) => {
+        <div className="grid grid-cols-7 divide-x divide-paper/20 w-full">
+          {NAV_ITEMS.map((item, idx) => {
             const isActive = activeSectionId === item.id;
+            const StickerIcon = MOBILE_NAV_ICONS[item.id] ?? Compass;
+            const stickerTilt = idx % 2 === 0 ? '-rotate-3' : 'rotate-3';
+
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => handleLinkClick(item.href)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`min-w-0 py-2.5 px-1 font-mono text-[0.625rem] font-bold uppercase tracking-wider text-center truncate transition-colors cursor-pointer ${
+                className={`flex flex-col items-center justify-start gap-1 py-1.5 px-1 min-w-0 text-center transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-signal text-paper'
-                    : 'text-charcoal/80 hover:text-charcoal hover:bg-paper-dim'
+                    ? 'bg-charcoal-soft text-paper'
+                    : 'text-paper/80 hover:text-paper hover:bg-charcoal-soft/70'
                 }`}
               >
-                {item.label}
+                <span
+                  aria-hidden="true"
+                  className={`h-6 w-6 inline-flex items-center justify-center border transition-transform ${stickerTilt} ${
+                    isActive
+                      ? 'bg-signal text-paper border-paper shadow-[0_2px_6px_rgba(0,0,0,0.45)] scale-105'
+                      : 'bg-paper text-charcoal border-charcoal shadow-[0_2px_4px_rgba(0,0,0,0.35)]'
+                  }`}
+                >
+                  <StickerIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+                <span
+                  lang="en"
+                  className={`font-mono text-[8px] font-bold uppercase leading-[1.1] tracking-tight w-full break-words hyphens-auto ${
+                    isActive ? 'text-signal-bright' : 'text-paper/85'
+                  }`}
+                >
+                  {item.label}
+                </span>
               </button>
             );
           })}

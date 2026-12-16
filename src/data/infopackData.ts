@@ -16,13 +16,15 @@ const BASE = import.meta.env.BASE_URL;
 export const ASSETS = {
   heroCover: `${BASE}assets/aistudio/hero_cover_fast.webp`,
   erasmusLogo: `${BASE}assets/aistudio/erasmus_logo.webp`,
+  logoMegaphone: `${BASE}assets/aistudio/logo_megaphone_transparent.webp`,
   aboutVillage: `${BASE}assets/aistudio/about_village.webp`,
   megaphoneSticker: `${BASE}assets/aistudio/megaphone_hand_sticker.webp`,
   megaphoneAudio: `${BASE}assets/aistudio/Voices_in_Action_rally_a06f6786.mp3`,
   outcomesPuzzleBody: `${BASE}assets/aistudio/outcomes_puzzle_body.webp`,
   outcomesPuzzleHand: `${BASE}assets/aistudio/outcomes_puzzle_hand.webp`,
   goalsHalftoneFace: `${BASE}assets/aistudio/goals_halftone_face.webp`,
-  andalusiaMap: `${BASE}assets/aistudio/andalusia_map_fast.webp`,
+  andalusiaMap: `${BASE}assets/aistudio/andalusia_map_hd.webp`,
+  cienCanosEntrance: `${BASE}assets/aistudio/cien_canos_entrance.webp`,
   cienCanosPool: `${BASE}assets/aistudio/cien_canos_pool.webp`,
   cienCanosRoom: `${BASE}assets/aistudio/cien_canos_room.webp`,
   cienCanosView: `${BASE}assets/aistudio/cien_canos_view.webp`,
@@ -37,6 +39,9 @@ export const ASSETS = {
   culturalUkrainianTreats: `${BASE}assets/aistudio/cultural_ukrainian_treats.webp`,
   culturalBuffet: `${BASE}assets/aistudio/cultural_buffet.webp`,
   culturalHeritage: `${BASE}assets/aistudio/cultural_heritage.webp`,
+  culturalMoldovaTable: `${BASE}assets/aistudio/cultural_moldova_table.webp`,
+  culturalUkrainianNight: `${BASE}assets/aistudio/cultural_ukrainian_night.webp`,
+  goodToKnowSticker: `${BASE}assets/aistudio/good_to_know_hand_sticker.webp`,
   placeMalaga: `${BASE}assets/aistudio/place_malaga.webp`,
   placeCaminito: `${BASE}assets/aistudio/place_caminito.webp`,
   placeRonda: `${BASE}assets/aistudio/place_ronda.webp`,
@@ -68,6 +73,12 @@ export const VENUE_COORDS = {
 
 export const VENUE_PHOTOS = [
   {
+    id: 'venue-entrance',
+    src: ASSETS.cienCanosEntrance,
+    alt: 'Courtyard and main entrance of Albergue Cien Canos with colorful murals and shade trees',
+    caption: 'Courtyard & Main Entrance',
+  },
+  {
     id: 'venue-pool',
     src: ASSETS.cienCanosPool,
     alt: 'Outdoor swimming pool and main residential building of Albergue Cien Canos backed by Andalusian mountains',
@@ -88,6 +99,13 @@ export const VENUE_PHOTOS = [
 ] as const;
 
 export const CULTURAL_PHOTOS: CulturalPhoto[] = [
+  {
+    id: 'cultural-moldova-table',
+    src: ASSETS.culturalMoldovaTable,
+    alt: 'Cultural evening tasting table draped in a national flag with traditional bread, chocolates, and regional wine',
+    caption: 'National Flag Table, Bread & Regional Wine',
+    objectPosition: 'center 55%',
+  },
   {
     id: 'cultural-dance',
     src: ASSETS.culturalDance,
@@ -122,6 +140,13 @@ export const CULTURAL_PHOTOS: CulturalPhoto[] = [
     alt: 'Participants in traditional attire presenting homemade sweets and heritage drinks at cultural night',
     caption: 'Local Treats, Stories & Traditions',
     objectPosition: 'center 32%',
+  },
+  {
+    id: 'cultural-ukrainian-night',
+    src: ASSETS.culturalUkrainianNight,
+    alt: 'Cultural evening spread on an embroidered traditional cloth with sweets, snacks, and keepsakes',
+    caption: 'Embroidered Cloth, Traditional Sweets & Drinks',
+    objectPosition: 'center 52%',
   },
 ];
 
@@ -376,7 +401,9 @@ export const EXPLORE_SPOTS: ExploreSpot[] = [
     cityLabel: 'Malaga · Costa del Sol',
     category: 'Host Hub',
     shortNote: 'Arrival gateway, historic centre & Mediterranean harbour',
-    travelTime: 'Arrival city (AGP)',
+    travelTime: '~50m car · ~1h bus',
+    carTime: '~50 min by car',
+    busTime: '~1 hr by ALSA bus',
     description:
       'A sunlit Mediterranean port city mixing Roman amphitheatres, Moorish fortresses, lively tapas plazas, and coastal promenades. Easy to walk on foot from the historic centre straight down to La Malagueta beach and Muelle Uno harbour.',
     highlights: [
@@ -398,7 +425,9 @@ export const EXPLORE_SPOTS: ExploreSpot[] = [
     cityLabel: 'El Chorro · Malaga Province',
     category: 'Andalusia Highlight',
     shortNote: 'Suspended canyon boardwalk above turquoise river',
-    travelTime: '~55m from Villanueva del Trabuco',
+    travelTime: '~50m car · ~1h 40m bus/train',
+    carTime: '~50 min by car',
+    busTime: '~1 hr 40 min by bus/train',
     description:
       'One of southern Spain’s most famous mountain walks, pinning a secure wooden boardwalk 100 metres up the sheer limestone cliffs of the Desfiladero de los Gaitanes above bright turquoise waters.',
     highlights: [
@@ -420,7 +449,9 @@ export const EXPLORE_SPOTS: ExploreSpot[] = [
     cityLabel: 'Ronda · Serrania de Ronda',
     category: 'Andalusia Highlight',
     shortNote: 'Dramatic limestone gorge & Puente Nuevo',
-    travelTime: '~1h 40m from Malaga',
+    travelTime: '~1h 30m car · ~2h 30m bus',
+    carTime: '~1 hr 30 min by car',
+    busTime: '~2 hr 30 min by bus',
     description:
       'Balanced on high cliffs above the El Tajo gorge, Ronda splits cleanly into old Moorish streets and a historic town joined by the monumental 18th-century stone bridge overlooking open Andalusian valleys.',
     highlights: [
@@ -442,7 +473,9 @@ export const EXPLORE_SPOTS: ExploreSpot[] = [
     cityLabel: 'Granada · Sierra Nevada Foothills',
     category: 'Recommended Visit',
     shortNote: 'Alhambra citadel & Sierra Nevada peaks',
-    travelTime: '~1h from Villanueva del Trabuco',
+    travelTime: '~1h car · ~1h 30m bus',
+    carTime: '~1 hr by car',
+    busTime: '~1 hr 30 min by bus',
     description:
       'Framed by the snow-dusted Sierra Nevada peaks, Granada pairs intricate Nasrid palace courtyards at the Alhambra with steep cobbled hillside quarters, lively tea houses, and free local tapas culture.',
     highlights: [
@@ -464,7 +497,9 @@ export const EXPLORE_SPOTS: ExploreSpot[] = [
     cityLabel: 'Eastern Costa del Sol · Malaga Province',
     category: 'Andalusia Highlight',
     shortNote: 'Coastal cliffs & white mountain village',
-    travelTime: '~1h east of Malaga',
+    travelTime: '~1h 10m car · ~2h bus',
+    carTime: '~1 hr 10 min by car',
+    busTime: '~2 hr by bus (via Malaga)',
     description:
       'On the eastern stretch of Malaga province, Nerja brings palm-lined cliff terraces right above sparkling turquoise coves, while hilltop Frigiliana ten minutes inland keeps ceramics workshops and steep whitewashed steps.',
     highlights: [
@@ -486,7 +521,9 @@ export const EXPLORE_SPOTS: ExploreSpot[] = [
     cityLabel: 'Coastal Bays · Malaga Province',
     category: 'Recommended Visit',
     shortNote: 'Clear Mediterranean coves & seaside cliffs',
-    travelTime: '~45m along the coast',
+    travelTime: '~1h 10m car · ~2h bus',
+    carTime: '~1 hr 10 min by car',
+    busTime: '~2 hr by bus (via Malaga)',
     description:
       'All along the Malaga coastline lie sheltered sandstone headlands and small pebbly coves away from larger resorts, offering clear turquoise bays, traditional wooden boats, and warm sunny April afternoons.',
     highlights: [

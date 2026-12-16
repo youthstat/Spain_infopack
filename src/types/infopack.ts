@@ -62,6 +62,8 @@ export interface ExploreSpot {
   category: 'Host Hub' | 'Andalusia Highlight' | 'Recommended Visit';
   shortNote: string;
   travelTime: string;
+  carTime: string;
+  busTime: string;
   description: string;
   highlights: string[];
   image: string;

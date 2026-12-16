@@ -8,7 +8,7 @@ export function Footer() {
 
   return (
     <footer className="bg-charcoal text-paper border-t border-paper/15">
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 pt-6 pb-20 md:py-6 flex flex-col gap-4">
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 pt-6 pb-[74px] md:py-6 flex flex-col gap-4">
         <div className="flex items-center justify-between gap-4 pb-4 border-b border-paper/15">
           <div className="flex items-center gap-4">
             <BrandLogo size="md" tone="dark" />
@@ -31,9 +31,6 @@ export function Footer() {
           </span>
           <span className="mono-kicker text-signal-bright whitespace-nowrap">
             VOICES IN ACTION · 5-12 APR 2027
-          </span>
-          <span className="mono-kicker whitespace-nowrap">
-            VILLANUEVA DEL TRABUCO, MALAGA · SPAIN
           </span>
         </div>
 

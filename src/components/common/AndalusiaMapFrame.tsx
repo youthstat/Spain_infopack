@@ -14,6 +14,9 @@ export type MapProjectFn = (
 
 interface AndalusiaMapFrameProps {
   locked?: boolean;
+  initialZoom?: number;
+  initialCenter?: { x: number; y: number };
+  className?: string;
   children?: (project: MapProjectFn) => ReactNode;
 }
 
@@ -23,12 +26,12 @@ const SAFE_MAX_X = 0.82;
 const SAFE_MIN_Y = 0.24;
 const SAFE_MAX_Y = 0.84;
 
-const MIN_ZOOM = 1.92;
-const LOCKED_ZOOM = 2.02;
-const DEFAULT_ZOOM = 2.04;
-const MAX_ZOOM = 2.85;
+const MIN_ZOOM = 2.05;
+const LOCKED_ZOOM = 2.26;
+const DEFAULT_ZOOM = 2.34;
+const MAX_ZOOM = 3.15;
 
-const DEFAULT_CENTER = { x: 0.495, y: 0.585 };
+const DEFAULT_CENTER = { x: 0.49, y: 0.575 };
 
 function clampCenter(cx: number, cy: number, zoom: number) {
   const halfSpan = 0.5 / zoom;
@@ -43,7 +46,16 @@ function clampCenter(cx: number, cy: number, zoom: number) {
   };
 }
 
-export function AndalusiaMapFrame({ locked = false, children }: AndalusiaMapFrameProps) {
+export function AndalusiaMapFrame({
+  locked = false,
+  initialZoom,
+  initialCenter,
+  className = '',
+  children,
+}: AndalusiaMapFrameProps) {
+  const baseZoom = initialZoom ?? (locked ? LOCKED_ZOOM : DEFAULT_ZOOM);
+  const baseCenter = initialCenter ?? DEFAULT_CENTER;
+
   const containerRef = useRef<HTMLDivElement>(null);
   const dragStateRef = useRef<{
     active: boolean;
@@ -57,19 +69,19 @@ export function AndalusiaMapFrame({ locked = false, children }: AndalusiaMapFram
     pointerId: null,
     startClientX: 0,
     startClientY: 0,
-    startCenterX: DEFAULT_CENTER.x,
-    startCenterY: DEFAULT_CENTER.y,
+    startCenterX: baseCenter.x,
+    startCenterY: baseCenter.y,
   });
 
-  const [zoom, setZoom] = useState<number>(locked ? LOCKED_ZOOM : DEFAULT_ZOOM);
+  const [zoom, setZoom] = useState<number>(baseZoom);
   const [center, setCenter] = useState<{ x: number; y: number }>(() =>
-    clampCenter(DEFAULT_CENTER.x, DEFAULT_CENTER.y, locked ? LOCKED_ZOOM : DEFAULT_ZOOM),
+    clampCenter(baseCenter.x, baseCenter.y, baseZoom),
   );
   const [isDragging, setIsDragging] = useState(false);
 
-  const activeZoom = locked ? LOCKED_ZOOM : zoom;
+  const activeZoom = locked ? baseZoom : zoom;
   const activeCenter = locked
-    ? clampCenter(DEFAULT_CENTER.x, DEFAULT_CENTER.y, LOCKED_ZOOM)
+    ? clampCenter(baseCenter.x, baseCenter.y, baseZoom)
     : center;
 
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
@@ -125,8 +137,8 @@ export function AndalusiaMapFrame({ locked = false, children }: AndalusiaMapFram
 
   const resetView = () => {
     if (locked) return;
-    setZoom(DEFAULT_ZOOM);
-    setCenter(clampCenter(DEFAULT_CENTER.x, DEFAULT_CENTER.y, DEFAULT_ZOOM));
+    setZoom(baseZoom);
+    setCenter(clampCenter(baseCenter.x, baseCenter.y, baseZoom));
   };
 
   const project: MapProjectFn = (origXPercent: number, origYPercent: number) => {
@@ -156,7 +168,7 @@ export function AndalusiaMapFrame({ locked = false, children }: AndalusiaMapFram
           : isDragging
             ? 'cursor-grabbing touch-none'
             : 'cursor-grab touch-none'
-      }`}
+      } ${className}`}
     >
       {/* Map Stage clamped strictly inside zero-white bounds */}
       <div
@@ -228,14 +240,14 @@ export function AndalusiaMapFrame({ locked = false, children }: AndalusiaMapFram
 
       {/* Subtle Geographic Context Tags */}
       <div className="absolute inset-0 pointer-events-none z-10">
-        <div className="absolute top-2 left-2.5">
-          <span className="font-mono text-[0.5625rem] font-bold uppercase tracking-[0.14em] text-paper bg-charcoal/80 px-2 py-0.5 border border-paper/25">
+        <div className="absolute top-1.5 sm:top-2 left-1.5 sm:left-2.5">
+          <span className="font-mono text-[0.42rem] sm:text-[0.5625rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-paper bg-charcoal/80 px-1 sm:px-2 py-0.5 border border-paper/25">
             {locked ? 'Mainland Spain · Andalusia' : 'Mainland Spain · Drag to Pan'}
           </span>
         </div>
 
-        <div className="absolute bottom-2 right-2.5">
-          <span className="font-mono text-[0.5625rem] font-bold uppercase tracking-[0.14em] text-paper/95 bg-marine-deep/85 px-2 py-0.5 border border-paper/25">
+        <div className="absolute bottom-1.5 sm:bottom-2 right-1.5 sm:right-2.5">
+          <span className="font-mono text-[0.42rem] sm:text-[0.5625rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-paper/95 bg-marine-deep/85 px-1 sm:px-2 py-0.5 border border-paper/25">
             Mediterranean Sea
           </span>
         </div>

@@ -34,7 +34,7 @@
 
   @media (max-width: 1152px) {
     html {
-      font-size: clamp(9px, 1.5vw, 16px);
+      font-size: clamp(8.2px, 1.4vw, 16px);
     }
   }
 }
@@ -50,7 +50,7 @@
 
   .poster-section-title {
     font-family: "Anton", sans-serif;
-    font-size: clamp(2.35rem, 4.1vw, 3.5rem);
+    font-size: clamp(2rem, 4.1vw, 3.5rem);
     line-height: 0.94;
     letter-spacing: 0.01em;
     text-transform: uppercase;
@@ -203,6 +203,20 @@
 
   .animate-tap-hand {
     animation: tap-hand-nudge 1.45s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  @keyframes hand-up-center {
+    0%, 100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -7px, 0);
+    }
+  }
+
+  .animate-hand-up-center {
+    animation: hand-up-center 1.8s ease-in-out infinite;
     will-change: transform;
   }
 
