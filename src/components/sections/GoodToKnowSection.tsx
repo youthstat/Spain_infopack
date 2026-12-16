@@ -105,6 +105,7 @@ export function GoodToKnowSection() {
   const [activeDayIndex, setActiveDayIndex] = useState<number>(0);
   const [dayDirection, setDayDirection] = useState<number>(1);
   const swipeStartX = useRef<number | null>(null);
+  const didSwipeRef = useRef<boolean>(false);
 
   useEffect(() => {
     try {
@@ -194,6 +195,7 @@ export function GoodToKnowSection() {
     const target = e.target as HTMLElement;
     if (target.closest('button')) return;
     swipeStartX.current = e.clientX;
+    didSwipeRef.current = false;
   };
 
   const handleWeatherPointerUp = (e: PointerEvent<HTMLDivElement>) => {
@@ -201,6 +203,7 @@ export function GoodToKnowSection() {
     const diff = e.clientX - swipeStartX.current;
     swipeStartX.current = null;
     if (Math.abs(diff) > 30) {
+      didSwipeRef.current = true;
       slideDay(diff < 0 ? activeDayIndex + 1 : activeDayIndex - 1, diff < 0 ? 1 : -1);
     }
   };
@@ -256,7 +259,7 @@ export function GoodToKnowSection() {
           );
 
           const weatherCard = (
-            <div className="bg-paper-bright text-charcoal p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-2.5 sm:gap-3 shadow-[0_6px_16px_rgba(34,33,31,0.06)]">
+            <div className="bg-paper-bright text-charcoal border border-signal p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-2.5 sm:gap-3 shadow-[0_6px_16px_rgba(34,33,31,0.06)]">
               <div className="flex items-start justify-between gap-1.5 sm:gap-2 border-b border-charcoal/15 pb-2">
                 <div className="min-w-0">
                   <span className="font-mono text-[0.5625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.05em] sm:tracking-[0.14em] text-signal block">
@@ -287,36 +290,41 @@ export function GoodToKnowSection() {
 
               {weather && weather.forecast.length > 0 && activeDay ? (
                 <div className="flex flex-col gap-2 sm:gap-2.5 flex-1 justify-between">
-                  {/* Non-Clickable Date Strip Across Top (Highlights Current Slider Day Only) */}
+                  {/* Clickable 6-Day Date Strip Across Top */}
                   <div
-                    aria-hidden="true"
-                    className="grid grid-cols-6 divide-x divide-charcoal/15 border border-charcoal/15 bg-paper pointer-events-none select-none"
+                    role="tablist"
+                    aria-label="Select forecast day"
+                    className="grid grid-cols-6 divide-x divide-signal/25 border border-signal/70 bg-paper select-none"
                   >
                     {weather.forecast.map((day, idx) => {
                       const isCurrent = idx === activeDayIndex;
                       return (
-                        <div
+                        <button
                           key={`date-${day.date}`}
-                          className={`px-0.5 py-1 sm:py-1.5 text-center font-mono text-[0.5rem] sm:text-[0.625rem] font-bold uppercase tracking-tight leading-tight transition-colors ${
+                          type="button"
+                          role="tab"
+                          aria-selected={isCurrent}
+                          onClick={() => slideDay(idx)}
+                          className={`px-0.5 py-1 sm:py-1.5 text-center font-mono text-[0.5rem] sm:text-[0.625rem] font-bold uppercase tracking-tight leading-tight transition-colors cursor-pointer ${
                             isCurrent
                               ? 'bg-signal text-paper'
-                              : 'text-charcoal/70 bg-paper'
+                              : 'text-charcoal/75 bg-paper hover:bg-signal/15 hover:text-charcoal'
                           }`}
                         >
                           {day.label}
-                        </div>
+                        </button>
                       );
                     })}
                   </div>
 
-                  {/* Interactive Single-Day Slider (Swipe or Prev/Next Arrows) */}
+                  {/* Interactive Single-Day Slider (Tap Center, Swipe, or Prev/Next Arrows) */}
                   <div
                     role="region"
                     aria-roledescription="carousel"
                     aria-label="Daily weather forecast slider"
                     onPointerDown={handleWeatherPointerDown}
                     onPointerUp={handleWeatherPointerUp}
-                    className="relative flex-1 min-h-[7.5rem] sm:min-h-[8.5rem] border border-charcoal/15 bg-paper px-2 sm:px-3 py-2.5 sm:py-3.5 flex items-center justify-between gap-1.5 sm:gap-2 overflow-hidden select-none touch-pan-y"
+                    className="relative flex-1 min-h-[7.5rem] sm:min-h-[8.5rem] border border-signal/40 bg-paper px-2 sm:px-3 py-2.5 sm:py-3.5 flex items-center justify-between gap-1.5 sm:gap-2 overflow-hidden select-none touch-pan-y"
                   >
                     <button
                       type="button"
@@ -327,7 +335,25 @@ export function GoodToKnowSection() {
                       <ChevronLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                     </button>
 
-                    <div className="relative flex-1 min-w-0 h-full flex items-center justify-center overflow-hidden">
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => {
+                        if (didSwipeRef.current) {
+                          didSwipeRef.current = false;
+                          return;
+                        }
+                        slideDay(activeDayIndex + 1, 1);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          slideDay(activeDayIndex + 1, 1);
+                        }
+                      }}
+                      aria-label="Show next day forecast"
+                      className="relative flex-1 min-w-0 h-full flex items-center justify-center overflow-hidden cursor-pointer"
+                    >
                       <AnimatePresence initial={false} mode="wait" custom={dayDirection}>
                         <motion.div
                           key={activeDay.date}
@@ -420,7 +446,7 @@ export function GoodToKnowSection() {
                   CHECK THE 6-DAY FORECAST BEFORE PACKING
                 </p>
                 <p className="font-body text-[1.0625rem] sm:text-xs text-charcoal/80 leading-snug">
-                  Swipe or tap the arrows in the weather box on the left to preview daily temperatures at {VENUE_NAME}.
+                  Tap any day or arrow in the red-framed forecast box to preview daily temperatures at {VENUE_NAME}.
                 </p>
               </div>
             </div>

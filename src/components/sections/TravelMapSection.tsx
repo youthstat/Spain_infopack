@@ -172,7 +172,10 @@ export function TravelMapSection() {
             </div>
 
             <div className="flex flex-col gap-2 sm:gap-3">
-              <AndalusiaMapFrame className="aspect-[3.4/3] sm:aspect-[4/3]">
+              <AndalusiaMapFrame
+                className="aspect-[3.4/3] sm:aspect-[4/3]"
+                modalTitle="ROUTE MAP · AGP AIRPORT -> ALBERGUE CIEN CANOS"
+              >
                 {(project) => {
                   const agpPos = project(
                     MALAGA_AIRPORT_ROUTE.origXPercent,

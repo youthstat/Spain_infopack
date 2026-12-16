@@ -162,7 +162,11 @@ export function ExploreTenerifeSection() {
               </span>
             </div>
 
-            <AndalusiaMapFrame locked className="aspect-[4/3]">
+            <AndalusiaMapFrame
+              locked
+              className="aspect-[4/3]"
+              modalTitle="FREE DAYS MAP · HOSTEL TO ANDALUSIA CITIES"
+            >
               {(project) => {
                 const venuePos = project(
                   VENUE_COORDS.origXPercent,
