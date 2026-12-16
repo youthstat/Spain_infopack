@@ -12,7 +12,7 @@ export function HeroSection() {
 
   return (
     <header id="top" className="bg-paper text-charcoal border-b border-charcoal/20">
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 pt-6 pb-5 flex flex-col gap-3.5">
+      <div className="max-w-6xl mx-auto px-8 sm:px-8 lg:px-10 pt-6 pb-5 flex flex-col gap-3.5">
         {/* Header Block with Overlapping Date Stamp (No Horizontal Divider Line) */}
         <div className="relative flex flex-col gap-1 sm:gap-1.5">
           <div className="flex items-start justify-between gap-3">

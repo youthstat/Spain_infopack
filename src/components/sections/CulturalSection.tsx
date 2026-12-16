@@ -56,7 +56,7 @@ export function CulturalSection() {
       id="cultural"
       className="bg-marine text-paper border-b border-paper/25"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-6 sm:py-8 flex flex-col gap-3.5 sm:gap-5">
+      <div className="max-w-6xl mx-auto px-8 sm:px-8 lg:px-10 py-6 sm:py-8 flex flex-col gap-3.5 sm:gap-5">
         {/* Metadata Bar */}
         <div className="flex items-center justify-between gap-2 sm:gap-3 border-b border-paper/25 pb-2">
           <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-paper/80 whitespace-nowrap">

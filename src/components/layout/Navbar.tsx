@@ -39,7 +39,7 @@ export function Navbar({ activeSectionId }: NavbarProps) {
       <div className="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-charcoal/20 pt-[env(safe-area-inset-top)]">
         <nav
           aria-label="Primary"
-          className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 py-2.5 flex items-center justify-between gap-6"
+          className="max-w-6xl mx-auto px-8 sm:px-8 lg:px-10 py-2.5 flex items-center justify-between gap-6"
         >
           <a
             href="#top"

@@ -16,7 +16,7 @@ export function GoalsSection() {
         className="block pointer-events-none select-none absolute top-0 right-0 z-20 h-[9.25rem] sm:h-[13.5rem] md:h-[15.25rem] w-auto object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.42)]"
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-6 sm:py-8 flex flex-col gap-3.5 sm:gap-5">
+      <div className="relative z-10 max-w-6xl mx-auto px-8 sm:px-8 lg:px-10 py-6 sm:py-8 flex flex-col gap-3.5 sm:gap-5">
         {/* Top Metadata & Title Zone */}
         <div className="flex flex-col gap-3.5 sm:gap-5">
           <div className="flex items-center justify-between gap-3 border-b border-paper/20 pb-2">
