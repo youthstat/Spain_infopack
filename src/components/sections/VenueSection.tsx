@@ -58,11 +58,14 @@ export function VenueSection() {
           <div className="sm:col-span-7 flex flex-col justify-between gap-3 sm:gap-3.5 border border-charcoal/25 bg-paper-bright p-4 sm:p-5 min-w-0">
             <div className="flex flex-col gap-2 sm:gap-2.5">
               <div>
+                <span className="font-mono text-[0.875rem] sm:text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.14em] text-signal block mb-1">
+                  THE VENUE · ACCOMMODATION
+                </span>
                 <h2 className="poster-section-title text-charcoal text-balance">
                   ALBERGUE <span className="text-signal">CIEN CANOS</span>
                 </h2>
                 <p className="editorial-slogan text-lg sm:text-2xl text-charcoal/85 mt-0.5 sm:mt-1">
-                  hilltop hostel overlooking villanueva del trabuco
+                  our exchange venue · hilltop hostel in villanueva del trabuco
                 </p>
               </div>
 
@@ -71,7 +74,7 @@ export function VenueSection() {
               </span>
 
               <p className="font-body text-[1.1875rem] sm:text-[1.125rem] leading-snug text-charcoal/85 text-pretty">
-                We stay at <strong className="font-bold text-signal">{VENUE_NAME}</strong> in
+                Our venue is <strong className="font-bold text-signal">{VENUE_NAME}</strong> in
                 Villanueva del Trabuco. Shared rooms and full-board meals are covered 100% by the
                 Erasmus+ grant during 5-12 April 2027.
               </p>
