@@ -29,7 +29,7 @@ export function ParticipantsSection() {
                 six countries, one shared stage
               </p>
             </div>
-            <p className="font-body text-[0.625rem] sm:text-[0.875rem] leading-snug sm:leading-relaxed text-charcoal/85 text-pretty">
+            <p className="font-body text-[0.875rem] sm:text-[0.9375rem] leading-snug sm:leading-relaxed text-charcoal/85 text-pretty">
               Participants total <strong className="font-bold text-signal">36</strong>:{' '}
               <strong className="font-bold text-signal">30 young people aged 18-30</strong> and{' '}
               <strong className="font-bold text-signal">6 group leaders (23+)</strong>. They arrive
@@ -38,28 +38,28 @@ export function ParticipantsSection() {
             </p>
           </div>
 
-          <div className="col-span-7 grid grid-cols-3 gap-1 sm:gap-2.5 min-w-0">
+          <div className="col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 min-w-0">
             {PARTICIPANT_COUNTRIES.map((country) => (
               <article
                 key={country.code}
-                className="p-1.5 sm:p-3 border border-charcoal/30 bg-paper-bright flex flex-col gap-0.5 sm:gap-1.5 min-w-0"
+                className="p-2.5 sm:p-4 border border-charcoal/30 bg-paper-bright flex flex-col gap-1 sm:gap-2 min-w-0"
               >
                 <div
-                  className={`h-0.5 sm:h-1 w-full ${
+                  className={`h-1 sm:h-1.5 w-full ${
                     country.isHost ? 'bg-signal' : 'bg-marine'
                   }`}
                 />
-                <div className="flex items-center justify-between gap-1 pt-0.5">
+                <div className="flex items-center justify-between gap-1.5 pt-0.5">
                   <span
-                    className={`font-mono text-[0.42rem] sm:text-[0.6875rem] font-bold tracking-wider uppercase truncate ${
+                    className={`font-mono text-[0.6875rem] sm:text-xs font-bold tracking-wider uppercase truncate ${
                       country.isHost ? 'text-signal' : 'text-marine'
                     }`}
                   >
                     {country.roleLabel}
                   </span>
-                  <CountryFlag code={country.code} className="h-2.5 w-3.5 sm:h-3.5 sm:w-5 shrink-0" />
+                  <CountryFlag code={country.code} className="h-3.5 w-5 sm:h-4 sm:w-6 shrink-0" />
                 </div>
-                <p className="font-display text-xs sm:text-xl tracking-wide text-charcoal uppercase leading-none mt-0.5 truncate">
+                <p className="font-display text-lg sm:text-2xl tracking-wide text-charcoal uppercase leading-none mt-0.5 truncate">
                   {country.name}
                 </p>
               </article>

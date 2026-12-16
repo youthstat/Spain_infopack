@@ -247,7 +247,7 @@ export function GoodToKnowSection() {
               <p className="editorial-slogan text-base sm:text-2xl text-charcoal/85 mt-0.5 sm:mt-1">
                 live forecast and packing essentials
               </p>
-              <p className="font-body text-[0.625rem] sm:text-[0.875rem] leading-snug text-charcoal/85 mt-1.5 sm:mt-2 text-pretty">
+              <p className="font-body text-[0.875rem] leading-snug text-charcoal/85 mt-1.5 sm:mt-2 text-pretty">
                 Track the live forecast for{' '}
                 <strong className="font-bold text-signal">Villanueva del Trabuco, Malaga Province</strong>{' '}
                 and pack smartly for theatre sessions and crisp April evenings in the hills.
@@ -261,7 +261,7 @@ export function GoodToKnowSection() {
                   <span className="font-mono text-[0.45rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.05em] sm:tracking-[0.14em] text-signal block">
                     LIVE WEATHER · 6-DAY OUTLOOK
                   </span>
-                  <h3 className="font-body text-[0.6875rem] sm:text-sm font-bold text-charcoal leading-tight mt-0.5 truncate">
+                  <h3 className="font-body text-[0.8125rem] sm:text-sm font-bold text-charcoal leading-tight mt-0.5 truncate">
                     Villanueva del Trabuco, Malaga
                   </h3>
                   <p className="font-mono text-[0.5rem] sm:text-[0.6875rem] text-charcoal/65 mt-0.5 tabular-nums">
@@ -351,7 +351,7 @@ export function GoodToKnowSection() {
                             </p>
                           </div>
 
-                          <p className="font-body text-[0.6875rem] sm:text-sm font-semibold text-charcoal/90 leading-tight">
+                          <p className="font-body text-[0.8125rem] sm:text-sm font-semibold text-charcoal/90 leading-tight">
                             {describeWeather(displayedCode)}
                           </p>
 
@@ -443,7 +443,7 @@ export function GoodToKnowSection() {
                         {isChecked && <Check className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />}
                       </span>
                       <span
-                        className={`font-body text-[0.5625rem] sm:text-xs font-semibold leading-snug ${
+                        className={`font-body text-[0.75rem] sm:text-xs font-semibold leading-snug ${
                           isChecked ? 'line-through' : ''
                         }`}
                       >
@@ -488,7 +488,7 @@ export function GoodToKnowSection() {
                 <p className="font-display text-sm sm:text-xl md:text-2xl tracking-wide text-charcoal uppercase leading-tight">
                   CHECK THE 6-DAY FORECAST BEFORE PACKING
                 </p>
-                <p className="font-body text-[0.625rem] sm:text-xs text-charcoal/80 leading-snug">
+                <p className="font-body text-[0.8125rem] sm:text-xs text-charcoal/80 leading-snug">
                   Swipe or tap the arrows in the weather box on the left to preview daily temperatures at {VENUE_NAME}.
                 </p>
               </div>

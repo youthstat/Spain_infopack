@@ -312,11 +312,11 @@ export function AboutSection() {
               , they build confidence, skills and friendships, then take ideas back home.
             </p>
 
-            <div className="border border-paper/25 bg-charcoal-soft p-2.5 sm:p-3.5">
+            <div className="border border-paper/25 bg-charcoal-soft p-2 sm:p-3">
               <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-signal-bright block mb-0.5 sm:mb-1">
                 NON-FORMAL EDUCATION · ERASMUS+
               </span>
-              <p className="font-body text-[0.6875rem] sm:text-[0.8125rem] leading-snug text-paper/85 text-pretty">
+              <p className="font-body text-[0.6875rem] sm:text-xs leading-snug text-paper/85 text-pretty">
                 Every session runs through active participation, peer dialogue, and collaborative
                 creation, resulting in open resources that local youth communities can freely reuse.
               </p>

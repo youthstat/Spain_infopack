@@ -35,7 +35,7 @@ export function ContactSection() {
               <p className="editorial-slogan text-base sm:text-2xl text-paper mt-0.5 sm:mt-1">
                 reach out anytime before departure
               </p>
-              <p className="font-body text-[0.625rem] sm:text-[0.8125rem] leading-snug text-paper/90 mt-1.5 sm:mt-2">
+              <p className="font-body text-[0.8125rem] leading-snug text-paper/90 mt-1.5 sm:mt-2">
                 Reach out to our coordination team anytime via email.
               </p>
             </div>
@@ -52,14 +52,14 @@ export function ContactSection() {
                     </p>
                     <a
                       href={`mailto:${contact.email}`}
-                      className="font-mono text-[0.5625rem] sm:text-xs font-bold text-paper underline underline-offset-4 hover:text-paper/75 self-start break-all"
+                      className="font-mono text-[0.8125rem] sm:text-base font-bold text-paper underline underline-offset-4 hover:text-paper/75 self-start break-all"
                     >
                       {contact.email}
                     </a>
                     {contact.phone && (
                       <a
                         href={`tel:${contact.phone}`}
-                        className="font-mono text-[0.5625rem] sm:text-xs text-paper/90 hover:underline self-start"
+                        className="font-mono text-[0.75rem] sm:text-sm text-paper/90 hover:underline self-start"
                       >
                         {contact.phone}
                       </a>
@@ -86,7 +86,7 @@ export function ContactSection() {
                       aria-expanded={isOpen}
                       className="w-full px-2.5 sm:px-4 py-2 sm:py-3 text-left flex items-center justify-between gap-2 sm:gap-3 hover:bg-paper-dim transition-colors cursor-pointer"
                     >
-                      <span className="font-body text-[0.625rem] sm:text-sm font-bold text-charcoal leading-tight">
+                      <span className="font-body text-[0.8125rem] sm:text-sm font-bold text-charcoal leading-tight">
                         {faq.question}
                       </span>
                       <ChevronDown
@@ -97,7 +97,7 @@ export function ContactSection() {
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-2.5 sm:px-4 pb-2.5 sm:pb-3.5 pt-0.5 font-body text-[0.5625rem] sm:text-xs leading-snug sm:leading-relaxed text-charcoal/85">
+                      <div className="px-2.5 sm:px-4 pb-2.5 sm:pb-3.5 pt-0.5 font-body text-[0.8125rem] sm:text-xs leading-snug sm:leading-relaxed text-charcoal/85">
                         {faq.answer}
                       </div>
                     )}

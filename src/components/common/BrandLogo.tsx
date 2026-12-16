@@ -8,10 +8,10 @@ interface BrandLogoProps {
 export function BrandLogo({ size = 'xs', tone = 'dark' }: BrandLogoProps) {
   const heightClass =
     size === 'md'
-      ? 'h-6 sm:h-7'
+      ? 'h-8 md:h-7'
       : size === 'sm'
-        ? 'h-6'
-        : 'h-5 sm:h-6';
+        ? 'h-8 md:h-6'
+        : 'h-9 md:h-6';
 
   const wordmark = (
     <span
@@ -43,12 +43,16 @@ interface EuCoFundedBadgeProps {
 
 export function EuCoFundedBadge({ compact = false }: EuCoFundedBadgeProps) {
   return (
-    <div className="inline-flex items-center bg-paper border border-charcoal/20 px-2 py-1 shrink-0">
+    <div
+      className={`inline-flex items-center bg-paper border border-charcoal/20 shrink-0 ${
+        compact ? 'px-2 py-1' : 'px-2.5 py-1.5'
+      }`}
+    >
       <img
         src={ASSETS.erasmusLogo}
         alt="Co-funded by the Erasmus+ Programme of the European Union"
         decoding="async"
-        className={`${compact ? 'h-6 md:h-5' : 'h-8'} w-auto object-contain block`}
+        className={`${compact ? 'h-7 md:h-[1.125rem]' : 'h-8 md:h-7'} w-auto object-contain block`}
       />
     </div>
   );

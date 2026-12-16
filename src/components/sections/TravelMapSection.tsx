@@ -272,7 +272,7 @@ export function TravelMapSection() {
                     Travel Reimbursement Limits
                   </h3>
                 </div>
-                <p className="font-body text-[0.75rem] sm:text-[0.9375rem] text-paper/85 leading-snug sm:leading-relaxed">
+                <p className="font-body text-[0.8125rem] sm:text-[0.9375rem] text-paper/85 leading-snug sm:leading-relaxed">
                   Limits cover round-trip travel plus local transit (train/bus) from your city to
                   the airport and onward in Spain. Keep all{' '}
                   <strong className="text-paper">
@@ -282,13 +282,13 @@ export function TravelMapSection() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-3 gap-1.5 sm:gap-2 w-full">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 w-full">
                 {PARTICIPANT_COUNTRIES.map((country) => (
                   <div
                     key={country.code}
-                    className="border border-paper/20 bg-charcoal-soft p-1.5 sm:p-2.5 min-w-0"
+                    className="border border-paper/20 bg-charcoal-soft p-2 sm:p-2.5 min-w-0"
                   >
-                    <span className="font-body text-[0.75rem] sm:text-[0.9375rem] font-bold uppercase tracking-wide text-paper/80 block truncate">
+                    <span className="font-body text-[0.8125rem] sm:text-[0.9375rem] font-bold uppercase tracking-wide text-paper/80 block truncate">
                       {country.isHost ? 'SPAIN (HOST)' : country.name}
                     </span>
                     <p className="font-display text-xl sm:text-[2rem] leading-none tracking-wide text-paper mt-1 sm:mt-1.5 tabular-nums">
@@ -322,10 +322,10 @@ export function TravelMapSection() {
               <span className="mono-kicker text-[0.5625rem] sm:text-[0.6875rem] text-signal-bright border-b border-paper/15 pb-1 sm:pb-1.5">
                 FLIGHT WINDOW
               </span>
-              <h4 className="font-body text-[0.6875rem] sm:text-sm font-bold text-paper leading-tight">
+              <h4 className="font-body text-[0.8125rem] sm:text-sm font-bold text-paper leading-tight">
                 5 April (By 18:00) &amp; 12 April (From 11:00)
               </h4>
-              <p className="font-body text-[0.625rem] sm:text-[0.8125rem] leading-snug text-paper/80">
+              <p className="font-body text-[0.8125rem] leading-snug text-paper/80">
                 Arrive at <strong className="text-paper">Malaga Airport (AGP)</strong> no later
                 than <strong className="text-signal-bright">18:00 on 5 April</strong> and schedule
                 return flights taking off at{' '}
@@ -337,10 +337,10 @@ export function TravelMapSection() {
               <span className="mono-kicker text-[0.5625rem] sm:text-[0.6875rem] text-signal-bright border-b border-paper/15 pb-1 sm:pb-1.5">
                 LOCAL TRANSFER
               </span>
-              <h4 className="font-body text-[0.6875rem] sm:text-sm font-bold text-paper leading-tight">
+              <h4 className="font-body text-[0.8125rem] sm:text-sm font-bold text-paper leading-tight">
                 Group Shuttle &amp; ALSA Direct Buses
               </h4>
-              <p className="font-body text-[0.625rem] sm:text-[0.8125rem] leading-snug text-paper/80">
+              <p className="font-body text-[0.8125rem] leading-snug text-paper/80">
                 Final airport pickup and bus transfer details to{' '}
                 <strong className="text-paper">Villanueva del Trabuco</strong> are shared 1-2
                 weeks prior. Public ALSA buses also run 4x daily from Malaga Central Bus Station
@@ -352,10 +352,10 @@ export function TravelMapSection() {
               <span className="mono-kicker text-[0.5625rem] sm:text-[0.6875rem] text-signal-bright border-b border-paper/15 pb-1 sm:pb-1.5">
                 EXTRA DAYS
               </span>
-              <h4 className="font-body text-[0.6875rem] sm:text-sm font-bold text-paper leading-tight">
+              <h4 className="font-body text-[0.8125rem] sm:text-sm font-bold text-paper leading-tight">
                 Up to 2 Extra Days Permitted
               </h4>
-              <p className="font-body text-[0.625rem] sm:text-[0.8125rem] leading-snug text-paper/80">
+              <p className="font-body text-[0.8125rem] leading-snug text-paper/80">
                 Up to <strong className="text-signal-bright">2 extra days</strong> are permitted
                 before or after <strong className="text-paper">5-12 April</strong>. All
                 accommodation, meals, and local expenses on extra days are self-funded.

@@ -13,7 +13,7 @@ export function GoalsSection() {
         loading="lazy"
         decoding="async"
         draggable={false}
-        className="block pointer-events-none select-none absolute top-0 right-0 z-20 h-[9.25rem] sm:h-[13.5rem] md:h-[15.25rem] w-auto object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.42)]"
+        className="block pointer-events-none select-none absolute top-0 right-0 z-20 h-[11rem] sm:h-[15rem] md:h-[17rem] w-auto object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.42)]"
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-8 sm:px-8 lg:px-10 py-6 sm:py-8 flex flex-col gap-3.5 sm:gap-5">
@@ -44,10 +44,10 @@ export function GoalsSection() {
                 idx === PROJECT_GOALS.length - 1 ? 'pr-3 sm:pr-8 md:pr-10' : ''
               }`}
             >
-              <span className="font-mono text-[0.42rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.04em] sm:tracking-[0.14em] text-paper/75 truncate">
+              <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.04em] sm:tracking-[0.14em] text-paper/75 truncate">
                 {goal.tag}
               </span>
-              <p className="font-body text-[0.5625rem] sm:text-[0.8125rem] leading-tight sm:leading-snug font-semibold text-paper">
+              <p className="font-body text-[0.6875rem] sm:text-[0.8125rem] leading-tight sm:leading-snug font-semibold text-paper">
                 {goal.title}
               </p>
             </article>

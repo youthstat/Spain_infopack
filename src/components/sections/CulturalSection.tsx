@@ -67,8 +67,8 @@ export function CulturalSection() {
           </span>
         </div>
 
-        {/* Top Row: Cultural Evenings + Modern Sharp-Cornered Carousel Frame */}
-        <div className="grid grid-cols-12 gap-2.5 sm:gap-5 items-start pt-2 sm:pt-0">
+        {/* Top Row: Cultural Nights Heading + Modern Sharp-Cornered Carousel Frame */}
+        <div className="grid grid-cols-12 gap-2.5 sm:gap-5 items-center pt-2 sm:pt-0">
           <div className="col-span-6 flex flex-col gap-2 sm:gap-3.5 min-w-0">
             <div>
               <h2 className="poster-section-title text-paper text-balance">
@@ -78,35 +78,10 @@ export function CulturalSection() {
                 stories, flavours and traditions shared
               </p>
             </div>
-            <p className="font-body text-[0.625rem] sm:text-[0.9375rem] leading-snug text-paper/90 text-pretty">
+            <p className="font-body text-[0.875rem] sm:text-[0.9375rem] leading-snug text-paper/90 text-pretty">
               Evenings are for sharing who we are beyond sessions: stories, music, traditions, and a
               warm souvenir exchange between all six countries.
             </p>
-
-            <article className="border-t border-paper/30 pt-2 sm:pt-3 flex flex-col gap-1 sm:gap-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-paper/80">
-                  CULTURAL EVENINGS
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setInfoOpen(true)}
-                  aria-label="More details about Cultural Evenings"
-                  title="More details"
-                  className="inline-flex h-5 w-5 sm:h-7 sm:w-7 items-center justify-center border border-paper/40 bg-marine-deep text-paper hover:bg-signal hover:border-signal transition-colors cursor-pointer shrink-0"
-                >
-                  <Info className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-                </button>
-              </div>
-              <h3 className="font-body text-xs sm:text-base font-bold text-paper">
-                Share Your Heritage
-              </h3>
-              <p className="font-body text-[0.5625rem] sm:text-[0.8125rem] leading-snug text-paper/85">
-                Present your country interactively through traditional songs, dances, customs,
-                national attire, and local food tastings. Bring your national flag and let others
-                truly feel your culture&apos;s atmosphere.
-              </p>
-            </article>
           </div>
 
           {/* Modern Sharp-Cornered Photo Carousel (No Bottom Indicator Lines) */}
@@ -182,6 +157,32 @@ export function CulturalSection() {
           </div>
         </div>
 
+        {/* Full-Width Cultural Evenings / Share Your Heritage Block Underneath Photo */}
+        <article className="border-t border-paper/30 pt-2.5 sm:pt-3.5 flex flex-col gap-1 sm:gap-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-paper/80">
+              CULTURAL EVENINGS
+            </span>
+            <button
+              type="button"
+              onClick={() => setInfoOpen(true)}
+              aria-label="More details about Cultural Evenings"
+              title="More details"
+              className="inline-flex h-5 w-5 sm:h-7 sm:w-7 items-center justify-center border border-paper/40 bg-marine-deep text-paper hover:bg-signal hover:border-signal transition-colors cursor-pointer shrink-0"
+            >
+              <Info className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+          <h3 className="font-body text-sm sm:text-base font-bold text-paper">
+            Share Your Heritage
+          </h3>
+          <p className="font-body text-[0.8125rem] leading-snug text-paper/85">
+            Present your country interactively through traditional songs, dances, customs,
+            national attire, and local food tastings. Bring your national flag and let others
+            truly feel your culture&apos;s atmosphere.
+          </p>
+        </article>
+
         {/* Bottom Souvenir Exchange Row: Background-free Floating Stickers in Auto Continuous Carousel */}
         <article className="border-t border-paper/30 pt-3 sm:pt-4 flex flex-col gap-2.5 sm:gap-3.5">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 sm:gap-3">
@@ -193,7 +194,7 @@ export function CulturalSection() {
                 Bring Something to Swap
               </h3>
             </div>
-            <p className="font-body text-[0.625rem] sm:text-[0.8125rem] leading-snug text-paper/85 md:max-w-xl md:text-right">
+            <p className="font-body text-[0.8125rem] leading-snug text-paper/85 md:max-w-xl md:text-right">
               We will host a friendly souvenir exchange during the week. Pack small, meaningful
               keepsakes from your home country to trade with fellow participants.
             </p>

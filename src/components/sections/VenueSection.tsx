@@ -81,7 +81,7 @@ export function VenueSection() {
                 {VENUE_FACILITIES.map((facility) => (
                   <div
                     key={facility}
-                    className="border border-charcoal/20 bg-paper px-1.5 sm:px-2.5 py-1 sm:py-1.5 font-body text-[0.5625rem] sm:text-xs font-semibold text-charcoal/90 leading-tight"
+                    className="border border-charcoal/20 bg-paper px-1.5 sm:px-2.5 py-1 sm:py-1.5 font-body text-[0.6875rem] sm:text-xs font-semibold text-charcoal/90 leading-tight"
                   >
                     {facility}
                   </div>
