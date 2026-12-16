@@ -14,24 +14,24 @@ export function HeroSection() {
     <header id="top" className="bg-paper text-charcoal border-b border-charcoal/20">
       <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 pt-6 pb-5 flex flex-col gap-3.5">
         {/* Header Block with Overlapping Date Stamp (No Horizontal Divider Line) */}
-        <div className="relative flex flex-col gap-1.5 sm:gap-2">
+        <div className="relative flex flex-col gap-1 sm:gap-1.5">
           <div className="flex items-start justify-between gap-3">
-            <span className="mono-kicker text-charcoal/75 whitespace-nowrap pt-0.5 pr-28 sm:pr-0">
+            <span className="mono-kicker text-charcoal/75 whitespace-nowrap pt-0.5">
               YOUTH EXCHANGE · ERASMUS+
             </span>
 
             {/* Non-Accented Outlined Date Stamp Overlapping Top-Right */}
             <div className="absolute top-0 right-0 z-10 inline-flex items-stretch border border-charcoal bg-paper-bright shrink-0">
-              <div className="bg-paper-dim border-r border-charcoal px-2 sm:px-2.5 py-1 sm:py-1.5 flex items-center justify-center leading-none">
-                <span className="font-display text-sm sm:text-base md:text-lg tracking-wide text-charcoal whitespace-nowrap">
+              <div className="bg-paper-dim border-r border-charcoal px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-center leading-none">
+                <span className="font-display text-xl sm:text-2xl md:text-3xl tracking-wide text-charcoal whitespace-nowrap">
                   5-12 APR
                 </span>
               </div>
-              <div className="px-2 sm:px-2.5 py-1 sm:py-1.5 flex flex-col justify-center text-left">
-                <span className="font-mono text-[0.5rem] sm:text-[0.5625rem] font-bold uppercase tracking-widest text-charcoal/70 leading-none">
+              <div className="px-3 sm:px-4 py-2 sm:py-2.5 flex flex-col justify-center text-left">
+                <span className="font-mono text-[0.625rem] sm:text-xs font-bold uppercase tracking-widest text-charcoal/70 leading-none">
                   APRIL
                 </span>
-                <span className="font-mono text-[0.6875rem] sm:text-xs font-bold text-charcoal leading-none mt-0.5">
+                <span className="font-mono text-sm sm:text-base font-bold text-charcoal leading-none mt-1">
                   2027
                 </span>
               </div>
@@ -39,7 +39,7 @@ export function HeroSection() {
           </div>
 
           {/* Split Masthead Headline (Larger) + Slogan Underneath + Mono Description Nudged Closer */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-end pt-2 sm:pt-0">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-end">
             <div className="md:col-span-7 min-w-0">
               <h1 className="font-display uppercase text-[clamp(3.15rem,6.8vw,5.4rem)] leading-[0.87] tracking-[-0.01em] text-signal">
                 VOICES IN ACTION
