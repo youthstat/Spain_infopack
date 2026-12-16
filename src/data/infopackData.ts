@@ -17,6 +17,7 @@ export const ASSETS = {
   heroCover: `${BASE}assets/aistudio/hero_cover_fast.webp`,
   erasmusLogo: `${BASE}assets/aistudio/erasmus_logo.webp`,
   logoMegaphone: `${BASE}assets/aistudio/logo_megaphone_transparent.webp`,
+  logoWordmark: `${BASE}assets/aistudio/voices_in_action_logo_wordmark_transparent_2c531ddf.png`,
   aboutVillage: `${BASE}assets/aistudio/about_village.webp`,
   megaphoneSticker: `${BASE}assets/aistudio/megaphone_hand_sticker.webp`,
   megaphoneAudio: `${BASE}assets/aistudio/Voices_in_Action_rally_a06f6786.mp3`,

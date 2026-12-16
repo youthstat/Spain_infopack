@@ -6,23 +6,35 @@ interface BrandLogoProps {
 }
 
 export function BrandLogo({ size = 'xs', tone = 'dark' }: BrandLogoProps) {
-  const textSize =
+  const heightClass =
     size === 'md'
-      ? 'text-2xl'
+      ? 'h-6 sm:h-7'
       : size === 'sm'
-        ? 'text-xl'
-        : 'text-lg md:text-xl';
-  const baseColor = tone === 'dark' ? 'text-paper' : 'text-charcoal';
-  const accentColor = tone === 'dark' ? 'text-signal-bright' : 'text-signal';
+        ? 'h-6'
+        : 'h-5 sm:h-6';
 
-  return (
+  const wordmark = (
     <span
-      className={`font-display uppercase tracking-tight leading-none whitespace-nowrap shrink-0 inline-flex items-baseline gap-1.5 ${textSize} ${baseColor}`}
+      className={`relative inline-block overflow-hidden shrink-0 ${heightClass} aspect-[1005/271]`}
     >
-      <span>VOICES IN</span>
-      <span className={accentColor}>ACTION</span>
+      <img
+        src={ASSETS.logoWordmark}
+        alt="Voices in Action"
+        decoding="async"
+        className="absolute max-w-none w-[136.92%] h-[283.39%] -left-[18.41%] -top-[104.06%] pointer-events-none select-none"
+      />
     </span>
   );
+
+  if (tone === 'dark') {
+    return (
+      <div className="inline-flex items-center bg-paper border border-charcoal/20 px-2.5 py-1.5 shrink-0">
+        {wordmark}
+      </div>
+    );
+  }
+
+  return wordmark;
 }
 
 interface EuCoFundedBadgeProps {
