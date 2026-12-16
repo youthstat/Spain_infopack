@@ -4,7 +4,6 @@ import { Navbar } from './components/layout/Navbar';
 import { AboutSection } from './components/sections/AboutSection';
 import { ContactSection } from './components/sections/ContactSection';
 import { CulturalSection } from './components/sections/CulturalSection';
-import { ExploreTenerifeSection } from './components/sections/ExploreTenerifeSection';
 import { GoalsSection } from './components/sections/GoalsSection';
 import { GoodToKnowSection } from './components/sections/GoodToKnowSection';
 import { HeroSection } from './components/sections/HeroSection';
@@ -58,7 +57,6 @@ export default function App() {
         <OutcomesSection />
         <VenueSection />
         <TravelMapSection />
-        <ExploreTenerifeSection />
         <CulturalSection />
         <GoodToKnowSection />
         <ContactSection />

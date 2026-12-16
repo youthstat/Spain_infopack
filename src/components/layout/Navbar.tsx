@@ -1,5 +1,4 @@
 import {
-  Compass,
   Home,
   Mail,
   Megaphone,
@@ -21,7 +20,6 @@ const MOBILE_NAV_ICONS: Record<string, ComponentType<{ className?: string }>> = 
   outcomes: Puzzle,
   venue: Home,
   travel: Plane,
-  explore: Compass,
   contact: Mail,
 };
 
@@ -86,10 +84,10 @@ export function Navbar({ activeSectionId }: NavbarProps) {
         aria-label="Mobile section switcher"
         className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-charcoal text-paper border-t-2 border-paper/25 shadow-[0_-8px_22px_rgba(0,0,0,0.38)] pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="grid grid-cols-7 divide-x divide-paper/20 w-full">
+        <div className="grid grid-cols-6 divide-x divide-paper/20 w-full">
           {NAV_ITEMS.map((item, idx) => {
             const isActive = activeSectionId === item.id;
-            const StickerIcon = MOBILE_NAV_ICONS[item.id] ?? Compass;
+            const StickerIcon = MOBILE_NAV_ICONS[item.id] ?? Home;
             const stickerTilt = idx % 2 === 0 ? '-rotate-3' : 'rotate-3';
 
             return (

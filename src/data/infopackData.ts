@@ -205,7 +205,6 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'outcomes', label: 'Outcomes', href: '#outcomes' },
   { id: 'venue', label: 'Venue', href: '#venue' },
   { id: 'travel', label: 'Travel', href: '#travel' },
-  { id: 'explore', label: 'Free Days', href: '#explore' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
