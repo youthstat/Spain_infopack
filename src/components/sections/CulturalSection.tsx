@@ -67,27 +67,27 @@ export function CulturalSection() {
           </span>
         </div>
 
-        {/* Top Row: Cultural Nights Heading + Modern Sharp-Cornered Carousel Frame */}
-        <div className="grid grid-cols-12 gap-2.5 sm:gap-5 items-center pt-2 sm:pt-0">
-          <div className="col-span-6 flex flex-col gap-2 sm:gap-3.5 min-w-0">
+        {/* Top Row: Stacked on Mobile (Heading + Intro, then Photo) | 2-Col on Desktop */}
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5 sm:gap-5 items-center pt-2 sm:pt-0">
+          <div className="sm:col-span-6 flex flex-col gap-2 sm:gap-3.5 min-w-0">
             <div>
               <h2 className="poster-section-title text-paper text-balance">
                 CULTURAL <span className="bg-paper text-marine px-1.5 sm:px-2 inline-block">NIGHTS &amp; SWAP</span>
               </h2>
-              <p className="editorial-slogan text-base sm:text-2xl text-paper/85 mt-0.5 sm:mt-1">
+              <p className="editorial-slogan text-lg sm:text-2xl text-paper/85 mt-0.5 sm:mt-1">
                 stories, flavours and traditions shared
               </p>
             </div>
-            <p className="font-body text-[0.875rem] sm:text-[0.9375rem] leading-snug text-paper/90 text-pretty">
+            <p className="font-body text-[0.9375rem] leading-snug text-paper/90 text-pretty">
               Evenings are for sharing who we are beyond sessions: stories, music, traditions, and a
               warm souvenir exchange between all six countries.
             </p>
           </div>
 
           {/* Modern Sharp-Cornered Photo Carousel (No Bottom Indicator Lines) */}
-          <div className="col-span-6 flex justify-center md:justify-end">
+          <div className="sm:col-span-6 flex justify-center md:justify-end">
             <div
-              className="relative w-full max-w-[26.5rem] h-[11.5rem] sm:h-[17.5rem] overflow-hidden border border-paper/35 bg-charcoal shadow-[0_18px_36px_rgba(0,0,0,0.4)] select-none touch-pan-y group"
+              className="relative w-full sm:max-w-[26.5rem] h-[14.5rem] sm:h-[17.5rem] overflow-hidden border border-paper/35 bg-charcoal shadow-[0_18px_36px_rgba(0,0,0,0.4)] select-none touch-pan-y group"
               role="region"
               aria-roledescription="carousel"
               aria-label="Cultural Evening photos"
@@ -122,34 +122,34 @@ export function CulturalSection() {
                 type="button"
                 onClick={() => setLightboxOpen(true)}
                 aria-label="View larger cultural evening photo"
-                className="absolute top-2 right-2 sm:top-3 sm:right-3 z-20 inline-flex h-6 w-6 sm:h-8 sm:w-8 items-center justify-center bg-charcoal/65 backdrop-blur-md text-paper border border-paper/35 hover:bg-signal hover:border-signal transition-colors cursor-pointer"
+                className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-20 inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center bg-charcoal/65 backdrop-blur-md text-paper border border-paper/35 hover:bg-signal hover:border-signal transition-colors cursor-pointer"
               >
-                <Maximize2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
 
               {/* Soft Bottom Gradient + Modern Glass Overlay Controls */}
               <div className="absolute inset-x-0 bottom-0 h-20 sm:h-28 bg-gradient-to-t from-charcoal/85 via-charcoal/35 to-transparent pointer-events-none z-10" />
 
-              <div className="absolute inset-x-2 sm:inset-x-3.5 bottom-2 sm:bottom-3.5 z-20 flex items-center justify-between gap-1.5 sm:gap-3">
-                <p className="font-body text-[0.625rem] sm:text-sm font-semibold text-paper drop-shadow-sm truncate">
+              <div className="absolute inset-x-2.5 sm:inset-x-3.5 bottom-2.5 sm:bottom-3.5 z-20 flex items-center justify-between gap-2 sm:gap-3">
+                <p className="font-body text-xs sm:text-sm font-semibold text-paper drop-shadow-sm truncate">
                   {activePhoto.caption}
                 </p>
-                <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => goToSlide(currentSlide - 1, -1)}
                     aria-label="Previous cultural photo"
-                    className="inline-flex h-6 w-6 sm:h-8 sm:w-8 items-center justify-center bg-charcoal/65 backdrop-blur-md border border-paper/35 text-paper hover:bg-signal hover:border-signal transition-colors cursor-pointer"
+                    className="inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center bg-charcoal/65 backdrop-blur-md border border-paper/35 text-paper hover:bg-signal hover:border-signal transition-colors cursor-pointer"
                   >
-                    <ChevronLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
+                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     onClick={() => goToSlide(currentSlide + 1, 1)}
                     aria-label="Next cultural photo"
-                    className="inline-flex h-6 w-6 sm:h-8 sm:w-8 items-center justify-center bg-charcoal/65 backdrop-blur-md border border-paper/35 text-paper hover:bg-signal hover:border-signal transition-colors cursor-pointer"
+                    className="inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center bg-charcoal/65 backdrop-blur-md border border-paper/35 text-paper hover:bg-signal hover:border-signal transition-colors cursor-pointer"
                   >
-                    <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -158,9 +158,9 @@ export function CulturalSection() {
         </div>
 
         {/* Full-Width Cultural Evenings / Share Your Heritage Block Underneath Photo */}
-        <article className="border-t border-paper/30 pt-2.5 sm:pt-3.5 flex flex-col gap-1 sm:gap-1.5">
+        <article className="border-t border-paper/30 pt-3 sm:pt-3.5 flex flex-col gap-1 sm:gap-1.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-paper/80">
+            <span className="font-mono text-[0.5625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-paper/80">
               CULTURAL EVENINGS
             </span>
             <button
@@ -168,15 +168,15 @@ export function CulturalSection() {
               onClick={() => setInfoOpen(true)}
               aria-label="More details about Cultural Evenings"
               title="More details"
-              className="inline-flex h-5 w-5 sm:h-7 sm:w-7 items-center justify-center border border-paper/40 bg-marine-deep text-paper hover:bg-signal hover:border-signal transition-colors cursor-pointer shrink-0"
+              className="inline-flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center border border-paper/40 bg-marine-deep text-paper hover:bg-signal hover:border-signal transition-colors cursor-pointer shrink-0"
             >
-              <Info className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+              <Info className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
-          <h3 className="font-body text-sm sm:text-base font-bold text-paper">
+          <h3 className="font-body text-base font-bold text-paper">
             Share Your Heritage
           </h3>
-          <p className="font-body text-[0.8125rem] leading-snug text-paper/85">
+          <p className="font-body text-[0.9375rem] sm:text-[0.875rem] leading-snug text-paper/85">
             Present your country interactively through traditional songs, dances, customs,
             national attire, and local food tastings. Bring your national flag and let others
             truly feel your culture&apos;s atmosphere.
@@ -187,14 +187,14 @@ export function CulturalSection() {
         <article className="border-t border-paper/30 pt-3 sm:pt-4 flex flex-col gap-2.5 sm:gap-3.5">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 sm:gap-3">
             <div className="flex flex-col gap-0.5 shrink-0">
-              <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-paper/80">
+              <span className="font-mono text-[0.5625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-paper/80">
                 SOUVENIR EXCHANGE
               </span>
-              <h3 className="font-display text-lg sm:text-2xl tracking-wide text-paper uppercase leading-none">
+              <h3 className="font-display text-xl sm:text-2xl tracking-wide text-paper uppercase leading-none">
                 Bring Something to Swap
               </h3>
             </div>
-            <p className="font-body text-[0.8125rem] leading-snug text-paper/85 md:max-w-xl md:text-right">
+            <p className="font-body text-[0.9375rem] sm:text-[0.8125rem] leading-snug text-paper/85 md:max-w-xl md:text-right">
               We will host a friendly souvenir exchange during the week. Pack small, meaningful
               keepsakes from your home country to trade with fellow participants.
             </p>

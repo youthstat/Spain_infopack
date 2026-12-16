@@ -43,11 +43,11 @@ export function TravelMapSection() {
             </div>
 
             {/* Required Arrival Gateway Box */}
-            <div className="border-2 border-signal-bright bg-charcoal-soft p-2.5 sm:p-4 flex flex-col gap-1 sm:gap-1.5">
-              <span className="font-mono text-[0.625rem] sm:text-xs font-bold uppercase tracking-[0.05em] sm:tracking-[0.14em] text-signal-bright block">
+            <div className="border-2 border-signal-bright bg-charcoal-soft p-3 sm:p-4 flex flex-col gap-1.5">
+              <span className="font-mono text-[0.75rem] sm:text-xs font-bold uppercase tracking-[0.05em] sm:tracking-[0.14em] text-signal-bright block">
                 ARRIVAL GATEWAY · MALAGA (AGP)
               </span>
-              <p className="font-body text-[0.75rem] sm:text-[0.9375rem] text-paper/90 leading-snug sm:leading-relaxed">
+              <p className="font-body text-[0.9375rem] text-paper/90 leading-snug sm:leading-relaxed">
                 Fly into Malaga Airport (AGP) by <strong className="text-paper">18:00 on 5 April</strong>{' '}
                 and book return departures from <strong className="text-paper">11:00 on 12 April</strong>.
                 Up to 2 extra self-funded days are allowed.

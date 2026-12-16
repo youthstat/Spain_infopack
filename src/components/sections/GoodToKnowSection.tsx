@@ -237,34 +237,35 @@ export function GoodToKnowSection() {
           </span>
         </div>
 
-        <div className="grid grid-cols-12 gap-2.5 sm:gap-5 items-stretch pt-2 sm:pt-0">
-          {/* Left Column: Heading + High-Contrast Interactive Day-by-Day Weather Slider */}
-          <div className="col-span-5 flex flex-col gap-2.5 sm:gap-3.5 justify-between min-w-0">
+        {/* Mobile Stacked Layout: Heading -> [Weather + Pointer in 1 Row] -> Checklist */}
+        {(() => {
+          const headingBlock = (
             <div>
               <h2 className="poster-section-title text-charcoal">
                 GOOD TO <span className="text-signal">KNOW</span>
               </h2>
-              <p className="editorial-slogan text-base sm:text-2xl text-charcoal/85 mt-0.5 sm:mt-1">
+              <p className="editorial-slogan text-lg sm:text-2xl text-charcoal/85 mt-0.5 sm:mt-1">
                 live forecast and packing essentials
               </p>
-              <p className="font-body text-[0.875rem] leading-snug text-charcoal/85 mt-1.5 sm:mt-2 text-pretty">
+              <p className="font-body text-[0.9375rem] sm:text-[0.875rem] leading-snug text-charcoal/85 mt-1.5 sm:mt-2 text-pretty">
                 Track the live forecast for{' '}
                 <strong className="font-bold text-signal">Villanueva del Trabuco, Malaga Province</strong>{' '}
                 and pack smartly for theatre sessions and crisp April evenings in the hills.
               </p>
             </div>
+          );
 
-            {/* Beige Weather Card (No Dark Outer Border): Date Strip Above + Interactive Single-Day Slider */}
+          const weatherCard = (
             <div className="bg-paper-bright text-charcoal p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-2.5 sm:gap-3 shadow-[0_6px_16px_rgba(34,33,31,0.06)]">
               <div className="flex items-start justify-between gap-1.5 sm:gap-2 border-b border-charcoal/15 pb-2">
                 <div className="min-w-0">
-                  <span className="font-mono text-[0.45rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.05em] sm:tracking-[0.14em] text-signal block">
+                  <span className="font-mono text-[0.5625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.05em] sm:tracking-[0.14em] text-signal block">
                     LIVE WEATHER · 6-DAY OUTLOOK
                   </span>
-                  <h3 className="font-body text-[0.8125rem] sm:text-sm font-bold text-charcoal leading-tight mt-0.5 truncate">
+                  <h3 className="font-body text-[0.875rem] sm:text-sm font-bold text-charcoal leading-tight mt-0.5 truncate">
                     Villanueva del Trabuco, Malaga
                   </h3>
-                  <p className="font-mono text-[0.5rem] sm:text-[0.6875rem] text-charcoal/65 mt-0.5 tabular-nums">
+                  <p className="font-mono text-[0.625rem] sm:text-[0.6875rem] text-charcoal/65 mt-0.5 tabular-nums">
                     Local time: {localClock} CET
                   </p>
                 </div>
@@ -274,7 +275,7 @@ export function GoodToKnowSection() {
                   onClick={() => void fetchWeather()}
                   disabled={weatherLoading}
                   aria-label="Refresh weather forecast for Villanueva del Trabuco"
-                  className="inline-flex items-center gap-1 border border-charcoal/20 bg-paper px-1.5 sm:px-2.5 py-1 font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-charcoal hover:bg-signal hover:border-signal hover:text-paper transition-colors cursor-pointer disabled:opacity-60 shrink-0"
+                  className="inline-flex items-center gap-1 border border-charcoal/20 bg-paper px-1.5 sm:px-2.5 py-1 font-mono text-[0.5625rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-charcoal hover:bg-signal hover:border-signal hover:text-paper transition-colors cursor-pointer disabled:opacity-60 shrink-0"
                 >
                   <RefreshCw
                     className={`h-2.5 w-2.5 sm:h-3 sm:w-3 ${weatherLoading ? 'animate-spin' : ''}`}
@@ -296,7 +297,7 @@ export function GoodToKnowSection() {
                       return (
                         <div
                           key={`date-${day.date}`}
-                          className={`px-0.5 py-1 sm:py-1.5 text-center font-mono text-[0.42rem] sm:text-[0.625rem] font-bold uppercase tracking-tight leading-tight transition-colors ${
+                          className={`px-0.5 py-1 sm:py-1.5 text-center font-mono text-[0.5rem] sm:text-[0.625rem] font-bold uppercase tracking-tight leading-tight transition-colors ${
                             isCurrent
                               ? 'bg-signal text-paper'
                               : 'text-charcoal/70 bg-paper'
@@ -315,7 +316,7 @@ export function GoodToKnowSection() {
                     aria-label="Daily weather forecast slider"
                     onPointerDown={handleWeatherPointerDown}
                     onPointerUp={handleWeatherPointerUp}
-                    className="relative flex-1 min-h-[7rem] sm:min-h-[8.5rem] border border-charcoal/15 bg-paper px-2 sm:px-3 py-2.5 sm:py-3.5 flex items-center justify-between gap-1.5 sm:gap-2 overflow-hidden select-none touch-pan-y"
+                    className="relative flex-1 min-h-[7.5rem] sm:min-h-[8.5rem] border border-charcoal/15 bg-paper px-2 sm:px-3 py-2.5 sm:py-3.5 flex items-center justify-between gap-1.5 sm:gap-2 overflow-hidden select-none touch-pan-y"
                   >
                     <button
                       type="button"
@@ -337,7 +338,7 @@ export function GoodToKnowSection() {
                           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                           className="w-full flex flex-col items-center text-center gap-1 sm:gap-1.5 px-1"
                         >
-                          <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.08em] text-signal">
+                          <span className="font-mono text-[0.625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.08em] text-signal">
                             {activeDay.fullLabel}
                           </span>
 
@@ -346,16 +347,16 @@ export function GoodToKnowSection() {
                               code={displayedCode}
                               className="h-6 w-6 sm:h-8 sm:w-8 text-signal shrink-0"
                             />
-                            <p className="font-display text-3xl sm:text-5xl text-charcoal leading-none tabular-nums">
+                            <p className="font-display text-4xl sm:text-5xl text-charcoal leading-none tabular-nums">
                               {displayedTemp}°C
                             </p>
                           </div>
 
-                          <p className="font-body text-[0.8125rem] sm:text-sm font-semibold text-charcoal/90 leading-tight">
+                          <p className="font-body text-[0.9375rem] sm:text-sm font-semibold text-charcoal/90 leading-tight">
                             {describeWeather(displayedCode)}
                           </p>
 
-                          <p className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-charcoal/70 tabular-nums">
+                          <p className="font-mono text-[0.625rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-charcoal/70 tabular-nums">
                             HIGH {activeDay.maxTemp}° · LOW {activeDay.minTemp}°
                           </p>
                         </motion.div>
@@ -373,90 +374,20 @@ export function GoodToKnowSection() {
                   </div>
                 </div>
               ) : weatherError ? (
-                <p className="font-body text-[0.625rem] sm:text-xs text-charcoal/85 leading-snug">
+                <p className="font-body text-[0.8125rem] sm:text-xs text-charcoal/85 leading-snug">
                   Current forecast is temporarily unavailable. Typical April weather in Villanueva del
                   Trabuco is 17-22°C by day and 9-12°C in the evening hills.
                 </p>
               ) : (
-                <p className="font-body text-[0.625rem] sm:text-xs text-charcoal/75">
+                <p className="font-body text-[0.8125rem] sm:text-xs text-charcoal/75">
                   Loading live weather forecast for Villanueva del Trabuco...
                 </p>
               )}
             </div>
-          </div>
+          );
 
-          {/* Right Column: Interactive Packing & Good to Know Lowered Closer to Mirrored Sticker */}
-          <div className="col-span-7 flex flex-col gap-2.5 sm:gap-4 justify-end min-w-0">
-            <div className="flex flex-col gap-2 sm:gap-3">
-              <div className="flex items-center justify-between gap-1.5 sm:gap-2 border-b border-charcoal/20 pb-1.5 sm:pb-2">
-                <h3 className="font-display text-base sm:text-2xl tracking-wide text-charcoal uppercase truncate">
-                  Packing &amp; Good to Know
-                </h3>
-
-                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                  <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-signal tabular-nums">
-                    {packedCount} / {totalCount} PACKED
-                  </span>
-                  {packedCount > 0 && (
-                    <button
-                      type="button"
-                      onClick={resetChecklist}
-                      className="inline-flex items-center gap-1 border border-charcoal/35 px-1.5 sm:px-2 py-0.5 font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-charcoal hover:bg-charcoal hover:text-paper cursor-pointer"
-                    >
-                      <RotateCcw className="h-2.5 w-2.5" aria-hidden="true" />
-                      <span>Reset</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {/* Progress bar */}
-              <div className="h-1 sm:h-1.5 w-full bg-charcoal/15 overflow-hidden">
-                <div
-                  className="h-full bg-signal transition-all duration-300"
-                  style={{ width: `${(packedCount / totalCount) * 100}%` }}
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-1.5 sm:gap-2.5">
-                {PACKING_ITEMS.map((item) => {
-                  const isChecked = checkedIds.includes(item.id);
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => toggleItem(item.id)}
-                      aria-pressed={isChecked}
-                      className={`text-left border p-1.5 sm:p-3 flex items-start gap-1.5 sm:gap-2.5 transition-colors cursor-pointer ${
-                        isChecked
-                          ? 'bg-paper-dim border-signal text-charcoal/70'
-                          : 'bg-paper-bright border-charcoal/25 hover:border-charcoal text-charcoal'
-                      }`}
-                    >
-                      <span
-                        className={`mt-0.5 h-3 w-3 sm:h-4 sm:w-4 border inline-flex items-center justify-center shrink-0 transition-colors ${
-                          isChecked
-                            ? 'bg-signal border-signal text-paper'
-                            : 'border-charcoal/45 bg-paper'
-                        }`}
-                      >
-                        {isChecked && <Check className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />}
-                      </span>
-                      <span
-                        className={`font-body text-[0.75rem] sm:text-xs font-semibold leading-snug ${
-                          isChecked ? 'line-through' : ''
-                        }`}
-                      >
-                        {item.label}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Editorial Pointer Next to the Weather Window Pointing Directly Left at It + Explanation Beside */}
-            <div className="flex flex-row items-center justify-start gap-2.5 sm:gap-3.5 pt-1 px-1 sm:px-2">
+          const pointerCallout = (
+            <div className="flex flex-row items-center justify-start gap-2 sm:gap-3.5 pt-1 px-0.5 sm:px-2">
               <div
                 aria-hidden="true"
                 className="shrink-0 select-none flex items-center justify-center"
@@ -482,19 +413,119 @@ export function GoodToKnowSection() {
               </div>
 
               <div className="flex flex-col gap-0.5 sm:gap-1 min-w-0">
-                <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-signal">
+                <span className="font-mono text-[0.5625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-signal">
                   LIVE WEATHER WINDOW · {VENUE_TOWN}
                 </span>
-                <p className="font-display text-sm sm:text-xl md:text-2xl tracking-wide text-charcoal uppercase leading-tight">
+                <p className="font-display text-base sm:text-xl md:text-2xl tracking-wide text-charcoal uppercase leading-tight">
                   CHECK THE 6-DAY FORECAST BEFORE PACKING
                 </p>
-                <p className="font-body text-[0.8125rem] sm:text-xs text-charcoal/80 leading-snug">
+                <p className="font-body text-[0.875rem] sm:text-xs text-charcoal/80 leading-snug">
                   Swipe or tap the arrows in the weather box on the left to preview daily temperatures at {VENUE_NAME}.
                 </p>
               </div>
             </div>
-          </div>
-        </div>
+          );
+
+          const checklistBlock = (
+            <div className="flex flex-col gap-2 sm:gap-3">
+              <div className="flex items-center justify-between gap-1.5 sm:gap-2 border-b border-charcoal/20 pb-1.5 sm:pb-2">
+                <h3 className="font-display text-xl sm:text-2xl tracking-wide text-charcoal uppercase truncate">
+                  Packing &amp; Good to Know
+                </h3>
+
+                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                  <span className="font-mono text-[0.625rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-signal tabular-nums">
+                    {packedCount} / {totalCount} PACKED
+                  </span>
+                  {packedCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={resetChecklist}
+                      className="inline-flex items-center gap-1 border border-charcoal/35 px-1.5 sm:px-2 py-0.5 font-mono text-[0.5625rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-charcoal hover:bg-charcoal hover:text-paper cursor-pointer"
+                    >
+                      <RotateCcw className="h-2.5 w-2.5" aria-hidden="true" />
+                      <span>Reset</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Progress bar */}
+              <div className="h-1 sm:h-1.5 w-full bg-charcoal/15 overflow-hidden">
+                <div
+                  className="h-full bg-signal transition-all duration-300"
+                  style={{ width: `${(packedCount / totalCount) * 100}%` }}
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
+                {PACKING_ITEMS.map((item) => {
+                  const isChecked = checkedIds.includes(item.id);
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => toggleItem(item.id)}
+                      aria-pressed={isChecked}
+                      className={`text-left border p-2.5 sm:p-3 flex items-start gap-2 sm:gap-2.5 transition-colors cursor-pointer ${
+                        isChecked
+                          ? 'bg-paper-dim border-signal text-charcoal/70'
+                          : 'bg-paper-bright border-charcoal/25 hover:border-charcoal text-charcoal'
+                      }`}
+                    >
+                      <span
+                        className={`mt-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4 border inline-flex items-center justify-center shrink-0 transition-colors ${
+                          isChecked
+                            ? 'bg-signal border-signal text-paper'
+                            : 'border-charcoal/45 bg-paper'
+                        }`}
+                      >
+                        {isChecked && <Check className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />}
+                      </span>
+                      <span
+                        className={`font-body text-[0.875rem] sm:text-xs font-semibold leading-snug ${
+                          isChecked ? 'line-through' : ''
+                        }`}
+                      >
+                        {item.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          );
+
+          return (
+            <>
+              {/* Mobile Layout (< sm): Heading -> [Weather + Arrow Explanation Row] -> Checklist */}
+              <div className="flex flex-col gap-4 pt-2 sm:hidden">
+                {headingBlock}
+                <div className="grid grid-cols-12 gap-2.5 items-center">
+                  <div className="col-span-7 min-w-0 flex flex-col">
+                    {weatherCard}
+                  </div>
+                  <div className="col-span-5 min-w-0">
+                    {pointerCallout}
+                  </div>
+                </div>
+                {checklistBlock}
+              </div>
+
+              {/* Desktop Layout (>= sm): 2 Columns */}
+              <div className="hidden sm:grid sm:grid-cols-12 gap-5 items-stretch">
+                <div className="col-span-5 flex flex-col gap-3.5 justify-between min-w-0">
+                  {headingBlock}
+                  {weatherCard}
+                </div>
+                <div className="col-span-7 flex flex-col gap-4 justify-end min-w-0">
+                  {checklistBlock}
+                  {pointerCallout}
+                </div>
+              </div>
+            </>
+          );
+        })()}
       </div>
     </section>
   );

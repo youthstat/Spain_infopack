@@ -385,48 +385,35 @@ export function ExploreTenerifeSection() {
             </p>
           </article>
         ) : (
-          <article className="bg-paper-bright border border-charcoal/30 p-3 sm:p-5 grid grid-cols-12 gap-3 sm:gap-5 items-start">
-            <div className="col-span-7 flex flex-col gap-2 sm:gap-2.5 min-w-0">
-              <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-charcoal/20 pb-1.5 sm:pb-2">
-                <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-signal">
-                  WE RECOMMEND · {activeSpot.name}
-                </span>
-                <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-charcoal/75">
-                  {activeSpot.cityLabel}
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-3 border border-charcoal/20 bg-paper px-2 sm:px-3 py-1.5 sm:py-2 font-mono text-[0.5625rem] sm:text-xs text-charcoal">
-                <span className="font-bold text-signal uppercase">From Our Hostel:</span>
-                <span className="inline-flex items-center gap-1">
-                  <Bus className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-signal" aria-hidden="true" />
-                  {activeSpot.busTime}
-                </span>
-                <span className="text-charcoal/35">|</span>
-                <span className="inline-flex items-center gap-1">
-                  <Car className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-marine" aria-hidden="true" />
-                  {activeSpot.carTime}
-                </span>
-              </div>
-
-              <p className="font-body text-[0.8125rem] sm:text-[0.9375rem] leading-snug sm:leading-relaxed text-charcoal/90 text-pretty">
-                {activeSpot.description}
-              </p>
-              <p className="font-mono text-[0.5rem] sm:text-[0.6875rem] uppercase tracking-wider text-charcoal/70 pt-0.5 sm:pt-1">
-                Just a recommendation — you can always decide for yourself where to go.
-              </p>
-            </div>
-
-            <div className="col-span-5 border-l border-charcoal/20 pl-3 sm:pl-5 flex flex-col gap-1.5 sm:gap-2 min-w-0">
-              <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-marine border-b border-charcoal/20 pb-1.5 sm:pb-2">
-                WHAT TO SEE &amp; DO THERE
+          <article className="bg-paper-bright border border-charcoal/30 p-3.5 sm:p-5 flex flex-col gap-2 sm:gap-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-charcoal/20 pb-1.5 sm:pb-2">
+              <span className="font-mono text-[0.5625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-signal">
+                WE RECOMMEND · {activeSpot.name}
               </span>
-              <ul className="flex flex-col gap-1 sm:gap-1.5 list-disc pl-3.5 sm:pl-4 font-body text-[0.8125rem] leading-snug text-charcoal/85">
-                {activeSpot.highlights.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              <span className="font-mono text-[0.5625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-charcoal/75">
+                {activeSpot.cityLabel}
+              </span>
             </div>
+
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-3 border border-charcoal/20 bg-paper px-2.5 sm:px-3 py-1.5 sm:py-2 font-mono text-[0.6875rem] sm:text-xs text-charcoal">
+              <span className="font-bold text-signal uppercase">From Our Hostel:</span>
+              <span className="inline-flex items-center gap-1">
+                <Bus className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
+                {activeSpot.busTime}
+              </span>
+              <span className="text-charcoal/35">|</span>
+              <span className="inline-flex items-center gap-1">
+                <Car className="h-3.5 w-3.5 text-marine" aria-hidden="true" />
+                {activeSpot.carTime}
+              </span>
+            </div>
+
+            <p className="font-body text-[0.9375rem] leading-snug sm:leading-relaxed text-charcoal/90 text-pretty">
+              {activeSpot.description}
+            </p>
+            <p className="font-mono text-[0.5625rem] sm:text-[0.6875rem] uppercase tracking-wider text-charcoal/70 pt-0.5 sm:pt-1">
+              Just a recommendation — you can always decide for yourself where to go.
+            </p>
           </article>
         )}
       </div>
