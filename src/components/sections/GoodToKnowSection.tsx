@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { type PointerEvent, useCallback, useEffect, useRef, useState } from 'react';
-import { ASSETS, PACKING_ITEMS, VENUE_NAME, VENUE_TOWN } from '../../data/infopackData';
+import { PACKING_ITEMS, VENUE_NAME, VENUE_TOWN } from '../../data/infopackData';
 
 const STORAGE_KEY = 'voices_in_action_packing_v1';
 
@@ -455,8 +455,8 @@ export function GoodToKnowSection() {
               </div>
             </div>
 
-            {/* Text First + Mirrored Hand Sticker Tightly Beside Text With Minimal Gap */}
-            <div className="flex flex-row items-center justify-start gap-0.5 sm:gap-1 pt-1 px-1 sm:px-2">
+            {/* Text First + Crisp Editorial Pointer Arrow Pointing Directly at Ready for Departure */}
+            <div className="flex flex-row items-center justify-start gap-2 sm:gap-3 pt-1 px-1 sm:px-2">
               <div className="flex flex-col gap-0.5 sm:gap-1 min-w-0">
                 <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-signal">
                   READY FOR DEPARTURE
@@ -471,16 +471,26 @@ export function GoodToKnowSection() {
 
               <div
                 aria-hidden="true"
-                className="shrink-0 select-none flex items-center justify-center animate-hand-up-center -ml-1 sm:-ml-1.5"
+                className="shrink-0 select-none flex items-center justify-center"
               >
-                <img
-                  src={ASSETS.goodToKnowSticker}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                  className="w-24 sm:w-40 md:w-44 h-auto object-contain -scale-x-100 drop-shadow-[0_6px_12px_rgba(34,33,31,0.22)]"
-                />
+                <svg
+                  viewBox="0 0 28 28"
+                  className="w-7 h-7 sm:w-9 sm:h-9 drop-shadow-[0_3px_6px_rgba(34,33,31,0.22)]"
+                >
+                  <path
+                    d="M4 3 L11 23 L14.5 16.5 L22 14 L4 3 Z"
+                    fill="#B82419"
+                    stroke="#22211F"
+                    strokeWidth="2.1"
+                    strokeLinejoin="miter"
+                  />
+                  <path
+                    d="M14.5 16.5 L20.5 22.5"
+                    stroke="#22211F"
+                    strokeWidth="2.6"
+                    strokeLinecap="square"
+                  />
+                </svg>
               </div>
             </div>
           </div>
