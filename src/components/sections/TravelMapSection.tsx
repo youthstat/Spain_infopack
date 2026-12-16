@@ -29,7 +29,7 @@ export function TravelMapSection() {
 
         <div className="grid grid-cols-12 gap-2.5 sm:gap-5 items-stretch pt-2 sm:pt-0">
           {/* Left Column: Arrival Gateway + How to Get to Albergue Cien Canos */}
-          <div className="col-span-5 flex flex-col gap-2 sm:gap-3.5 min-w-0">
+          <div className="col-span-6 sm:col-span-5 flex flex-col gap-2 sm:gap-3.5 min-w-0">
             <div>
               <h2 className="poster-section-title text-paper text-balance">
                 ARRIVING AT <span className="text-signal-bright">THE VENUE</span>
@@ -111,19 +111,19 @@ export function TravelMapSection() {
             </div>
           </div>
 
-          {/* Right Column: Interactive Andalusia Route Map + Budgets Underneath */}
-          <div className="col-span-7 flex flex-col gap-2 sm:gap-4 min-w-0">
+          {/* Right Column: Interactive Andalusia Route Map + Budgets Aligned Identically Below Map */}
+          <div className="col-span-6 sm:col-span-7 flex flex-col gap-2 sm:gap-4 min-w-0">
             <div className="flex items-center justify-between gap-1.5 sm:gap-2 border-b border-paper/15 pb-1.5 sm:pb-2">
-              <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-paper/85 truncate">
+              <span className="font-mono text-[0.45rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.05em] sm:tracking-[0.14em] text-paper/85 truncate">
                 ROUTE MAP · AGP AIRPORT -&gt; VILLANUEVA DEL TRABUCO
               </span>
-              <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-signal-bright shrink-0">
+              <span className="font-mono text-[0.45rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.05em] sm:tracking-[0.14em] text-signal-bright shrink-0">
                 ~60 KM INLAND
               </span>
             </div>
 
             <div className="flex flex-col gap-2 sm:gap-3">
-              <AndalusiaMapFrame className="aspect-[4/3]">
+              <AndalusiaMapFrame className="aspect-[3.4/3] sm:aspect-[4/3]">
                 {(project) => {
                   const agpPos = project(
                     MALAGA_AIRPORT_ROUTE.origXPercent,

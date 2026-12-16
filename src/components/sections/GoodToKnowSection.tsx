@@ -455,8 +455,8 @@ export function GoodToKnowSection() {
               </div>
             </div>
 
-            {/* Text First + Mirrored Hand Sticker Closer With Minimal Gap Pointing Toward Weather & Text */}
-            <div className="flex flex-row items-center justify-start gap-1.5 sm:gap-2.5 pt-1 px-1 sm:px-2">
+            {/* Text First + Mirrored Hand Sticker Tightly Beside Text With Minimal Gap */}
+            <div className="flex flex-row items-center justify-start gap-0.5 sm:gap-1 pt-1 px-1 sm:px-2">
               <div className="flex flex-col gap-0.5 sm:gap-1 min-w-0">
                 <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-signal">
                   READY FOR DEPARTURE
@@ -471,7 +471,7 @@ export function GoodToKnowSection() {
 
               <div
                 aria-hidden="true"
-                className="shrink-0 select-none flex items-center justify-center animate-hand-up-center"
+                className="shrink-0 select-none flex items-center justify-center animate-hand-up-center -ml-1 sm:-ml-1.5"
               >
                 <img
                   src={ASSETS.goodToKnowSticker}
