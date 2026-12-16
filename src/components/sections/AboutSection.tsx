@@ -301,7 +301,7 @@ export function AboutSection() {
 
           {/* About Copy */}
           <div className="col-span-7 flex flex-col justify-center gap-2 sm:gap-3.5 min-w-0">
-            <p className="font-body text-[0.75rem] sm:text-[0.9375rem] leading-snug sm:leading-relaxed text-paper/95 text-pretty">
+            <p className="font-body text-[0.875rem] sm:text-[0.9375rem] leading-snug sm:leading-relaxed text-paper/95 text-pretty">
               Many young people feel unheard in their communities.{' '}
               <strong className="font-bold text-signal-bright">Voices in Action</strong> brings them
               together from different countries to explore why, and to find ways to change it.

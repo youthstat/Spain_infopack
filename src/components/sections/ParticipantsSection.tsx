@@ -62,9 +62,6 @@ export function ParticipantsSection() {
                 <p className="font-display text-xs sm:text-xl tracking-wide text-charcoal uppercase leading-none mt-0.5 truncate">
                   {country.name}
                 </p>
-                <p className="font-body text-[0.5rem] sm:text-[0.75rem] font-medium text-charcoal/80 leading-tight">
-                  {country.ageRequirement}
-                </p>
               </article>
             ))}
           </div>

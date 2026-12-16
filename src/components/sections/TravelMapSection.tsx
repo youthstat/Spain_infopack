@@ -240,7 +240,7 @@ export function TravelMapSection() {
                     <span className="font-mono text-[0.45rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-paper/70 block truncate">
                       {country.isHost ? 'SPAIN (HOST)' : country.name}
                     </span>
-                    <p className="font-display text-sm sm:text-lg text-signal-bright mt-0.5 tabular-nums">
+                    <p className="font-display text-sm sm:text-lg text-white mt-0.5 tabular-nums">
                       {country.reimbursementLimit}
                     </p>
                   </div>

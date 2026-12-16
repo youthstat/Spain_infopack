@@ -73,8 +73,7 @@ export function ExploreTenerifeSection() {
               <strong className="font-bold text-signal">
                 you can always decide for yourself where to go
               </strong>{' '}
-              and explore at your own pace. Tap our hostel or any city pin on the map to see travel
-              times by bus or car.
+              and explore at your own pace.
             </p>
           </div>
         </div>

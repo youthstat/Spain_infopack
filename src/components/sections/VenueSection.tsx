@@ -66,11 +66,11 @@ export function VenueSection() {
                 </p>
               </div>
 
-              <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-charcoal/75 leading-tight">
+              <span className="font-mono text-[0.5625rem] sm:text-[0.75rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-charcoal/75 leading-tight">
                 {VENUE_ADDRESS}
               </span>
 
-              <p className="font-body text-[0.625rem] sm:text-[0.9375rem] leading-snug text-charcoal/85 text-pretty">
+              <p className="font-body text-[0.75rem] sm:text-[1.03125rem] leading-snug text-charcoal/85 text-pretty">
                 We stay at <strong className="font-bold text-signal">{VENUE_NAME}</strong> in
                 Villanueva del Trabuco. Shared rooms and full-board meals are covered 100% by the
                 Erasmus+ grant during 5-12 April 2027.
