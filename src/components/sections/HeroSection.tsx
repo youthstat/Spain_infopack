@@ -13,40 +13,49 @@ export function HeroSection() {
   return (
     <header id="top" className="bg-paper text-charcoal border-b border-charcoal/20">
       <div className="max-w-6xl mx-auto px-8 sm:px-8 lg:px-10 pt-6 pb-5 flex flex-col gap-3.5">
-        {/* Header Block with Overlapping Date Stamp (No Horizontal Divider Line) */}
-        <div className="relative flex flex-col gap-1 sm:gap-1.5">
-          <div className="flex items-start justify-between gap-3">
+        {/* Header Block: Centered Stacked Flow on Mobile | Overlapping Stamp Split on Desktop */}
+        <div className="relative flex flex-col gap-2 sm:gap-1.5">
+          <div className="flex items-center md:items-start justify-center md:justify-between gap-2 sm:gap-3">
             <span className="mono-kicker text-charcoal/75 whitespace-nowrap pt-0.5">
               YOUTH EXCHANGE · ERASMUS+
             </span>
 
-            {/* Non-Accented Outlined Date Stamp Overlapping Top-Right */}
-            <div className="absolute top-0 right-0 z-10 inline-flex items-stretch border border-charcoal bg-paper-bright shrink-0">
-              <div className="bg-paper-dim border-r border-charcoal px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-center leading-none">
-                <span className="font-display text-xl sm:text-2xl md:text-3xl tracking-wide text-charcoal whitespace-nowrap">
+            {/* Desktop: Non-Accented Outlined Date Stamp Overlapping Top-Right */}
+            <div className="hidden md:inline-flex absolute top-0 right-0 z-10 items-stretch border border-charcoal bg-paper-bright shrink-0">
+              <div className="bg-paper-dim border-r border-charcoal px-4 py-2.5 flex items-center justify-center leading-none">
+                <span className="font-display text-3xl tracking-wide text-charcoal whitespace-nowrap">
                   5-12 APR
                 </span>
               </div>
-              <div className="px-3 sm:px-4 py-2 sm:py-2.5 flex flex-col justify-center text-left">
-                <span className="font-mono text-[0.625rem] sm:text-xs font-bold uppercase tracking-widest text-charcoal/70 leading-none">
+              <div className="px-4 py-2.5 flex flex-col justify-center text-left">
+                <span className="font-mono text-xs font-bold uppercase tracking-widest text-charcoal/70 leading-none">
                   APRIL
                 </span>
-                <span className="font-mono text-sm sm:text-base font-bold text-charcoal leading-none mt-1">
+                <span className="font-mono text-base font-bold text-charcoal leading-none mt-1">
                   2027
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Split Masthead Headline (Larger) + Slogan Underneath + Mono Description Nudged Closer */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-end">
+          {/* Split Masthead Headline (Centered on Mobile, Split on Desktop) */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-end text-center md:text-left">
             <div className="md:col-span-7 min-w-0">
-              <h1 className="font-display uppercase text-[clamp(3.15rem,6.8vw,5.4rem)] leading-[0.87] tracking-[-0.01em] text-signal">
+              <h1 className="font-display uppercase text-[clamp(4.6rem,11.2vw,5.4rem)] md:text-[clamp(3.15rem,6.8vw,5.4rem)] leading-[0.87] tracking-[-0.01em] text-signal">
                 VOICES IN ACTION
               </h1>
-              <p className="editorial-slogan text-2xl md:text-[1.9rem] text-charcoal mt-1.5">
+              <p className="hidden md:block editorial-slogan text-2xl md:text-[1.9rem] text-charcoal mt-1.5">
                 unheard no more
               </p>
+
+              {/* Mobile: Enlarged Bold Framed Single-Line Date */}
+              <div className="md:hidden mt-2.5 flex justify-center">
+                <div className="inline-flex items-center border border-charcoal bg-paper-bright px-3.5 py-1.5">
+                  <span className="font-mono text-lg sm:text-xl font-bold uppercase tracking-[0.12em] text-charcoal whitespace-nowrap leading-none">
+                    5-12 APRIL 2027
+                  </span>
+                </div>
+              </div>
             </div>
 
             <div className="md:col-span-5 md:pt-10 md:-ml-3">
