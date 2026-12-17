@@ -1,4 +1,4 @@
-import { ArrowDown } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { ASSETS } from '../../data/infopackData';
 
@@ -11,123 +11,98 @@ export function HeroSection() {
   };
 
   return (
-    <header id="top" className="bg-paper text-charcoal border-b border-charcoal/20">
-      <div className="max-w-6xl mx-auto px-8 sm:px-8 lg:px-10 pt-7 pb-6 md:pt-6 md:pb-5 flex flex-col gap-5 md:gap-3.5">
-        {/* Header Block: Centered Stacked Flow on Mobile | Overlapping Stamp Split on Desktop */}
-        <div className="relative flex flex-col gap-3 md:gap-1.5">
-          <div className="flex items-center md:items-start justify-center md:justify-between gap-2 sm:gap-3">
-            <span className="font-mono text-[1.0625rem] md:text-[0.6875rem] font-bold tracking-[0.14em] uppercase text-charcoal/75 whitespace-nowrap pt-0.5">
-              YOUTH EXCHANGE · ERASMUS+
-            </span>
-
-            {/* Desktop: Non-Accented Outlined Date Stamp Overlapping Top-Right */}
-            <div className="hidden md:inline-flex absolute top-0 right-0 z-10 items-stretch border border-charcoal bg-paper-bright shrink-0">
-              <div className="bg-paper-dim border-r border-charcoal px-4 py-2.5 flex items-center justify-center leading-none">
-                <span className="font-display text-3xl tracking-wide text-charcoal whitespace-nowrap">
-                  5-12 APR
-                </span>
-              </div>
-              <div className="px-4 py-2.5 flex flex-col justify-center text-left">
-                <span className="font-mono text-xs font-bold uppercase tracking-widest text-charcoal/70 leading-none">
-                  APRIL
-                </span>
-                <span className="font-mono text-base font-bold text-charcoal leading-none mt-1">
-                  2027
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Split Masthead Headline (Centered on Mobile, Split on Desktop) */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end text-center md:text-left">
-            <div className="md:col-span-7 min-w-0">
-              <h1 className="font-display uppercase text-[clamp(4.6rem,11.2vw,5.4rem)] md:text-[clamp(3.15rem,6.8vw,5.4rem)] leading-[0.87] tracking-[-0.01em] text-signal">
-                VOICES IN ACTION
-              </h1>
-              <p className="hidden md:block editorial-slogan text-2xl md:text-[1.9rem] text-charcoal mt-1.5">
-                unheard no more
-              </p>
-
-              {/* Mobile: Enlarged Bold Framed Single-Line Date */}
-              <div className="md:hidden mt-4 flex justify-center">
-                <div className="inline-flex items-center border border-charcoal bg-paper-bright px-4 py-1.5">
-                  <span className="font-mono text-[1.375rem] sm:text-2xl font-bold uppercase tracking-[0.12em] text-charcoal whitespace-nowrap leading-none">
-                    5-12 APRIL 2027
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="md:col-span-5 md:pt-10 md:-ml-3">
-              <p className="font-mono text-[0.9375rem] md:text-[0.6875rem] uppercase tracking-[0.06em] leading-[1.4] text-charcoal/85 text-pretty">
-                FOSTERING YOUTH PARTICIPATION, WELL-BEING, AND SOCIAL COHESION IN RURAL AND URBAN
-                EUROPE. 36 PARTICIPANTS FROM SIX COUNTRIES AT ALBERGUE CIEN CANOS.
-              </p>
-            </div>
-          </div>
+    <header id="top" className="bg-paper text-charcoal border-b border-charcoal/25">
+      <div className="max-w-5xl mx-auto px-8 sm:px-8 lg:px-10 py-5 sm:py-6 lg:py-8 flex flex-col">
+        {/* Top Metadata Strip with Hairline Rule */}
+        <div className="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-1 font-mono text-[0.75rem] sm:text-[0.625rem] uppercase text-charcoal pb-2.5 mb-3.5 border-b border-charcoal/25">
+          <span className="font-bold tracking-[0.14em] sm:tracking-[0.16em]">ERASMUS+ KA152</span>
+          <span className="text-signal font-bold" aria-hidden="true">
+            ·
+          </span>
+          <span className="font-bold tracking-[0.14em] sm:tracking-[0.16em]">YOUTH EXCHANGE</span>
         </div>
 
-        {/* Framed Editorial Visual */}
+        {/* Monumental Condensed Vermilion Headline */}
+        <div className="text-center">
+          <h1 className="font-display uppercase text-[clamp(3.6rem,11.5vw,6.75rem)] leading-[0.86] tracking-[0.015em] text-signal">
+            VOICES IN ACTION
+          </h1>
+        </div>
+
+        {/* Date & Location Stamp Flanked by Editorial Hairlines */}
+        <div className="flex items-center gap-3 sm:gap-6 pt-5 pb-5 sm:pt-6 sm:pb-6">
+          <div className="hidden sm:block h-px flex-1 bg-charcoal/25" />
+          <span className="font-display text-[1.125rem] sm:text-[1.25rem] text-charcoal tracking-[0.08em] px-3 sm:px-3.5 py-0.5 sm:py-1 border-2 border-charcoal bg-paper-bright shadow-[3px_3px_0_#22211F] tabular-nums mx-auto sm:mx-0 whitespace-nowrap">
+            6TH TO 15TH OF APRIL · ALBERGUE CIEN CANOS
+          </span>
+          <div className="hidden sm:block h-px flex-1 bg-charcoal/25" />
+        </div>
+
+        {/* Centered Editorial Lead + Italic Serif Callout */}
+        <div className="max-w-[38rem] mx-auto text-center pb-5 sm:pb-6 flex flex-col items-center gap-2.5 sm:gap-3">
+          <p className="font-mono text-[0.625rem] uppercase tracking-[0.08em] sm:tracking-[0.1em] text-charcoal/75 leading-[1.55] text-pretty">
+            FOSTERING YOUTH PARTICIPATION, WELL-BEING, AND SOCIAL COHESION IN RURAL AND URBAN
+            EUROPE. 36 PARTICIPANTS FROM SIX COUNTRIES AT ALBERGUE CIEN CANOS.
+          </p>
+          <p className="editorial-slogan text-[1.5rem] sm:text-[1.85rem] text-charcoal leading-[1.1]">
+            change begins in honest dialogue
+          </p>
+        </div>
+
+        {/* Museum-Mat Framed Hero Photograph + Read the Infopack CTA */}
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: 'easeOut' }}
-          className="relative overflow-hidden bg-charcoal border border-charcoal/25 aspect-[16/6.4] md:aspect-[21/7]"
+          className="p-1.5 sm:p-2.5 bg-paper-bright border-2 border-charcoal shadow-[6px_6px_0_#22211F]"
         >
-          <img
-            src={ASSETS.heroCover}
-            alt="Figures walking past a vivid red architectural doorway overlooking the deep blue sea horizon"
-            referrerPolicy="no-referrer"
-            loading="eager"
-            decoding="async"
-            fetchPriority="high"
-            className="w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/10 to-transparent pointer-events-none" />
+          <div className="relative bg-marine overflow-hidden aspect-[16/8.4] sm:aspect-[21/8.2]">
+            <img
+              src={ASSETS.heroCover}
+              alt="Figures walking past a vivid red architectural doorway overlooking the deep blue sea horizon"
+              referrerPolicy="no-referrer"
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              className="w-full h-full object-cover object-center block"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-charcoal/35 via-transparent to-transparent pointer-events-none" />
 
-          <div className="absolute bottom-1.5 left-1.5 right-1.5 sm:bottom-3 sm:left-3 sm:right-3 flex flex-wrap items-center justify-between gap-1.5 sm:gap-3">
             <button
               type="button"
               onClick={() => scrollTo('why')}
-              className="inline-flex items-center gap-1 sm:gap-2 bg-signal px-2 py-0.5 sm:px-4 sm:py-2 text-paper font-mono text-[0.5625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] hover:bg-charcoal transition-colors cursor-pointer whitespace-nowrap"
+              className="absolute top-3 left-3 sm:top-5 sm:left-5 inline-flex items-center gap-2 bg-paper-bright text-charcoal border-2 border-charcoal px-3 py-1.5 sm:px-5 sm:py-2.5 font-mono text-[0.75rem] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] shadow-[4px_4px_0_#22211F] hover:bg-signal hover:text-paper transition-colors cursor-pointer"
             >
               <span>Read the Infopack</span>
-              <ArrowDown className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
 
-            <div className="flex items-center gap-1.5 sm:gap-4 bg-paper-bright/95 px-2 py-0.5 sm:px-3 sm:py-1.5 border border-charcoal/35">
-              <span className="font-mono text-[0.5625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-charcoal whitespace-nowrap">
+            <div className="absolute bottom-2.5 right-2.5 sm:bottom-4 sm:right-4 flex items-center gap-2 sm:gap-3 bg-paper-bright/95 px-2.5 py-1 sm:px-3.5 sm:py-1.5 border-2 border-charcoal shadow-[3px_3px_0_#22211F]">
+              <span className="font-mono text-[0.6875rem] font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-charcoal whitespace-nowrap">
                 36 PARTICIPANTS
               </span>
-              <span className="font-mono text-[0.5625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-signal whitespace-nowrap">
+              <span className="font-mono text-[0.6875rem] font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-signal whitespace-nowrap">
                 6 COUNTRIES
               </span>
             </div>
           </div>
         </motion.div>
 
-        {/* Crisp Editorial Index Strip */}
-        <div className="flex items-center justify-between gap-1.5 sm:gap-3 pt-2 border-t border-charcoal/20 text-charcoal/75 flex-nowrap overflow-hidden">
-          <button
-            type="button"
-            onClick={() => scrollTo('participants')}
-            className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.04em] sm:tracking-[0.14em] hover:text-signal transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          >
-            ES · IT · TR · BG · HR · RO
-          </button>
+        {/* Clean Editorial Footer Strip below Hero Photograph */}
+        <div className="mt-5 pt-3 border-t border-charcoal/25 flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => scrollTo('venue')}
-            className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.04em] sm:tracking-[0.14em] hover:text-signal transition-colors cursor-pointer whitespace-nowrap truncate min-w-0"
+            className="font-mono text-[0.75rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-charcoal/75 hover:text-signal transition-colors cursor-pointer"
           >
-            VILLANUEVA DEL TRABUCO · MALAGA
+            ALBERGUE CIEN CANOS · ANDALUSIA, SPAIN
           </button>
           <button
             type="button"
-            onClick={() => scrollTo('schedule')}
-            className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.04em] sm:tracking-[0.14em] text-signal hover:text-charcoal transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            onClick={() => scrollTo('participants')}
+            className="font-mono text-[0.75rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-signal hover:text-charcoal transition-colors cursor-pointer"
           >
-            5-12 APR 2027
+            #VoicesInActionEU
           </button>
         </div>
       </div>

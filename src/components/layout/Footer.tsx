@@ -30,7 +30,7 @@ export function Footer() {
             YOUTH EXCHANGE · ERASMUS+
           </span>
           <span className="mono-kicker text-signal-bright whitespace-nowrap">
-            VOICES IN ACTION · 5-12 APR 2027
+            VOICES IN ACTION · 6-15 APR 2027
           </span>
         </div>
 

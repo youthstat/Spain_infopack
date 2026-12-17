@@ -234,11 +234,11 @@ export const PARTICIPANT_COUNTRIES: CountryCohort[] = [
   },
   {
     code: 'TR',
-    name: 'TURKEY',
+    name: 'TURKIYE',
     roleLabel: 'TR · PARTNER',
-    organization: 'Turkish Partner Organization',
+    organization: 'Turkiye Partner Organization',
     oid: 'TR-PARTNER',
-    city: 'Turkey',
+    city: 'Turkiye',
     participantsCount: 6,
     ageRequirement: '5 youth (18-30) + 1 leader (23+)',
     reimbursementLimit: '580 EUR',
@@ -314,7 +314,7 @@ export const OUTCOMES_LIST: OutcomeItem[] = [
     description:
       'A clear, youth-authored policy statement outlining what institutions must change so young voices are heard.',
     takeawayPoints: [
-      'Co-authored by all 36 participants across Spain, Italy, Turkey, Bulgaria, Croatia, and Romania',
+      'Co-authored by all 36 participants across Spain, Italy, Turkiye, Bulgaria, Croatia, and Romania',
       'Actionable recommendations for local municipalities, youth councils, and European partners',
       'Published openly for youth groups to adapt and present locally',
     ],
@@ -373,7 +373,7 @@ export const MALAGA_AIRPORT_ROUTE: AirportRoute = {
   summary:
     'Book your round-trip flight to Malaga Airport (AGP). Exact group transfer coordination to Albergue Cien Canos in Villanueva del Trabuco will be confirmed 1-2 weeks prior to arrival.',
   steps: [
-    'Arrival on 5 April: land at Malaga Airport (AGP) no later than 18:00. Departure on 12 April: book return flights taking off at 11:00 or later.',
+    'Arrival on 6 April: land at Malaga Airport (AGP) no later than 18:00. Departure on 15 April: book return flights taking off at 11:00 or later.',
     'Wait for organizer confirmation before finalizing any domestic connections. Detailed airport pickup or private group bus timing will be shared 1-2 weeks before the exchange.',
     'For individual travel from Malaga Central Bus Station, direct ALSA buses run to Villanueva del Trabuco (~1 hour, approx. 5-7 EUR, four times daily at 08:00, 11:00, 15:00, and 18:00). Because local commuter buses can fill quickly, group transfer is prioritized.',
     'Keep every e-ticket, flight invoice, boarding pass, and local transit receipt for Erasmus+ reimbursement.',
@@ -584,31 +584,31 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-transfer',
     question: 'Which airport should I fly into and what flight times apply?',
     answer:
-      'Fly into Malaga-Costa del Sol Airport (AGP). Plan your arrival on 5 April landing no later than 18:00, and your return departure on 12 April taking off at 11:00 or later. Detailed onward group transfer instructions for Albergue Cien Canos in Villanueva del Trabuco will be shared 1-2 weeks prior to arrival (alongside direct ALSA bus info: 5-7 EUR, ~1 hour, running at 08:00, 11:00, 15:00, and 18:00).',
+      'Fly into Malaga-Costa del Sol Airport (AGP). Plan your arrival on 6 April landing no later than 18:00, and your return departure on 15 April taking off at 11:00 or later. Detailed onward group transfer instructions for Albergue Cien Canos in Villanueva del Trabuco will be shared 1-2 weeks prior to arrival (alongside direct ALSA bus info: 5-7 EUR, ~1 hour, running at 08:00, 11:00, 15:00, and 18:00).',
   },
   {
     id: 'faq-accommodation',
     question: 'Where do we stay and are meals covered during the exchange?',
     answer:
-      'We stay at Albergue Cien Canos, a hilltop hostel overlooking Villanueva del Trabuco (Malaga Province). Shared accommodation and full-board meals are covered 100% by Erasmus+ during official exchange dates (5-12 April 2027) with zero participation fee.',
+      'We stay at Albergue Cien Canos, a hilltop hostel overlooking Villanueva del Trabuco (Malaga Province). Shared accommodation and full-board meals are covered 100% by Erasmus+ during official exchange dates (6-15 April 2027) with zero participation fee.',
   },
   {
     id: 'faq-reimbursement',
     question: 'What is the travel reimbursement budget for my country?',
     answer:
-      'Travel is reimbursed up to your country ceiling: Spain 28 EUR, Italy 309 EUR, Croatia 309 EUR, Bulgaria 395 EUR, Romania 395 EUR, and Turkey 580 EUR. Limits cover flights plus local airport transit. Keep all e-tickets, invoices, boarding passes, and bus/train receipts.',
+      'Travel is reimbursed up to your country ceiling: Spain 28 EUR, Italy 309 EUR, Croatia 309 EUR, Bulgaria 395 EUR, Romania 395 EUR, and Turkiye 580 EUR. Limits cover flights plus local airport transit. Keep all e-tickets, invoices, boarding passes, and bus/train receipts.',
   },
   {
     id: 'faq-extra-days',
     question: 'Can I add extra days before or after the Youth Exchange?',
     answer:
-      'Yes. Up to 2 extra days are permitted before or after the project dates (5-12 April 2027) to explore Malaga, Granada, Ronda, or Caminito del Rey. All expenses during extra days (accommodation, meals, and local sightseeing) are covered by participants themselves.',
+      'Yes. Up to 2 extra days are permitted before or after the project dates (6-15 April 2027) to explore Malaga, Granada, Ronda, or Caminito del Rey. All expenses during extra days (accommodation, meals, and local sightseeing) are covered by participants themselves.',
   },
   {
     id: 'faq-youth-exchange',
     question: 'Who can participate and what is the format?',
     answer:
-      'Voices in Action is an 8-day Erasmus+ Youth Exchange (5-12 April 2027) for 36 participants: 30 young people aged 18-30 and 6 group leaders (23+) from Spain, Italy, Turkey, Bulgaria, Croatia, and Romania. Activities use theatre, dialogue, and storytelling to build confidence, skills, and local action plans.',
+      'Voices in Action is a 10-day Erasmus+ Youth Exchange (6-15 April 2027) for 36 participants: 30 young people aged 18-30 and 6 group leaders (23+) from Spain, Italy, Turkiye, Bulgaria, Croatia, and Romania. Activities use theatre, dialogue, and storytelling to build confidence, skills, and local action plans.',
   },
 ];
 

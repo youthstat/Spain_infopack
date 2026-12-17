@@ -28,7 +28,7 @@ export function CountryFlag({ code, className = 'h-4 w-6' }: CountryFlagProps) {
       );
     case 'TR':
       return (
-        <svg viewBox="0 0 30 20" className={shared} role="img" aria-label="Turkey flag">
+        <svg viewBox="0 0 30 20" className={shared} role="img" aria-label="Turkiye flag">
           <rect width="30" height="20" fill="#E30A17" />
           <circle cx="11.5" cy="10" r="5" fill="#FFFFFF" />
           <circle cx="12.8" cy="10" r="4" fill="#E30A17" />

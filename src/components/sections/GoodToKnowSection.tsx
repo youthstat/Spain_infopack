@@ -259,7 +259,7 @@ export function GoodToKnowSection() {
           );
 
           const weatherCard = (
-            <div className="bg-paper-bright text-charcoal border border-signal p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-2.5 sm:gap-3 shadow-[0_6px_16px_rgba(34,33,31,0.06)]">
+            <div className="bg-paper-bright text-charcoal border border-signal p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-2.5 sm:gap-3 shadow-[4px_4px_0_#B82419]">
               <div className="flex items-start justify-between gap-1.5 sm:gap-2 border-b border-charcoal/15 pb-2">
                 <div className="min-w-0">
                   <span className="font-mono text-[0.5625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.05em] sm:tracking-[0.14em] text-signal block">
@@ -495,8 +495,8 @@ export function GoodToKnowSection() {
                       aria-pressed={isChecked}
                       className={`text-left border p-2.5 sm:p-3 flex items-start gap-2 sm:gap-2.5 transition-colors cursor-pointer ${
                         isChecked
-                          ? 'bg-paper-dim border-signal text-charcoal/70'
-                          : 'bg-paper-bright border-charcoal/25 hover:border-charcoal text-charcoal'
+                          ? 'bg-paper-dim border-signal text-charcoal/70 shadow-[2px_2px_0_#B82419]'
+                          : 'bg-paper-bright border-charcoal hover:border-signal text-charcoal shadow-[2px_2px_0_#22211F]'
                       }`}
                     >
                       <span

@@ -43,13 +43,13 @@ export function TravelMapSection() {
             </div>
 
             {/* Required Arrival Gateway Box */}
-            <div className="border-2 border-signal-bright bg-charcoal-soft p-3 sm:p-4 flex flex-col gap-1.5">
+            <div className="border-2 border-signal-bright bg-charcoal-soft shadow-[4px_4px_0_#D63B2C] p-3 sm:p-4 flex flex-col gap-1.5">
               <span className="font-mono text-[0.875rem] sm:text-xs font-bold uppercase tracking-[0.05em] sm:tracking-[0.14em] text-signal-bright block">
                 ARRIVAL GATEWAY · MALAGA (AGP)
               </span>
               <p className="font-body text-[1.1875rem] sm:text-[0.9375rem] text-paper/90 leading-snug sm:leading-relaxed">
-                Fly into Malaga Airport (AGP) by <strong className="text-paper">18:00 on 5 April</strong>{' '}
-                and book return departures from <strong className="text-paper">11:00 on 12 April</strong>.
+                Fly into Malaga Airport (AGP) by <strong className="text-paper">18:00 on 6 April</strong>{' '}
+                and book return departures from <strong className="text-paper">11:00 on 15 April</strong>.
                 Up to 2 extra self-funded days are allowed.
               </p>
             </div>
@@ -320,19 +320,19 @@ export function TravelMapSection() {
             </span>
           </div>
 
-          <div className="grid grid-cols-3 divide-x divide-paper/20 border border-paper/20 bg-charcoal-soft">
+          <div className="grid grid-cols-3 divide-x divide-paper/25 border-2 border-paper/35 bg-charcoal-soft shadow-[4px_4px_0_rgba(236,231,220,0.2)]">
             <article className="p-2.5 sm:p-4 flex flex-col gap-1.5 sm:gap-2 min-w-0">
               <span className="mono-kicker text-[0.5625rem] sm:text-[0.6875rem] text-signal-bright border-b border-paper/15 pb-1 sm:pb-1.5">
                 FLIGHT WINDOW
               </span>
               <h4 className="font-body text-[1.0625rem] sm:text-sm font-bold text-paper leading-tight">
-                5 April (By 18:00) &amp; 12 April (From 11:00)
+                6 April (By 18:00) &amp; 15 April (From 11:00)
               </h4>
               <p className="font-body text-[1.0625rem] sm:text-[0.8125rem] leading-snug text-paper/80">
                 Arrive at <strong className="text-paper">Malaga Airport (AGP)</strong> no later
-                than <strong className="text-signal-bright">18:00 on 5 April</strong> and schedule
+                than <strong className="text-signal-bright">18:00 on 6 April</strong> and schedule
                 return flights taking off at{' '}
-                <strong className="text-signal-bright">11:00 or later on 12 April</strong>.
+                <strong className="text-signal-bright">11:00 or later on 15 April</strong>.
               </p>
             </article>
 
@@ -360,7 +360,7 @@ export function TravelMapSection() {
               </h4>
               <p className="font-body text-[1.0625rem] sm:text-[0.8125rem] leading-snug text-paper/80">
                 Up to <strong className="text-signal-bright">2 extra days</strong> are permitted
-                before or after <strong className="text-paper">5-12 April</strong>. All
+                before or after <strong className="text-paper">6-15 April</strong>. All
                 accommodation, meals, and local expenses on extra days are self-funded.
               </p>
             </article>

@@ -75,7 +75,7 @@ export function ContactSection() {
             <span className="font-mono text-[0.625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-paper/90">
               QUICK ANSWERS (FAQ)
             </span>
-            <div className="divide-y divide-charcoal/20 border border-charcoal/30 bg-paper text-charcoal">
+            <div className="divide-y divide-charcoal/20 border-2 border-charcoal bg-paper text-charcoal shadow-[5px_5px_0_#22211F]">
               {FAQ_ITEMS.map((faq) => {
                 const isOpen = openFaqId === faq.id;
                 return (

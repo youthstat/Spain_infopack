@@ -11,7 +11,7 @@ export function ScheduleSection() {
             PROGRAMME · SCHEDULE
           </span>
           <span className="font-mono text-[0.5rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-signal whitespace-nowrap">
-            5-12 APR 2027 · 8 DAYS
+            6-15 APR 2027 · 10 DAYS
           </span>
         </div>
 
@@ -19,9 +19,9 @@ export function ScheduleSection() {
         <div className="grid grid-cols-12 gap-2.5 sm:gap-4 items-end pt-2 sm:pt-0">
           <div className="col-span-5 min-w-0">
             <h2 className="poster-section-title text-charcoal leading-none">
-              EIGHT-DAY
+              TEN-DAY
               <br />
-              <span className="text-signal">RHYTHM</span>
+              <span className="inline-block pl-[1.72em] sm:pl-0 text-signal">RHYTHM</span>
             </h2>
             <p className="editorial-slogan text-base sm:text-2xl text-charcoal/85 mt-0.5 sm:mt-1">
               dialogue by day, culture by night
@@ -38,10 +38,10 @@ export function ScheduleSection() {
         </div>
 
         {/* Three Date Blocks in One Row: Arrival, Activity Days, Departure */}
-        <div className="grid grid-cols-3 divide-x divide-charcoal/20 border border-charcoal/25 bg-paper-bright">
+        <div className="grid grid-cols-3 divide-x divide-charcoal/25 border-2 border-charcoal bg-paper-bright shadow-[4px_4px_0_#22211F]">
           <article className="p-2.5 sm:p-4 flex flex-col gap-1 sm:gap-1.5 min-w-0">
             <span className="font-display text-base sm:text-lg tracking-wide text-signal uppercase leading-tight">
-              ARRIVAL · 5 APRIL
+              ARRIVAL · 6 APRIL
             </span>
             <h3 className="font-body text-[1.0625rem] sm:text-sm font-bold text-charcoal leading-tight mt-0.5">
               Landing by 18:00 (AGP)
@@ -54,7 +54,7 @@ export function ScheduleSection() {
 
           <article className="p-2.5 sm:p-4 flex flex-col gap-1 sm:gap-1.5 min-w-0">
             <span className="font-display text-base sm:text-lg tracking-wide text-marine uppercase leading-tight">
-              ACTIVITY DAYS · 6-11 APRIL
+              ACTIVITY DAYS · 7-14 APRIL
             </span>
             <h3 className="font-body text-[1.0625rem] sm:text-sm font-bold text-charcoal leading-tight mt-0.5">
               Core Workshops &amp; Evenings
@@ -67,7 +67,7 @@ export function ScheduleSection() {
 
           <article className="p-2.5 sm:p-4 flex flex-col gap-1 sm:gap-1.5 min-w-0">
             <span className="font-display text-base sm:text-lg tracking-wide text-charcoal uppercase leading-tight">
-              DEPARTURE · 12 APRIL
+              DEPARTURE · 15 APRIL
             </span>
             <h3 className="font-body text-[1.0625rem] sm:text-sm font-bold text-charcoal leading-tight mt-0.5">
               Take-off from 11:00 (AGP)

@@ -84,10 +84,11 @@ export function CulturalSection() {
             </p>
           </div>
 
-          {/* Modern Sharp-Cornered Photo Carousel (No Bottom Indicator Lines) */}
+          {/* Museum-Mat Framed Photo Carousel */}
           <div className="sm:col-span-6 flex justify-center md:justify-end">
+            <div className="w-full sm:max-w-[26.5rem] p-1.5 bg-paper border-2 border-charcoal shadow-[6px_6px_0_#0B2B3F]">
             <div
-              className="relative w-full sm:max-w-[26.5rem] h-[14.5rem] sm:h-[17.5rem] overflow-hidden border border-paper/35 bg-charcoal shadow-[0_18px_36px_rgba(0,0,0,0.4)] select-none touch-pan-y group"
+              className="relative w-full h-[14.5rem] sm:h-[17.5rem] overflow-hidden bg-charcoal select-none touch-pan-y group"
               role="region"
               aria-roledescription="carousel"
               aria-label="Cultural Evening photos"
@@ -153,6 +154,7 @@ export function CulturalSection() {
                   </button>
                 </div>
               </div>
+            </div>
             </div>
           </div>
         </div>

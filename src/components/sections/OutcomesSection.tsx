@@ -103,15 +103,15 @@ export function OutcomesSection() {
 
         <div className="grid grid-cols-12 gap-2 sm:gap-6 items-center pt-2 sm:pt-0">
           {/* Left Column: Outcomes Text & Accordions */}
-          <div className="col-span-7 flex flex-col gap-2.5 sm:gap-3.5 justify-center relative z-10 min-w-0">
+          <div className="col-span-7 flex flex-col gap-2.5 sm:gap-3.5 justify-center relative z-40 min-w-0">
             <div>
               <span className="mono-kicker text-[0.5625rem] sm:text-[0.6875rem] text-paper/90 block mb-0.5 sm:mb-1">
                 WHAT WE CREATE
               </span>
-              <h2 className="poster-section-title text-paper">
-                WHAT COMES <span className="bg-paper text-signal px-1.5 sm:px-2 inline-block">OUT OF IT</span>
+              <h2 className="font-display uppercase leading-[0.94] tracking-[0.01em] text-[2.5rem] sm:text-[clamp(2.75rem,4.9vw,4.1rem)] whitespace-nowrap relative z-40 text-paper">
+                WHAT COMES <span className="bg-paper text-signal px-1.5 sm:px-2 inline-block shadow-[3px_3px_0_#22211F]">OUT OF IT</span>
               </h2>
-              <p className="editorial-slogan text-base sm:text-2xl text-paper mt-0.5 sm:mt-1">
+              <p className="editorial-slogan text-[0.9375rem] sm:text-lg text-paper/90 mt-1 sm:mt-1.5">
                 made by young people, free for everyone
               </p>
             </div>
@@ -130,10 +130,10 @@ export function OutcomesSection() {
                       className="w-full text-left flex items-start justify-between gap-2 sm:gap-3 cursor-pointer group"
                     >
                       <div className="min-w-0">
-                        <h3 className="font-display text-lg sm:text-xl tracking-wide text-paper uppercase leading-tight group-hover:underline">
+                        <h3 className="font-display text-[1.45rem] sm:text-[1.45rem] tracking-wide text-paper uppercase leading-tight group-hover:underline">
                           {item.title}
                         </h3>
-                        <p className="font-body text-[1.125rem] sm:text-[0.8125rem] font-semibold text-paper/95 mt-0.5 leading-snug">
+                        <p className="font-body text-[0.875rem] sm:text-xs font-medium text-paper/85 mt-0.5 leading-snug">
                           {item.subtitle}
                         </p>
                       </div>
