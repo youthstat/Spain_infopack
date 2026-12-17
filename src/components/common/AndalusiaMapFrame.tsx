@@ -12,59 +12,107 @@ export type MapProjectFn = (
   y: number;
 };
 
+export interface MapPreset {
+  id: string;
+  label: string;
+  zoom: number;
+  center: { x: number; y: number };
+}
+
+export interface MapBounds {
+  minX: number;
+  maxX: number;
+  minY: number;
+  maxY: number;
+}
+
 interface AndalusiaMapFrameProps {
+  imageSrc?: string;
+  imageAlt?: string;
+  modalImageSrc?: string;
+  modalImageAlt?: string;
   locked?: boolean;
   expandable?: boolean;
+  tapToExpand?: boolean;
   modalTitle?: string;
+  modalHint?: string;
+  minZoom?: number;
+  maxZoom?: number;
   initialZoom?: number;
   initialCenter?: { x: number; y: number };
+  modalInitialZoom?: number;
+  modalPresets?: readonly MapPreset[];
+  safeBounds?: MapBounds;
+  hideCornerTags?: boolean;
+  expandButtonPosition?: 'top-left' | 'bottom-right';
+  externalOpenRequest?: { presetId?: string; nonce: number } | null;
   className?: string;
   children?: (project: MapProjectFn) => ReactNode;
 }
 
 // Strict safe viewport rectangle in normalized [0..1] full-image coordinates where 0 white margins exist
-const SAFE_MIN_X = 0.22;
-const SAFE_MAX_X = 0.82;
-const SAFE_MIN_Y = 0.24;
-const SAFE_MAX_Y = 0.84;
+const DEFAULT_SAFE_BOUNDS: MapBounds = {
+  minX: 0.22,
+  maxX: 0.82,
+  minY: 0.24,
+  maxY: 0.84,
+};
 
-const MIN_ZOOM = 2.05;
-const LOCKED_ZOOM = 2.26;
-const DEFAULT_ZOOM = 2.34;
-const MODAL_DEFAULT_ZOOM = 2.55;
-const MAX_ZOOM = 4.6;
+const DEFAULT_MIN_ZOOM = 2.05;
+const LOCKED_ZOOM = 2.25;
+const DEFAULT_ZOOM = 2.28;
+const MODAL_DEFAULT_ZOOM = 2.7;
+const DEFAULT_MAX_ZOOM = 5.5;
 
-const DEFAULT_CENTER = { x: 0.49, y: 0.575 };
+const DEFAULT_CENTER = { x: 0.488, y: 0.578 };
 
-function clampCenter(cx: number, cy: number, zoom: number) {
+function clampCenter(cx: number, cy: number, zoom: number, bounds: MapBounds) {
   const halfSpan = 0.5 / zoom;
-  const minCX = SAFE_MIN_X + halfSpan;
-  const maxCX = SAFE_MAX_X - halfSpan;
-  const minCY = SAFE_MIN_Y + halfSpan;
-  const maxCY = SAFE_MAX_Y - halfSpan;
+  const minCX = bounds.minX + halfSpan;
+  const maxCX = bounds.maxX - halfSpan;
+  const minCY = bounds.minY + halfSpan;
+  const maxCY = bounds.maxY - halfSpan;
 
   return {
-    x: minCX >= maxCX ? (SAFE_MIN_X + SAFE_MAX_X) / 2 : Math.min(maxCX, Math.max(minCX, cx)),
-    y: minCY >= maxCY ? (SAFE_MIN_Y + SAFE_MAX_Y) / 2 : Math.min(maxCY, Math.max(minCY, cy)),
+    x: minCX >= maxCX ? (bounds.minX + bounds.maxX) / 2 : Math.min(maxCX, Math.max(minCX, cx)),
+    y: minCY >= maxCY ? (bounds.minY + bounds.maxY) / 2 : Math.min(maxCY, Math.max(minCY, cy)),
   };
 }
 
 interface MapViewportProps {
+  imageSrc: string;
+  imageAlt: string;
   locked: boolean;
+  minZoom: number;
+  maxZoom: number;
   initialZoom: number;
   initialCenter: { x: number; y: number };
+  safeBounds: MapBounds;
+  hideCornerTags: boolean;
+  expandButtonPosition: 'top-left' | 'bottom-right';
+  activePreset?: { zoom: number; center: { x: number; y: number }; id: string } | null;
   className?: string;
   isModal?: boolean;
+  tapToExpand?: boolean;
   onExpand?: () => void;
   children?: (project: MapProjectFn) => ReactNode;
 }
 
 function MapViewport({
+  imageSrc,
+  imageAlt,
   locked,
+  minZoom,
+  maxZoom,
   initialZoom,
   initialCenter,
+  safeBounds,
+  hideCornerTags,
+  expandButtonPosition,
+  activePreset,
   className = '',
   isModal = false,
+  tapToExpand = false,
   onExpand,
   children,
 }: MapViewportProps) {
@@ -90,13 +138,21 @@ function MapViewport({
 
   const [zoom, setZoom] = useState<number>(initialZoom);
   const [center, setCenter] = useState<{ x: number; y: number }>(() =>
-    clampCenter(initialCenter.x, initialCenter.y, initialZoom),
+    clampCenter(initialCenter.x, initialCenter.y, initialZoom, safeBounds),
   );
   const [isInteracting, setIsInteracting] = useState(false);
 
+  useEffect(() => {
+    if (!isModal || !activePreset) return;
+    setZoom(activePreset.zoom);
+    setCenter(
+      clampCenter(activePreset.center.x, activePreset.center.y, activePreset.zoom, safeBounds),
+    );
+  }, [isModal, activePreset, safeBounds]);
+
   const activeZoom = locked ? initialZoom : zoom;
   const activeCenter = locked
-    ? clampCenter(initialCenter.x, initialCenter.y, initialZoom)
+    ? clampCenter(initialCenter.x, initialCenter.y, initialZoom, safeBounds)
     : center;
 
   const getPinchDist = () => {
@@ -148,14 +204,14 @@ function MapViewport({
       const dist = getPinchDist();
       if (dist > 0) {
         const nextZoom = Math.min(
-          MAX_ZOOM,
+          maxZoom,
           Math.max(
-            MIN_ZOOM,
+            minZoom,
             Number(((pinchStateRef.current.startZoom * dist) / pinchStateRef.current.startDist).toFixed(2)),
           ),
         );
         setZoom(nextZoom);
-        setCenter((prevCenter) => clampCenter(prevCenter.x, prevCenter.y, nextZoom));
+        setCenter((prevCenter) => clampCenter(prevCenter.x, prevCenter.y, nextZoom, safeBounds));
       }
       return;
     }
@@ -172,7 +228,9 @@ function MapViewport({
     const deltaNormX = dx / (rect.width * activeZoom);
     const deltaNormY = dy / (rect.height * activeZoom);
 
-    setCenter(clampCenter(drag.startCenterX - deltaNormX, drag.startCenterY - deltaNormY, activeZoom));
+    setCenter(
+      clampCenter(drag.startCenterX - deltaNormX, drag.startCenterY - deltaNormY, activeZoom, safeBounds),
+    );
   };
 
   const handlePointerEnd = (e: PointerEvent<HTMLDivElement>) => {
@@ -199,8 +257,8 @@ function MapViewport({
   const adjustZoom = (delta: number) => {
     if (locked) return;
     setZoom((prevZoom) => {
-      const nextZoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Number((prevZoom + delta).toFixed(2))));
-      setCenter((prevCenter) => clampCenter(prevCenter.x, prevCenter.y, nextZoom));
+      const nextZoom = Math.min(maxZoom, Math.max(minZoom, Number((prevZoom + delta).toFixed(2))));
+      setCenter((prevCenter) => clampCenter(prevCenter.x, prevCenter.y, nextZoom, safeBounds));
       return nextZoom;
     });
   };
@@ -208,7 +266,7 @@ function MapViewport({
   const resetView = () => {
     if (locked) return;
     setZoom(initialZoom);
-    setCenter(clampCenter(initialCenter.x, initialCenter.y, initialZoom));
+    setCenter(clampCenter(initialCenter.x, initialCenter.y, initialZoom, safeBounds));
   };
 
   const project: MapProjectFn = (origXPercent: number, origYPercent: number) => {
@@ -225,8 +283,8 @@ function MapViewport({
   const translateXPercent = 50 - activeCenter.x * 100 * activeZoom;
   const translateYPercent = 50 - activeCenter.y * 100 * activeZoom;
 
-  const btnSizeClass = isModal ? 'h-8 w-8 sm:h-9 sm:w-9' : 'h-6 w-6';
-  const iconSizeClass = isModal ? 'h-4 w-4' : 'h-3 w-3';
+  const btnSizeClass = isModal ? 'h-8 w-8 sm:h-9 sm:w-9' : 'h-7 w-7';
+  const iconSizeClass = isModal ? 'h-4 w-4' : 'h-3.5 w-3.5';
 
   return (
     <div
@@ -235,15 +293,17 @@ function MapViewport({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerEnd}
       onPointerCancel={handlePointerEnd}
-      className={`relative w-full aspect-[4/3] overflow-hidden border border-charcoal/30 bg-[#0B4A6E] select-none ${
-        locked
-          ? 'cursor-default'
-          : isInteracting
-            ? 'cursor-grabbing touch-none'
-            : 'cursor-grab touch-none'
+      className={`relative w-full ${className.includes('aspect-') ? '' : 'aspect-[4/3]'} overflow-hidden border-2 border-charcoal bg-[#0B4A6E] select-none ${
+        tapToExpand && onExpand
+          ? 'cursor-pointer'
+          : locked
+            ? 'cursor-default'
+            : isInteracting
+              ? 'cursor-grabbing touch-none'
+              : 'cursor-grab touch-none'
       } ${className}`}
     >
-      {/* Map Stage clamped strictly inside zero-white bounds */}
+      {/* Crisp 3D Relief Map Stage clamped strictly inside safe bounds */}
       <div
         style={{
           transformOrigin: '0% 0%',
@@ -254,98 +314,127 @@ function MapViewport({
         }`}
       >
         <img
-          src={ASSETS.andalusiaMap}
-          alt="Topographic relief map of Andalusia in southern Spain bordering the Mediterranean Sea"
+          src={imageSrc}
+          alt={imageAlt}
           referrerPolicy="no-referrer"
           loading="lazy"
           decoding="async"
           draggable={false}
-          className="w-full h-full object-cover object-center block pointer-events-none select-none"
+          className="w-full h-full object-cover object-center block pointer-events-none select-none contrast-[1.04] saturate-[1.06]"
         />
 
-        {/* Animated Mediterranean Sea Currents & Wave Glint */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 top-[63%] bottom-[8%] pointer-events-none overflow-hidden"
-          style={{
-            WebkitMaskImage:
-              'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.65) 18%, rgba(0,0,0,0.9) 65%, transparent 100%)',
-            maskImage:
-              'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.65) 18%, rgba(0,0,0,0.9) 65%, transparent 100%)',
-          }}
-        >
+        {/* Animated Mediterranean Sea Currents & Wave Glint (legacy map only) */}
+        {!hideCornerTags && (
           <div
-            className="absolute inset-0 animate-sea-shimmer opacity-40 mix-blend-screen"
+            aria-hidden="true"
+            className="absolute inset-x-0 top-[63%] bottom-[8%] pointer-events-none overflow-hidden"
             style={{
-              backgroundImage:
-                'linear-gradient(112deg, transparent 0%, rgba(165,243,252,0.18) 22%, transparent 38%, rgba(186,230,253,0.22) 60%, transparent 78%)',
+              WebkitMaskImage:
+                'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.65) 18%, rgba(0,0,0,0.9) 65%, transparent 100%)',
+              maskImage:
+                'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.65) 18%, rgba(0,0,0,0.9) 65%, transparent 100%)',
             }}
-          />
-          <svg
-            viewBox="0 0 800 180"
-            preserveAspectRatio="none"
-            className="w-[116%] -left-[8%] h-full relative animate-sea-swell opacity-45"
           >
-            <path
-              d="M0 44 Q 90 32, 180 44 T 360 44 T 540 44 T 720 44 T 800 44"
-              fill="none"
-              stroke="rgba(224,242,254,0.65)"
-              strokeWidth="1.4"
-              strokeDasharray="18 24"
+            <div
+              className="absolute inset-0 animate-sea-shimmer opacity-40 mix-blend-screen"
+              style={{
+                backgroundImage:
+                  'linear-gradient(112deg, transparent 0%, rgba(165,243,252,0.18) 22%, transparent 38%, rgba(186,230,253,0.22) 60%, transparent 78%)',
+              }}
             />
-            <path
-              d="M20 76 Q 115 64, 210 76 T 400 76 T 590 76 T 780 76"
-              fill="none"
-              stroke="rgba(165,243,252,0.55)"
-              strokeWidth="1.3"
-              strokeDasharray="24 22"
-            />
-            <path
-              d="M-10 112 Q 85 100, 185 112 T 375 112 T 565 112 T 755 112"
-              fill="none"
-              stroke="rgba(224,242,254,0.45)"
-              strokeWidth="1.2"
-              strokeDasharray="14 28"
-            />
-          </svg>
-        </div>
+            <svg
+              viewBox="0 0 800 180"
+              preserveAspectRatio="none"
+              className="w-[116%] -left-[8%] h-full relative animate-sea-swell opacity-45"
+            >
+              <path
+                d="M0 44 Q 90 32, 180 44 T 360 44 T 540 44 T 720 44 T 800 44"
+                fill="none"
+                stroke="rgba(224,242,254,0.65)"
+                strokeWidth="1.4"
+                strokeDasharray="18 24"
+              />
+              <path
+                d="M20 76 Q 115 64, 210 76 T 400 76 T 590 76 T 780 76"
+                fill="none"
+                stroke="rgba(165,243,252,0.55)"
+                strokeWidth="1.3"
+                strokeDasharray="24 22"
+              />
+              <path
+                d="M-10 112 Q 85 100, 185 112 T 375 112 T 565 112 T 755 112"
+                fill="none"
+                stroke="rgba(224,242,254,0.45)"
+                strokeWidth="1.2"
+                strokeDasharray="14 28"
+              />
+            </svg>
+          </div>
+        )}
       </div>
 
-      {/* Subtle Geographic Context Tags */}
-      <div className="absolute inset-0 pointer-events-none z-10">
-        <div className="absolute top-1.5 sm:top-2 left-1.5 sm:left-2.5">
-          <span className="font-mono text-[0.42rem] sm:text-[0.5625rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-paper bg-charcoal/80 px-1 sm:px-2 py-0.5 border border-paper/25">
-            {locked ? 'Mainland Spain · Andalusia' : 'Drag or Pinch to Zoom'}
-          </span>
-        </div>
+      {/* Subtle Crisp Frame Vignette */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 shadow-[inset_0_0_20px_rgba(11,43,63,0.25)] z-10"
+      />
 
-        <div className="absolute bottom-1.5 sm:bottom-2 right-1.5 sm:right-2.5">
-          <span className="font-mono text-[0.42rem] sm:text-[0.5625rem] font-bold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-paper/95 bg-marine-deep/85 px-1 sm:px-2 py-0.5 border border-paper/25">
-            Mediterranean Sea
-          </span>
-        </div>
-      </div>
+      {/* Clean Geographic Corner Tags */}
+      {!hideCornerTags && (
+        <div className="absolute inset-0 pointer-events-none z-10">
+          <div className="absolute top-2 left-2">
+            <span className="font-mono text-[0.5625rem] sm:text-[0.625rem] font-bold uppercase tracking-[0.1em] text-paper bg-charcoal/90 px-2 py-0.5 border border-paper/30 shadow-xs">
+              {isModal ? 'Pinch or Use + / - to Zoom' : 'Andalusia 3D Relief'}
+            </span>
+          </div>
 
-      {/* Top-Right Controls: Zoom / Reset (when unlocked) + Expand Button */}
-      {(!locked || onExpand) && (
-        <div className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2.5 z-30 flex items-center gap-1">
+          <div className={`absolute ${tapToExpand && onExpand ? 'bottom-2 left-2' : 'bottom-2 right-2'}`}>
+            <span className="font-mono text-[0.5625rem] sm:text-[0.625rem] font-bold uppercase tracking-[0.1em] text-paper bg-marine-deep/90 px-2 py-0.5 border border-paper/30 shadow-xs">
+              Mediterranean Sea
+            </span>
+          </div>
+        </div>
+      )}
+
+      {/* Full-Map Tap Capture Overlay when tapToExpand is enabled */}
+      {tapToExpand && onExpand && (
+        <button
+          type="button"
+          onClick={onExpand}
+          aria-label="Tap to expand 3D Andalusia route map and zoom closer"
+          className="group absolute inset-0 z-30 cursor-pointer bg-transparent hover:bg-charcoal/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-signal"
+        >
+          <span
+            className={`absolute ${
+              expandButtonPosition === 'top-left' ? 'top-2.5 left-2.5' : 'bottom-2.5 right-2.5'
+            } inline-flex items-center gap-1.5 border-2 border-charcoal bg-charcoal px-2.5 sm:px-3 py-1 sm:py-1.5 font-mono text-[0.75rem] sm:text-xs font-bold uppercase tracking-[0.06em] sm:tracking-[0.08em] text-paper shadow-[3px_3px_0_#B82419] group-hover:bg-signal group-hover:shadow-[3px_3px_0_#22211F] transition-all`}
+          >
+            <Maximize2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>Tap Map to Expand &amp; Zoom</span>
+          </span>
+        </button>
+      )}
+
+      {/* Top-Right Controls when not full-overlay tapToExpand */}
+      {!tapToExpand && (!locked || onExpand) && (
+        <div className="absolute top-2.5 left-2.5 z-30 flex items-center gap-1">
           {!locked && (
             <>
               <button
                 type="button"
-                onClick={() => adjustZoom(0.4)}
+                onClick={() => adjustZoom(0.6)}
                 aria-label="Zoom in map"
                 title="Zoom in"
-                className={`${btnSizeClass} inline-flex items-center justify-center bg-charcoal/85 text-paper border border-paper/35 hover:bg-signal transition-colors cursor-pointer`}
+                className={`${btnSizeClass} inline-flex items-center justify-center bg-charcoal/90 text-paper border border-paper/40 hover:bg-signal transition-colors cursor-pointer`}
               >
                 <Plus className={iconSizeClass} aria-hidden="true" />
               </button>
               <button
                 type="button"
-                onClick={() => adjustZoom(-0.4)}
+                onClick={() => adjustZoom(-0.6)}
                 aria-label="Zoom out map"
                 title="Zoom out"
-                className={`${btnSizeClass} inline-flex items-center justify-center bg-charcoal/85 text-paper border border-paper/35 hover:bg-signal transition-colors cursor-pointer`}
+                className={`${btnSizeClass} inline-flex items-center justify-center bg-charcoal/90 text-paper border border-paper/40 hover:bg-signal transition-colors cursor-pointer`}
               >
                 <Minus className={iconSizeClass} aria-hidden="true" />
               </button>
@@ -354,10 +443,15 @@ function MapViewport({
                 onClick={resetView}
                 aria-label="Reset map view"
                 title="Reset map view"
-                className={`${btnSizeClass} inline-flex items-center justify-center bg-charcoal/85 text-paper border border-paper/35 hover:bg-marine transition-colors cursor-pointer`}
+                className={`${btnSizeClass} inline-flex items-center justify-center bg-charcoal/90 text-paper border border-paper/40 hover:bg-marine transition-colors cursor-pointer`}
               >
                 <RotateCcw className={iconSizeClass} aria-hidden="true" />
               </button>
+              {isModal && (
+                <span className="ml-1 bg-charcoal/90 text-paper border border-paper/35 px-2 py-1 font-mono text-[0.6875rem] font-bold tabular-nums">
+                  {activeZoom.toFixed(1)}×
+                </span>
+              )}
             </>
           )}
           {onExpand && (
@@ -366,7 +460,7 @@ function MapViewport({
               onClick={onExpand}
               aria-label="Expand map to zoom closer"
               title="Expand map"
-              className={`${btnSizeClass} inline-flex items-center justify-center bg-charcoal/85 text-paper border border-paper/35 hover:bg-signal transition-colors cursor-pointer`}
+              className={`${btnSizeClass} inline-flex items-center justify-center bg-charcoal/90 text-paper border border-paper/40 hover:bg-signal transition-colors cursor-pointer`}
             >
               <Maximize2 className={iconSizeClass} aria-hidden="true" />
             </button>
@@ -381,18 +475,43 @@ function MapViewport({
 }
 
 export function AndalusiaMapFrame({
+  imageSrc = ASSETS.andalusiaMap,
+  imageAlt = '3D topographic relief map of Andalusia in southern Spain bordering the Mediterranean Sea',
+  modalImageSrc,
+  modalImageAlt,
   locked = false,
   expandable = true,
-  modalTitle = 'Interactive Map · Andalusia',
+  tapToExpand = false,
+  modalTitle = '3D Topographic Map · Andalusia',
+  modalHint = 'Pinch with two fingers or tap + / - to zoom closer · Drag to explore the route',
+  minZoom = DEFAULT_MIN_ZOOM,
+  maxZoom = DEFAULT_MAX_ZOOM,
   initialZoom,
   initialCenter,
+  modalInitialZoom = MODAL_DEFAULT_ZOOM,
+  modalPresets,
+  safeBounds = DEFAULT_SAFE_BOUNDS,
+  hideCornerTags = false,
+  expandButtonPosition = 'bottom-right',
+  externalOpenRequest,
   className = '',
   children,
 }: AndalusiaMapFrameProps) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [selectedPresetId, setSelectedPresetId] = useState<string>(
+    modalPresets?.[0]?.id ?? 'route',
+  );
 
   const baseZoom = initialZoom ?? (locked ? LOCKED_ZOOM : DEFAULT_ZOOM);
   const baseCenter = initialCenter ?? DEFAULT_CENTER;
+
+  useEffect(() => {
+    if (!externalOpenRequest || externalOpenRequest.nonce === 0) return;
+    if (externalOpenRequest.presetId) {
+      setSelectedPresetId(externalOpenRequest.presetId);
+    }
+    setIsExpanded(true);
+  }, [externalOpenRequest]);
 
   useEffect(() => {
     if (!isExpanded) return;
@@ -405,14 +524,31 @@ export function AndalusiaMapFrame({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isExpanded]);
 
+  const activePreset = modalPresets?.find((p) => p.id === selectedPresetId) ?? null;
+
   return (
     <>
       <MapViewport
-        locked={locked}
+        imageSrc={imageSrc}
+        imageAlt={imageAlt}
+        locked={tapToExpand ? true : locked}
+        tapToExpand={tapToExpand}
+        minZoom={minZoom}
+        maxZoom={maxZoom}
         initialZoom={baseZoom}
         initialCenter={baseCenter}
+        safeBounds={safeBounds}
+        hideCornerTags={hideCornerTags}
+        expandButtonPosition={expandButtonPosition}
         className={className}
-        onExpand={expandable ? () => setIsExpanded(true) : undefined}
+        onExpand={
+          expandable
+            ? () => {
+                if (modalPresets?.[0]) setSelectedPresetId(modalPresets[0].id);
+                setIsExpanded(true);
+              }
+            : undefined
+        }
       >
         {children}
       </MapViewport>
@@ -422,39 +558,69 @@ export function AndalusiaMapFrame({
           role="dialog"
           aria-modal="true"
           aria-label={modalTitle}
-          className="fixed inset-0 z-50 bg-charcoal/90 flex items-center justify-center p-3 sm:p-5"
+          className="fixed inset-0 z-50 bg-charcoal/92 flex items-center justify-center p-2.5 sm:p-5"
           onClick={() => setIsExpanded(false)}
         >
           <div
-            className="relative w-full max-w-4xl bg-charcoal border border-paper/40 p-2.5 sm:p-4 flex flex-col gap-2 sm:gap-3"
+            className="relative w-full max-w-5xl bg-paper-bright text-charcoal border-2 border-charcoal shadow-[8px_8px_0_#B82419] p-3 sm:p-4 flex flex-col gap-3"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-2 border-b border-paper/20 pb-2">
-              <span className="font-mono text-[0.75rem] sm:text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.14em] text-paper truncate">
+            <div className="flex items-center justify-between gap-2 border-b-2 border-charcoal/20 pb-2">
+              <span className="font-mono text-[0.75rem] sm:text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.14em] text-charcoal truncate">
                 {modalTitle}
               </span>
               <button
                 type="button"
                 onClick={() => setIsExpanded(false)}
                 aria-label="Close expanded map"
-                className="h-8 w-8 inline-flex items-center justify-center bg-signal text-paper hover:bg-signal-dark transition-colors cursor-pointer shrink-0"
+                className="h-8 w-8 inline-flex items-center justify-center border-2 border-charcoal bg-signal text-paper hover:bg-charcoal transition-colors cursor-pointer shrink-0"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
+            {modalPresets && modalPresets.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                {modalPresets.map((preset) => {
+                  const active = preset.id === selectedPresetId;
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => setSelectedPresetId(preset.id)}
+                      className={`border-2 border-charcoal px-2.5 py-1 font-mono text-[0.6875rem] sm:text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-signal text-paper shadow-[2px_2px_0_#22211F]'
+                          : 'bg-paper text-charcoal hover:bg-paper-dim'
+                      }`}
+                    >
+                      {preset.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
             <MapViewport
+              imageSrc={modalImageSrc ?? imageSrc}
+              imageAlt={modalImageAlt ?? imageAlt}
               locked={false}
-              initialZoom={MODAL_DEFAULT_ZOOM}
-              initialCenter={baseCenter}
-              className="aspect-[4/3]"
+              minZoom={minZoom}
+              maxZoom={maxZoom}
+              initialZoom={activePreset?.zoom ?? modalInitialZoom}
+              initialCenter={activePreset?.center ?? baseCenter}
+              safeBounds={safeBounds}
+              hideCornerTags={hideCornerTags}
+              expandButtonPosition={expandButtonPosition}
+              activePreset={activePreset}
+              className="aspect-[16/9] max-h-[68vh]"
               isModal
             >
               {children}
             </MapViewport>
 
-            <p className="font-mono text-[0.6875rem] sm:text-[0.6875rem] uppercase tracking-[0.08em] text-paper/75 text-center">
-              Pinch with two fingers or tap + / - to zoom closer · Drag to explore
+            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-charcoal/75 text-center">
+              {modalHint}
             </p>
           </div>
         </div>

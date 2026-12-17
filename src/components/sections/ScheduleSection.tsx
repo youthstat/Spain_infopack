@@ -21,7 +21,7 @@ export function ScheduleSection() {
             <h2 className="poster-section-title text-charcoal leading-none">
               TEN-DAY
               <br />
-              <span className="inline-block pl-[1.72em] sm:pl-0 text-signal">RHYTHM</span>
+              <span className="inline-block pl-[1.72em] text-signal">RHYTHM</span>
             </h2>
             <p className="editorial-slogan text-base sm:text-2xl text-charcoal/85 mt-0.5 sm:mt-1">
               dialogue by day, culture by night
