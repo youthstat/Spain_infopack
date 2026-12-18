@@ -1,8 +1,6 @@
 import {
-  ArrowRight,
   Bus,
   CalendarClock,
-  Compass,
   ExternalLink,
   Home,
   Plane,
@@ -10,7 +8,6 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import {
-  ALSA_BUS_URL,
   ASSETS,
   PARTICIPANT_COUNTRIES,
   VENUE_ADDRESS,
@@ -22,14 +19,14 @@ import { CountryFlag } from '../common/CountryFlag';
 
 const TRAVEL_RULES = [
   {
-    code: '01 · WAIT FOR CONFIRMATION',
-    title: 'Confirm Before Booking Buses',
-    body: 'Wait for our host transfer schedule 1-2 weeks before arrival before buying non-refundable domestic bus legs.',
+    code: '01 · WAIT FOR TRANSFER INFO',
+    title: 'Transfer Details 1–2 Weeks Prior',
+    body: 'Wait for our organized transfer timing 1–2 weeks before the event before booking non-refundable local connections.',
   },
   {
     code: '02 · SAVE ALL RECEIPTS',
     title: 'E-Tickets & Boarding Passes',
-    body: 'Keep every flight invoice, e-ticket, digital boarding pass, and ALSA or train receipt for Erasmus+ reimbursement.',
+    body: 'Keep every flight invoice, e-ticket, digital boarding pass, and local airport transit receipt for Erasmus+ reimbursement.',
   },
   {
     code: '03 · EXTRA DAYS (±2)',
@@ -178,69 +175,50 @@ export function TravelMapSection() {
   );
 
   const renderTransferRow = () => (
-    <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-1.5 sm:gap-2 sm:flex-1">
-      {/* Option 01 */}
-      <div className="border-2 border-paper/25 bg-charcoal-soft p-2.5 lg:p-3 flex flex-col justify-between gap-1.5 min-w-0">
-        <div>
-          <div className="flex items-center gap-1.5 mb-1">
+    <div className="border-2 border-paper/25 bg-charcoal-soft p-3 lg:p-3.5 flex flex-col justify-between gap-2.5 sm:flex-1 min-w-0">
+      <div>
+        <div className="flex items-center justify-between gap-2 mb-1.5">
+          <div className="flex items-center gap-1.5 min-w-0">
             <div className="h-5 w-5 lg:h-6 lg:w-6 border border-signal-bright bg-charcoal text-signal-bright inline-flex items-center justify-center shrink-0">
-              <Compass className="h-3 w-3 lg:h-3.5 lg:w-3.5" aria-hidden="true" />
+              <Bus className="h-3 w-3 lg:h-3.5 lg:w-3.5" aria-hidden="true" />
             </div>
-            <span className="font-mono text-[0.8rem] sm:text-[0.625rem] lg:text-[0.5625rem] font-bold uppercase tracking-[0.04em] sm:tracking-[0.06em] text-signal-bright leading-tight">
-              OPTION 01 · RECOMMENDED
+            <span className="font-mono text-[0.8rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.05em] text-signal-bright leading-tight truncate">
+              AIRPORT TRANSFER · PICK-UP &amp; DROP-OFF
             </span>
           </div>
-          <h3 className="font-body text-[1.0625rem] sm:text-[0.875rem] lg:text-[0.8125rem] font-bold text-paper leading-tight">
-            Organizer Group Shuttle
-          </h3>
-          <p className="font-body text-[0.95rem] sm:text-[0.8125rem] lg:text-[0.75rem] text-paper/85 leading-snug mt-1">
-            Shared pickup from Malaga Airport (AGP) directly to {VENUE_NAME} (~60 km inland, ~1 hr). Exact timing is confirmed 1-2 weeks before arrival.
-          </p>
+          <span className="font-mono text-[0.75rem] sm:text-[0.625rem] font-bold uppercase tracking-wider text-paper/70 whitespace-nowrap shrink-0">
+            ~60 KM · ~1 HR
+          </span>
         </div>
+
+        <h3 className="font-body text-[1.125rem] sm:text-[0.95rem] font-bold text-paper leading-tight">
+          Organized Group Bus Transfer (AGP ↔ Venue)
+        </h3>
+
+        <p className="font-body text-[1rem] sm:text-[0.8125rem] text-paper/85 leading-snug mt-1.5">
+          We are arranging a group bus for pick-up and drop-off between Malaga Airport (AGP) and{' '}
+          {VENUE_NAME}. Exact transfer schedule and meeting point instructions will be provided 1–2
+          weeks before the event.
+        </p>
       </div>
 
-      {/* Connecting Arrow Between Option 01 & Option 02 */}
-      <div className="flex flex-col items-center justify-center shrink-0 px-0.5" aria-hidden="true">
-        <div className="w-[1px] flex-1 bg-paper/20" />
-        <div className="my-1 h-5 w-5 lg:h-6 lg:w-6 border border-signal-bright bg-signal text-paper inline-flex items-center justify-center shadow-[2px_2px_0_#22211F]">
-          <ArrowRight className="h-3 w-3 lg:h-3.5 lg:w-3.5" />
-        </div>
-        <div className="w-[1px] flex-1 bg-paper/20" />
-      </div>
-
-      {/* Option 02 */}
-      <div className="border-2 border-paper/25 bg-charcoal-soft p-2.5 lg:p-3 flex flex-col justify-between gap-1.5 min-w-0">
-        <div>
-          <div className="flex flex-wrap items-center justify-between gap-1 mb-1">
-            <span className="font-mono text-[0.8rem] sm:text-[0.625rem] lg:text-[0.5625rem] font-bold uppercase tracking-[0.04em] sm:tracking-[0.06em] text-paper/75 leading-tight">
-              OPTION 02 · PUBLIC BUS
-            </span>
-            <span className="font-mono text-[0.8rem] sm:text-[0.625rem] lg:text-[0.5625rem] font-bold uppercase tracking-wider text-signal-bright leading-tight">
-              5–7 EUR · ~1 HR
-            </span>
-          </div>
-          <h3 className="font-body text-[1.0625rem] sm:text-[0.875rem] lg:text-[0.8125rem] font-bold text-paper leading-tight">
-            ALSA Bus to Villanueva del Trabuco
-          </h3>
-          <p className="font-body text-[0.95rem] sm:text-[0.8125rem] lg:text-[0.75rem] text-paper/85 leading-snug mt-1">
-            Departs Malaga Central Bus Station 4x daily:{' '}
-            <strong className="text-paper font-mono text-[0.9rem] sm:text-[0.75rem] lg:text-[0.6875rem]">
-              08:00 · 11:00 · 15:00 · 18:00
-            </strong>
-            .
+      <div className="grid grid-cols-2 gap-2 border-t border-paper/15 pt-2">
+        <div className="min-w-0">
+          <span className="font-mono text-[0.75rem] sm:text-[0.625rem] font-bold uppercase tracking-wider text-signal-bright block">
+            6 APRIL · PICK-UP
+          </span>
+          <p className="font-body text-[0.9rem] sm:text-[0.75rem] text-paper/85 leading-tight mt-0.5">
+            For flights landing by 18:00
           </p>
         </div>
-
-        <a
-          href={ALSA_BUS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="self-start inline-flex items-center gap-1 border border-paper/35 bg-charcoal px-2 py-0.5 font-mono text-[0.85rem] sm:text-[0.6875rem] lg:text-[0.625rem] font-bold uppercase tracking-wider text-paper hover:bg-signal hover:border-signal transition-colors"
-        >
-          <Bus className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
-          <span>ALSA Timetables</span>
-          <ExternalLink className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
-        </a>
+        <div className="min-w-0 border-l border-paper/15 pl-2">
+          <span className="font-mono text-[0.75rem] sm:text-[0.625rem] font-bold uppercase tracking-wider text-paper/75 block">
+            15 APRIL · DROP-OFF
+          </span>
+          <p className="font-body text-[0.9rem] sm:text-[0.75rem] text-paper/85 leading-tight mt-0.5">
+            For flights departing from 11:00
+          </p>
+        </div>
       </div>
     </div>
   );

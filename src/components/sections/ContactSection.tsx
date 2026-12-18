@@ -1,6 +1,6 @@
 import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
-import { FAQ_ITEMS, TEAM_CONTACTS } from '../../data/infopackData';
+import { ASSETS, FAQ_ITEMS, TEAM_CONTACTS } from '../../data/infopackData';
 
 export function ContactSection() {
   const [openFaqId, setOpenFaqId] = useState<string>(FAQ_ITEMS[0].id);
@@ -24,7 +24,16 @@ export function ContactSection() {
         {/* Stacked on Mobile | 2-Col on Desktop */}
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 items-start pt-2 sm:pt-0">
           {/* Left/Top Column: Organizer Contacts */}
-          <div className="sm:col-span-5 flex flex-col gap-2.5 sm:gap-3.5 min-w-0">
+          <div className="relative sm:col-span-5 flex flex-col gap-2.5 sm:gap-3.5 min-w-0">
+            {/* Mobile-only Halftone Question Mark Sticker: right-aligned, vertically centered on top of blocks */}
+            <img
+              src={ASSETS.stickerQuestionMark}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              className="sm:hidden pointer-events-none select-none absolute -right-2 top-1/2 -translate-y-1/2 z-20 w-[7.25rem] rotate-[8deg] drop-shadow-[0_6px_12px_rgba(34,33,31,0.34)]"
+            />
             <div>
               <h2 className="poster-section-title text-paper text-balance">
                 QUESTIONS{' '}

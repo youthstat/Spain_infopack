@@ -85,6 +85,7 @@ export const ASSETS = {
   stickerPackCamera: `${BASE}assets/aistudio/sticker_pack_camera.webp`,
   stickerPackCassette: `${BASE}assets/aistudio/sticker_pack_cassette.webp`,
   stickerPackGift: `${BASE}assets/aistudio/sticker_pack_gift.webp`,
+  stickerQuestionMark: `${BASE}assets/aistudio/sticker_question_mark.webp`,
 } as const;
 
 export const VENUE_NAME = 'Albergue Cien Canos';
@@ -398,21 +399,21 @@ export const MALAGA_AIRPORT_ROUTE: AirportRoute = {
   code: 'AGP',
   name: 'Malaga-Costa del Sol Airport',
   localName: 'Aeropuerto de Malaga-Costa del Sol (AGP) -> Albergue Cien Canos',
-  transitLine: 'Group Shuttle / ALSA Direct Bus',
-  transitOperator: 'Host Transfer & ALSA',
+  transitLine: 'Organizer Group Bus Transfer',
+  transitOperator: 'Host Organization Transfer',
   duration: '~1 hr to Villanueva del Trabuco',
-  frequency: 'ALSA: 08:00 · 11:00 · 15:00 · 18:00',
+  frequency: 'Details confirmed 1-2 weeks before the event',
   distanceKm: 'Villanueva del Trabuco (~60 km inland from Malaga)',
   timetableUrl: ALSA_BUS_URL,
   arrivalStop: 'Villanueva del Trabuco · Albergue Cien Canos',
   arrivalStopMapsUrl: VENUE_MAPS_URL,
   summary:
-    'Book your round-trip flight to Malaga Airport (AGP). Exact group transfer coordination to Albergue Cien Canos in Villanueva del Trabuco will be confirmed 1-2 weeks prior to arrival.',
+    'Book your round-trip flight to Malaga Airport (AGP). We are arranging a dedicated group bus pick-up and drop-off between AGP and Albergue Cien Canos—exact transfer details will be provided 1-2 weeks before the event.',
   steps: [
     'Arrival on 6 April: land at Malaga Airport (AGP) no later than 18:00. Departure on 15 April: book return flights taking off at 11:00 or later.',
-    'Wait for organizer confirmation before finalizing any domestic connections. Detailed airport pickup or private group bus timing will be shared 1-2 weeks before the exchange.',
-    'For individual travel from Malaga Central Bus Station, direct ALSA buses run to Villanueva del Trabuco (~1 hour, approx. 5-7 EUR, four times daily at 08:00, 11:00, 15:00, and 18:00). Because local commuter buses can fill quickly, group transfer is prioritized.',
-    'Keep every e-ticket, flight invoice, boarding pass, and local transit receipt for Erasmus+ reimbursement.',
+    'Wait for organizer transfer confirmation before booking any local connections. We are arranging a group transfer for pick-up and drop-off between the airport and the venue (~1 hour inland).',
+    'Exact airport meeting point, pick-up schedule, and coordinator contacts will be provided 1-2 weeks before the event.',
+    'Keep every flight invoice, e-ticket, digital boarding pass, and home-to-airport transit receipt for Erasmus+ reimbursement.',
   ],
   pinXPercent: 40.8,
   pinYPercent: 69.2,
@@ -620,7 +621,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-transfer',
     question: 'Which airport should I fly into and what flight times apply?',
     answer:
-      'Fly into Malaga-Costa del Sol Airport (AGP). Plan your arrival on 6 April landing no later than 18:00, and your return departure on 15 April taking off at 11:00 or later. Detailed onward group transfer instructions for Albergue Cien Canos in Villanueva del Trabuco will be shared 1-2 weeks prior to arrival (alongside direct ALSA bus info: 5-7 EUR, ~1 hour, running at 08:00, 11:00, 15:00, and 18:00).',
+      'Fly into Malaga-Costa del Sol Airport (AGP). Plan your arrival on 6 April landing no later than 18:00, and your return departure on 15 April taking off at 11:00 or later. We are arranging an organized bus transfer for pick-up and drop-off between the airport and Albergue Cien Canos in Villanueva del Trabuco, and exact transfer details will be provided 1-2 weeks before the event.',
   },
   {
     id: 'faq-accommodation',
@@ -651,6 +652,6 @@ export const FAQ_ITEMS: FaqItem[] = [
 export const TEAM_CONTACTS: TeamContact[] = [
   {
     name: 'The organizing team',
-    email: 'youth4thesouthcontact@gmail.com',
+    email: 'jovenesporelsurcontacto@gmail.com',
   },
 ];
