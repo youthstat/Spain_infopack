@@ -388,10 +388,10 @@ export function GoodToKnowSection() {
             </div>
           );
 
-          // Transparent Weather Card (No Background Fill, Crisp Thin Red Border Only)
+          // Standard Brutalist Black/Charcoal Framed Weather Card matching other paper cards
           const weatherCard = (
-            <div className="bg-transparent text-charcoal border border-signal p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-2 sm:gap-3 hover:border-signal-bright transition-colors">
-              <div className="flex items-start justify-between gap-1.5 sm:gap-2 border-b border-signal/30 pb-2">
+            <div className="bg-paper-bright text-charcoal border-2 border-charcoal shadow-[4px_4px_0_#22211F] p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-2 sm:gap-3">
+              <div className="flex items-start justify-between gap-1.5 sm:gap-2 border-b border-charcoal/20 pb-2">
                 <div className="min-w-0">
                   <span className="font-mono text-[0.85rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.05em] sm:tracking-[0.14em] text-signal block">
                     LIVE WEATHER · 6-DAY OUTLOOK
@@ -409,7 +409,7 @@ export function GoodToKnowSection() {
                   onClick={() => void fetchWeather()}
                   disabled={weatherLoading}
                   aria-label="Refresh weather forecast for Villanueva del Trabuco"
-                  className="inline-flex items-center gap-1 border border-charcoal/30 bg-transparent px-1.5 sm:px-2.5 py-1 font-mono text-[0.85rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-charcoal hover:bg-signal hover:border-signal hover:text-paper transition-colors cursor-pointer disabled:opacity-60 shrink-0"
+                  className="inline-flex items-center gap-1 border border-charcoal/35 bg-paper px-1.5 sm:px-2.5 py-1 font-mono text-[0.85rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider text-charcoal hover:bg-signal hover:border-signal hover:text-paper transition-colors cursor-pointer disabled:opacity-60 shrink-0"
                 >
                   <RefreshCw
                     className={`h-2.5 w-2.5 sm:h-3 sm:w-3 ${weatherLoading ? 'animate-spin' : ''}`}
@@ -421,11 +421,11 @@ export function GoodToKnowSection() {
 
               {weather && weather.forecast.length > 0 && activeDay ? (
                 <div className="flex flex-col gap-2 sm:gap-2.5 flex-1 justify-between">
-                  {/* Clickable 6-Day Date Strip Across Top — Transparent except selected day */}
+                  {/* Clickable 6-Day Date Strip Across Top */}
                   <div
                     role="tablist"
                     aria-label="Select forecast day"
-                    className="grid grid-cols-6 divide-x divide-signal/35 border border-signal bg-transparent select-none"
+                    className="grid grid-cols-6 divide-x divide-charcoal/25 border-2 border-charcoal bg-paper select-none"
                   >
                     {weather.forecast.map((day, idx) => {
                       const isCurrent = idx === activeDayIndex;
@@ -439,7 +439,7 @@ export function GoodToKnowSection() {
                           className={`px-0.5 py-1 sm:py-1.5 text-center font-mono text-[0.75rem] sm:text-[0.625rem] font-bold uppercase tracking-tight leading-tight transition-colors cursor-pointer ${
                             isCurrent
                               ? 'bg-signal text-paper'
-                              : 'text-charcoal/80 bg-transparent hover:bg-signal/10 hover:text-charcoal'
+                              : 'text-charcoal/80 bg-transparent hover:bg-charcoal/10 hover:text-charcoal'
                           }`}
                         >
                           {day.label}
@@ -448,20 +448,20 @@ export function GoodToKnowSection() {
                     })}
                   </div>
 
-                  {/* Interactive Single-Day Slider — Transparent Background, Thin Red Border Only */}
+                  {/* Interactive Single-Day Slider — Black/Charcoal Frame */}
                   <div
                     role="region"
                     aria-roledescription="carousel"
                     aria-label="Daily weather forecast slider"
                     onPointerDown={handleWeatherPointerDown}
                     onPointerUp={handleWeatherPointerUp}
-                    className="relative flex-1 min-h-[7.5rem] sm:min-h-[8.5rem] border border-signal bg-transparent px-2 sm:px-3 py-2.5 sm:py-3.5 flex items-center justify-between gap-1.5 sm:gap-2 overflow-hidden select-none touch-pan-y"
+                    className="relative flex-1 min-h-[7.5rem] sm:min-h-[8.5rem] border-2 border-charcoal bg-paper px-2 sm:px-3 py-2.5 sm:py-3.5 flex items-center justify-between gap-1.5 sm:gap-2 overflow-hidden select-none touch-pan-y"
                   >
                     <button
                       type="button"
                       onClick={() => slideDay(activeDayIndex - 1, -1)}
                       aria-label="Previous day forecast"
-                      className="z-10 inline-flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center border border-signal/55 bg-transparent text-charcoal hover:bg-signal hover:border-signal hover:text-paper transition-colors cursor-pointer"
+                      className="z-10 inline-flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center border border-charcoal/45 bg-paper-bright text-charcoal hover:bg-signal hover:border-signal hover:text-paper transition-colors cursor-pointer"
                     >
                       <ChevronLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                     </button>
@@ -524,7 +524,7 @@ export function GoodToKnowSection() {
                       type="button"
                       onClick={() => slideDay(activeDayIndex + 1, 1)}
                       aria-label="Next day forecast"
-                      className="z-10 inline-flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center border border-signal/55 bg-transparent text-charcoal hover:bg-signal hover:border-signal hover:text-paper transition-colors cursor-pointer"
+                      className="z-10 inline-flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center border border-charcoal/45 bg-paper-bright text-charcoal hover:bg-signal hover:border-signal hover:text-paper transition-colors cursor-pointer"
                     >
                       <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                     </button>
@@ -583,7 +583,7 @@ export function GoodToKnowSection() {
                   CHECK THE 6-DAY FORECAST BEFORE PACKING
                 </p>
                 <p className="font-body text-[1.0625rem] sm:text-xs text-charcoal/80 leading-snug">
-                  Tap any day or arrow in the red-framed forecast box to preview daily temperatures at {VENUE_NAME}.
+                  Tap any day or arrow in the live weather box to preview daily temperatures at {VENUE_NAME}.
                 </p>
               </div>
             </div>

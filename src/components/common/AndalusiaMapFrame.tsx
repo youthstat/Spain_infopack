@@ -29,6 +29,13 @@ export interface MapBounds {
 interface AndalusiaMapFrameProps {
   imageSrc?: string;
   imageAlt?: string;
+  zoomImageSrc?: string;
+  zoomImageAlt?: string;
+  zoomSwitchThreshold?: number;
+  closeupImageSrc?: string;
+  closeupImageAlt?: string;
+  closeupMode?: boolean;
+  onResetMap?: () => void;
   modalImageSrc?: string;
   modalImageAlt?: string;
   locked?: boolean;
@@ -46,6 +53,9 @@ interface AndalusiaMapFrameProps {
   hideCornerTags?: boolean;
   expandButtonPosition?: 'top-left' | 'bottom-right';
   externalOpenRequest?: { presetId?: string; nonce: number } | null;
+  inlinePresetRequest?: { presetId?: string; nonce: number } | null;
+  onZoomChange?: (zoom: number) => void;
+  bottomLeftOverlay?: ReactNode;
   className?: string;
   children?: (project: MapProjectFn) => ReactNode;
 }
@@ -82,6 +92,13 @@ function clampCenter(cx: number, cy: number, zoom: number, bounds: MapBounds) {
 interface MapViewportProps {
   imageSrc: string;
   imageAlt: string;
+  zoomImageSrc?: string;
+  zoomImageAlt?: string;
+  zoomSwitchThreshold?: number;
+  closeupImageSrc?: string;
+  closeupImageAlt?: string;
+  closeupMode?: boolean;
+  onResetMap?: () => void;
   locked: boolean;
   minZoom: number;
   maxZoom: number;
@@ -90,17 +107,26 @@ interface MapViewportProps {
   safeBounds: MapBounds;
   hideCornerTags: boolean;
   expandButtonPosition: 'top-left' | 'bottom-right';
-  activePreset?: { zoom: number; center: { x: number; y: number }; id: string } | null;
+  activePreset?: { zoom: number; center: { x: number; y: number }; id: string; nonce?: number } | null;
   className?: string;
   isModal?: boolean;
   tapToExpand?: boolean;
   onExpand?: () => void;
+  onZoomChange?: (zoom: number) => void;
+  bottomLeftOverlay?: ReactNode;
   children?: (project: MapProjectFn) => ReactNode;
 }
 
 function MapViewport({
   imageSrc,
   imageAlt,
+  zoomImageSrc,
+  zoomImageAlt,
+  zoomSwitchThreshold = 1.12,
+  closeupImageSrc,
+  closeupImageAlt,
+  closeupMode = false,
+  onResetMap,
   locked,
   minZoom,
   maxZoom,
@@ -114,6 +140,8 @@ function MapViewport({
   isModal = false,
   tapToExpand = false,
   onExpand,
+  onZoomChange,
+  bottomLeftOverlay,
   children,
 }: MapViewportProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -143,7 +171,8 @@ function MapViewport({
   const [isInteracting, setIsInteracting] = useState(false);
 
   useEffect(() => {
-    if (!isModal || !activePreset) return;
+    if (!activePreset) return;
+    if (!isModal && !activePreset.nonce) return;
     setZoom(activePreset.zoom);
     setCenter(
       clampCenter(activePreset.center.x, activePreset.center.y, activePreset.zoom, safeBounds),
@@ -154,6 +183,11 @@ function MapViewport({
   const activeCenter = locked
     ? clampCenter(initialCenter.x, initialCenter.y, initialZoom, safeBounds)
     : center;
+  const isDetailedVisible = Boolean(zoomImageSrc && activeZoom > zoomSwitchThreshold);
+
+  useEffect(() => {
+    onZoomChange?.(activeZoom);
+  }, [activeZoom, onZoomChange]);
 
   const getPinchDist = () => {
     const pts = Array.from(pointersRef.current.values());
@@ -267,6 +301,7 @@ function MapViewport({
     if (locked) return;
     setZoom(initialZoom);
     setCenter(clampCenter(initialCenter.x, initialCenter.y, initialZoom, safeBounds));
+    onResetMap?.();
   };
 
   const project: MapProjectFn = (origXPercent: number, origYPercent: number) => {
@@ -286,6 +321,8 @@ function MapViewport({
   const btnSizeClass = isModal ? 'h-8 w-8 sm:h-9 sm:w-9' : 'h-7 w-7';
   const iconSizeClass = isModal ? 'h-4 w-4' : 'h-3.5 w-3.5';
 
+  const isAtMinZoom = activeZoom <= minZoom + 0.05;
+
   return (
     <div
       ref={containerRef}
@@ -293,14 +330,26 @@ function MapViewport({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerEnd}
       onPointerCancel={handlePointerEnd}
+      onDoubleClick={(e) => {
+        if (locked) return;
+        const target = e.target as HTMLElement;
+        if (target.closest('button') || target.closest('a')) return;
+        if (isAtMinZoom) {
+          adjustZoom(1.2);
+        } else {
+          resetView();
+        }
+      }}
       className={`relative w-full ${className.includes('aspect-') ? '' : 'aspect-[4/3]'} overflow-hidden border-2 border-charcoal bg-[#0B4A6E] select-none ${
         tapToExpand && onExpand
           ? 'cursor-pointer'
           : locked
             ? 'cursor-default'
-            : isInteracting
-              ? 'cursor-grabbing touch-none'
-              : 'cursor-grab touch-none'
+            : isAtMinZoom
+              ? 'cursor-zoom-in touch-pan-y'
+              : isInteracting
+                ? 'cursor-grabbing touch-none'
+                : 'cursor-grab touch-none'
       } ${className}`}
     >
       {/* Crisp 3D Relief Map Stage clamped strictly inside safe bounds */}
@@ -322,6 +371,36 @@ function MapViewport({
           draggable={false}
           className="w-full h-full object-cover object-center block pointer-events-none select-none contrast-[1.04] saturate-[1.06]"
         />
+
+        {zoomImageSrc && (
+          <img
+            src={zoomImageSrc}
+            alt={zoomImageAlt ?? imageAlt}
+            referrerPolicy="no-referrer"
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+            aria-hidden={!isDetailedVisible || closeupMode}
+            className={`absolute inset-0 w-full h-full object-cover object-center block pointer-events-none select-none contrast-[1.04] saturate-[1.06] transition-opacity duration-200 ${
+              isDetailedVisible && !closeupMode ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        )}
+
+        {closeupImageSrc && (
+          <img
+            src={closeupImageSrc}
+            alt={closeupImageAlt ?? imageAlt}
+            referrerPolicy="no-referrer"
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+            aria-hidden={!closeupMode}
+            className={`absolute inset-0 w-full h-full object-cover object-[78%_center] sm:object-center block pointer-events-none select-none contrast-[1.04] saturate-[1.06] transition-opacity duration-250 ${
+              closeupMode ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        )}
 
         {/* Animated Mediterranean Sea Currents & Wave Glint (legacy map only) */}
         {!hideCornerTags && (
@@ -438,20 +517,20 @@ function MapViewport({
               >
                 <Minus className={iconSizeClass} aria-hidden="true" />
               </button>
-              <button
-                type="button"
-                onClick={resetView}
-                aria-label="Reset map view"
-                title="Reset map view"
-                className={`${btnSizeClass} inline-flex items-center justify-center bg-charcoal/90 text-paper border border-paper/40 hover:bg-marine transition-colors cursor-pointer`}
-              >
-                <RotateCcw className={iconSizeClass} aria-hidden="true" />
-              </button>
-              {isModal && (
-                <span className="ml-1 bg-charcoal/90 text-paper border border-paper/35 px-2 py-1 font-mono text-[0.6875rem] font-bold tabular-nums">
-                  {activeZoom.toFixed(1)}×
-                </span>
+              {(!isAtMinZoom || closeupMode) && (
+                <button
+                  type="button"
+                  onClick={resetView}
+                  aria-label="Reset map view"
+                  title="Reset map view"
+                  className={`${btnSizeClass} inline-flex items-center justify-center bg-charcoal/90 text-paper border border-paper/40 hover:bg-marine transition-colors cursor-pointer`}
+                >
+                  <RotateCcw className={iconSizeClass} aria-hidden="true" />
+                </button>
               )}
+              <span className="ml-0.5 bg-charcoal/90 text-paper border border-paper/35 px-1.5 py-0.5 font-mono text-[0.625rem] sm:text-[0.6875rem] font-bold tabular-nums">
+                {activeZoom.toFixed(1)}×
+              </span>
             </>
           )}
           {onExpand && (
@@ -468,6 +547,13 @@ function MapViewport({
         </div>
       )}
 
+      {/* Bottom-Left Custom Action Overlay inside the map */}
+      {bottomLeftOverlay && (
+        <div className="absolute bottom-2.5 left-2.5 z-30 flex items-center gap-1.5">
+          {bottomLeftOverlay}
+        </div>
+      )}
+
       {/* Native-scale Projected Interactive Markers */}
       <div className="absolute inset-0 z-20 pointer-events-none">{children?.(project)}</div>
     </div>
@@ -477,6 +563,13 @@ function MapViewport({
 export function AndalusiaMapFrame({
   imageSrc = ASSETS.andalusiaMap,
   imageAlt = '3D topographic relief map of Andalusia in southern Spain bordering the Mediterranean Sea',
+  zoomImageSrc,
+  zoomImageAlt,
+  zoomSwitchThreshold = 1.12,
+  closeupImageSrc,
+  closeupImageAlt,
+  closeupMode = false,
+  onResetMap,
   modalImageSrc,
   modalImageAlt,
   locked = false,
@@ -494,6 +587,9 @@ export function AndalusiaMapFrame({
   hideCornerTags = false,
   expandButtonPosition = 'bottom-right',
   externalOpenRequest,
+  inlinePresetRequest,
+  onZoomChange,
+  bottomLeftOverlay,
   className = '',
   children,
 }: AndalusiaMapFrameProps) {
@@ -501,6 +597,12 @@ export function AndalusiaMapFrame({
   const [selectedPresetId, setSelectedPresetId] = useState<string>(
     modalPresets?.[0]?.id ?? 'route',
   );
+  const [inlineActivePreset, setInlineActivePreset] = useState<{
+    id: string;
+    zoom: number;
+    center: { x: number; y: number };
+    nonce: number;
+  } | null>(null);
 
   const baseZoom = initialZoom ?? (locked ? LOCKED_ZOOM : DEFAULT_ZOOM);
   const baseCenter = initialCenter ?? DEFAULT_CENTER;
@@ -512,6 +614,18 @@ export function AndalusiaMapFrame({
     }
     setIsExpanded(true);
   }, [externalOpenRequest]);
+
+  useEffect(() => {
+    if (!inlinePresetRequest || inlinePresetRequest.nonce === 0) return;
+    const found = modalPresets?.find((p) => p.id === inlinePresetRequest.presetId);
+    if (!found) return;
+    setInlineActivePreset({
+      id: found.id,
+      zoom: found.zoom,
+      center: found.center,
+      nonce: inlinePresetRequest.nonce,
+    });
+  }, [inlinePresetRequest, modalPresets]);
 
   useEffect(() => {
     if (!isExpanded) return;
@@ -531,6 +645,13 @@ export function AndalusiaMapFrame({
       <MapViewport
         imageSrc={imageSrc}
         imageAlt={imageAlt}
+        zoomImageSrc={zoomImageSrc}
+        zoomImageAlt={zoomImageAlt}
+        zoomSwitchThreshold={zoomSwitchThreshold}
+        closeupImageSrc={closeupImageSrc}
+        closeupImageAlt={closeupImageAlt}
+        closeupMode={closeupMode}
+        onResetMap={onResetMap}
         locked={tapToExpand ? true : locked}
         tapToExpand={tapToExpand}
         minZoom={minZoom}
@@ -540,6 +661,9 @@ export function AndalusiaMapFrame({
         safeBounds={safeBounds}
         hideCornerTags={hideCornerTags}
         expandButtonPosition={expandButtonPosition}
+        activePreset={inlineActivePreset}
+        onZoomChange={onZoomChange}
+        bottomLeftOverlay={bottomLeftOverlay}
         className={className}
         onExpand={
           expandable
@@ -604,6 +728,9 @@ export function AndalusiaMapFrame({
             <MapViewport
               imageSrc={modalImageSrc ?? imageSrc}
               imageAlt={modalImageAlt ?? imageAlt}
+              zoomImageSrc={zoomImageSrc}
+              zoomImageAlt={zoomImageAlt}
+              zoomSwitchThreshold={zoomSwitchThreshold}
               locked={false}
               minZoom={minZoom}
               maxZoom={maxZoom}

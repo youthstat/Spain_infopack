@@ -10,7 +10,6 @@ import { useState } from 'react';
 import {
   ASSETS,
   PARTICIPANT_COUNTRIES,
-  VENUE_ADDRESS,
   VENUE_MAPS_URL,
   VENUE_NAME,
 } from '../../data/infopackData';
@@ -45,27 +44,28 @@ const ROUTE_MAP_PRESETS: readonly MapPreset[] = [
   {
     id: 'hostel',
     label: 'Zoom: Albergue Cien Caños',
-    zoom: 2.6,
-    center: { x: 0.80, y: 0.24 },
+    zoom: 1,
+    center: { x: 0.5, y: 0.5 },
   },
   {
     id: 'highway',
     label: 'Zoom: A-7 / AP-46 / A-92M',
-    zoom: 2.3,
+    zoom: 2.2,
     center: { x: 0.53, y: 0.44 },
   },
   {
     id: 'airport',
     label: 'Zoom: Málaga Airport (AGP)',
-    zoom: 2.5,
-    center: { x: 0.21, y: 0.65 },
+    zoom: 2.4,
+    center: { x: 0.21, y: 0.68 },
   },
 ];
 
 const SAFE_FULL_BOUNDS = { minX: 0, maxX: 1, minY: 0, maxY: 1 };
 
 export function TravelMapSection() {
-  const [mapOpenReq, setMapOpenReq] = useState<{ presetId?: string; nonce: number } | null>(null);
+  const [inlineMapReq, setInlineMapReq] = useState<{ presetId: string; nonce: number } | null>(null);
+  const [isHostelZoomed, setIsHostelZoomed] = useState(false);
 
   const renderRouteMapCard = (isDesktop = false) => (
     <div
@@ -78,7 +78,9 @@ export function TravelMapSection() {
         <div className="flex items-center gap-1.5 min-w-0">
           <span className="h-2 w-2 bg-signal shrink-0" aria-hidden="true" />
           <span className="font-mono text-[0.95rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.05em] text-charcoal truncate">
-            3D ROUTE MAP · AGP → {VENUE_NAME}
+            {isHostelZoomed
+              ? `CLOSE-UP · A-92M → ${VENUE_NAME}`
+              : `3D ROUTE MAP · AGP → ${VENUE_NAME}`}
           </span>
         </div>
         <span className="font-mono text-[0.9rem] sm:text-[0.625rem] font-bold uppercase tracking-[0.05em] text-signal whitespace-nowrap shrink-0">
@@ -86,60 +88,65 @@ export function TravelMapSection() {
         </span>
       </div>
 
-      {/* Crisp Zoomable 3D Topographic Route Stage */}
+      {/* Inline-Zoomable 3D Route Stage: Overview at 1x -> Detailed 2200px corridor on zoom -> Dedicated mountain hostel close-up */}
       <AndalusiaMapFrame
         imageSrc={isDesktop ? ASSETS.malagaRouteMap : ASSETS.malagaRouteMapCompact}
         imageAlt="3D aerial topographic route map from Malaga Airport (AGP) along MA-20, A-7, AP-46 and A-92M to Villanueva del Trabuco and Albergue Cien Canos (~60 km, ~1 hr)"
-        modalImageSrc={ASSETS.malagaRouteMap}
-        modalImageAlt="Full high-resolution 3D topographic route map from Malaga Airport (AGP) to Villanueva del Trabuco and Albergue Cien Canos"
-        locked={true}
-        tapToExpand={true}
+        zoomImageSrc={ASSETS.malagaRouteMapDetailed}
+        zoomImageAlt="High-detail 3D aerial route map showing Malaga Airport (AGP), Cartama, Alhaurin de la Torre, Casabermeja, Villanueva del Trabuco, and Albergue Cien Canos"
+        zoomSwitchThreshold={1.12}
+        closeupImageSrc={ASSETS.malagaHostelCloseup}
+        closeupImageAlt="Close-up 3D aerial mountain route along A-92M into Villanueva del Trabuco and Albergue Cien Canos"
+        closeupMode={isHostelZoomed}
+        onResetMap={() => setIsHostelZoomed(false)}
+        locked={false}
+        expandable={false}
+        tapToExpand={false}
         minZoom={1}
         maxZoom={4.5}
         initialZoom={1}
         initialCenter={{ x: 0.5, y: 0.5 }}
-        modalInitialZoom={1.7}
         safeBounds={SAFE_FULL_BOUNDS}
         hideCornerTags={true}
-        expandButtonPosition={isDesktop ? 'top-left' : 'bottom-right'}
-        modalTitle="3D ROUTE MAP · AGP AIRPORT → ALBERGUE CIEN CAÑOS"
-        modalHint="Tap presets above, pinch with two fingers, or use + / - to inspect roads & hostel location"
         modalPresets={ROUTE_MAP_PRESETS}
-        externalOpenRequest={mapOpenReq}
-        className={`${isDesktop ? 'aspect-[16/9] sm:flex-1 sm:aspect-auto sm:min-h-[13rem] lg:min-h-[15.5rem]' : 'aspect-[3/2]'}`}
+        inlinePresetRequest={inlineMapReq}
+        onZoomChange={(z) => {
+          if (z <= 1.08 && !isHostelZoomed) setIsHostelZoomed(false);
+        }}
+        bottomLeftOverlay={
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                const next = !isHostelZoomed;
+                setIsHostelZoomed(next);
+                setInlineMapReq((prev) => ({
+                  presetId: next ? 'hostel' : 'route',
+                  nonce: (prev?.nonce ?? 0) + 1,
+                }));
+              }}
+              className={`inline-flex items-center gap-1 border border-charcoal px-2 py-1 font-mono text-[0.75rem] sm:text-[0.6875rem] lg:text-[0.625rem] font-bold uppercase tracking-wider shadow-[2px_2px_0_#22211F] transition-colors cursor-pointer ${
+                isHostelZoomed
+                  ? 'bg-signal text-paper hover:bg-charcoal'
+                  : 'bg-paper text-charcoal hover:bg-signal hover:text-paper'
+              }`}
+            >
+              <Home className="h-3 w-3 shrink-0" aria-hidden="true" />
+              <span>{isHostelZoomed ? 'Full Route' : 'Zoom Hostel'}</span>
+            </button>
+            <a
+              href={VENUE_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 border border-paper/40 bg-charcoal/95 px-2 py-1 font-mono text-[0.75rem] sm:text-[0.6875rem] lg:text-[0.625rem] font-bold uppercase tracking-wider text-paper shadow-[2px_2px_0_#22211F] hover:bg-signal hover:border-signal transition-colors"
+            >
+              <span>Google Maps</span>
+              <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+            </a>
+          </>
+        }
+        className={`${isDesktop ? 'aspect-[16/9] sm:flex-1 sm:aspect-auto sm:min-h-[12.5rem] lg:min-h-[14.5rem]' : 'aspect-[3/2]'}`}
       />
-
-      {/* Bottom Quick Actions Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-1.5 pt-2 px-0.5 shrink-0">
-        <span className="font-mono text-[0.85rem] sm:text-[0.6875rem] lg:text-[0.625rem] uppercase tracking-[0.05em] text-charcoal/75 truncate">
-          {VENUE_ADDRESS}
-        </span>
-
-        <div className="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onClick={() =>
-              setMapOpenReq((prev) => ({
-                presetId: 'hostel',
-                nonce: (prev?.nonce ?? 0) + 1,
-              }))
-            }
-            className="inline-flex items-center gap-1 border border-charcoal bg-paper px-2 py-0.5 font-mono text-[0.85rem] sm:text-[0.6875rem] lg:text-[0.625rem] font-bold uppercase tracking-wider text-charcoal hover:bg-signal hover:text-paper transition-colors cursor-pointer"
-          >
-            <Home className="h-3 w-3 shrink-0" aria-hidden="true" />
-            <span>Zoom Hostel</span>
-          </button>
-          <a
-            href={VENUE_MAPS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 border border-charcoal bg-charcoal px-2 py-0.5 font-mono text-[0.85rem] sm:text-[0.6875rem] lg:text-[0.625rem] font-bold uppercase tracking-wider text-paper hover:bg-signal transition-colors"
-          >
-            <span>Google Maps</span>
-            <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
-          </a>
-        </div>
-      </div>
     </div>
   );
 
@@ -200,25 +207,6 @@ export function TravelMapSection() {
           {VENUE_NAME}. Exact transfer schedule and meeting point instructions will be provided 1–2
           weeks before the event.
         </p>
-      </div>
-
-      <div className="grid grid-cols-2 gap-2 border-t border-paper/15 pt-2">
-        <div className="min-w-0">
-          <span className="font-mono text-[0.75rem] sm:text-[0.625rem] font-bold uppercase tracking-wider text-signal-bright block">
-            6 APRIL · PICK-UP
-          </span>
-          <p className="font-body text-[0.9rem] sm:text-[0.75rem] text-paper/85 leading-tight mt-0.5">
-            For flights landing by 18:00
-          </p>
-        </div>
-        <div className="min-w-0 border-l border-paper/15 pl-2">
-          <span className="font-mono text-[0.75rem] sm:text-[0.625rem] font-bold uppercase tracking-wider text-paper/75 block">
-            15 APRIL · DROP-OFF
-          </span>
-          <p className="font-body text-[0.9rem] sm:text-[0.75rem] text-paper/85 leading-tight mt-0.5">
-            For flights departing from 11:00
-          </p>
-        </div>
       </div>
     </div>
   );

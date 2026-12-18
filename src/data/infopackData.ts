@@ -67,6 +67,8 @@ export const ASSETS = {
   stickerMapPin: `${BASE}assets/aistudio/sticker_map_pin.webp`,
   malagaRouteMap: `${BASE}assets/aistudio/malaga_route_map.webp`,
   malagaRouteMapCompact: `${BASE}assets/aistudio/malaga_route_map_compact.webp`,
+  malagaRouteMapDetailed: `${BASE}assets/aistudio/malaga_route_map_detailed.webp`,
+  malagaHostelCloseup: `${BASE}assets/aistudio/malaga_hostel_closeup.webp`,
   stickerSuitcaseClosed: `${BASE}assets/aistudio/sticker_suitcase_closed.webp`,
   stickerSuitcaseEmpty: `${BASE}assets/aistudio/sticker_suitcase_empty.webp`,
   stickerSuitcaseBoots: `${BASE}assets/aistudio/sticker_suitcase_boots.webp`,
